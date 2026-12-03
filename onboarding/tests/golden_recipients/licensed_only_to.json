@@ -1,0 +1,67 @@
+{
+ "why": "To = licensed members: a member without a licence and one with an unknown licence are not addressed (review D1, 3 Dec 2026)",
+ "input": {
+  "acct": {
+   "id": "G1",
+   "company": "Acme",
+   "group": "Re-onboarding",
+   "group_sub": null
+  },
+  "cands": [
+   {
+    "email": "a@acme-example.com",
+    "first": "Ann",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "nolic@acme-example.com",
+    "first": "No",
+    "source": "portal",
+    "role": "User",
+    "licensed": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "unk@acme-example.com",
+    "first": "Un",
+    "source": "sfdc_contact",
+    "role": "User",
+    "licensed": null,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   }
+  ],
+  "leaders": [],
+  "am": {
+   "email": "owner.am@katalon.com"
+  },
+  "holds": {
+   "open_commercial_case": false,
+   "active_renewal_thread": false,
+   "plan_ends_within_2_weeks": false
+  }
+ },
+ "expect": {
+  "layout": "visible",
+  "to": [
+   "a@acme-example.com"
+  ],
+  "not_anywhere": [
+   "nolic@acme-example.com",
+   "unk@acme-example.com"
+  ]
+ },
+ "id": "licensed_only_to",
+ "_meta": "synthetic account, example addresses only (Linh 3 Dec 2026)"
+}

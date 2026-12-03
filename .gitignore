@@ -1,0 +1,76 @@
+# Customer emails, recipients and replies: never commit (CLAUDE.md hard rule)
+renewal/data/outreach.json
+renewal/data/outreach_overrides.json
+renewal/out/outreach_proposed.json
+# Member emails and raw portal exports (customer personal data): never commit
+onboarding/data/members/
+# Account profiles hold member emails and ARR (customer data, Linh 2 Dec 2026): never commit
+onboarding/data/account_profile.json
+onboarding/data/board_blocks/profile.json
+# Built board embeds the profile (member emails, ARR): never commit
+onboarding/out/latest/board_standalone.html
+onboarding/out/archive/*/board_standalone.html
+# account_profile scratch results hold member emails and ARR (customer data): never commit
+onboarding/out/scratch/account_profile_*
+# Customer project names pulled for the account profile (Linh, 2 Dec 2026): never commit
+onboarding/data/account_projects.json
+onboarding/data/genie_raw/
+onboarding/out/latest/board.html
+
+# Customer True Platform domains for page links (customer data, Linh 3 Dec 2026): never commit
+onboarding/data/account_domains.json
+
+# Customer True Platform domains and project ids for page links (customer data, Linh 3 Dec 2026): never commit
+onboarding/data/account_links.json
+
+# Built board data and site copies hold customer page links (domain and project id, Linh 3 Dec 2026): never commit
+onboarding/data/board_data.json
+onboarding/out/latest/site/
+onboarding/out/archive/*/board_data*.json
+
+# Real verified example URL (may be a customer workspace): never commit
+onboarding/data/link_verified_example.json
+
+# Archives and reviews that quote the real workspace URL example (may be a customer): never commit
+onboarding/out/archive/*/model.json.pre_*
+onboarding/out/latest/review_perprogram_windows_links_programs_tab_2026-12-03_v2.md
+onboarding/out/latest/review_followups_repetition_situations_2026-12-03.md
+
+# Pre-daily-run snapshot copies of two reviews written before rule R6 held the real workspace label (Linh 3 Dec 2026): never commit; the redacted originals are in out/latest
+onboarding/out/archive/2026-12-03/pre_dailyrun/review_followups_repetition_situations_2026-12-03.md
+onboarding/out/archive/2026-12-03/pre_dailyrun/review_perprogram_windows_links_programs_tab_2026-12-03_v2.md
+
+# Recipient plan: customer emails, titles, leader and AM evidence (customer data, Linh 3 Dec 2026): never commit
+onboarding/data/recipients/
+onboarding/out/scratch/recipients_*
+
+# Shadow journey context (customer journey state, Linh 3 Dec 2026): never commit
+onboarding/out/shadow/
+
+# Journey preview board (local, shadow): never commit
+onboarding/out/latest/journey_board.html
+onboarding/out/latest/journey_board_data.json
+.DS_Store
+**/.DS_Store
+
+# Scratch, archives, snapshots and caches hold customer data or are regenerable: never commit (Linh, 3 Dec 2026)
+onboarding/out/scratch/
+onboarding/out/archive/
+onboarding/out/snapshots/
+renewal/out/scratch/
+__pycache__/
+*.pyc
+renewal/board/board_v36_reference.html
+onboarding/board/renewal/
+onboarding/docs/*.pdf
+.claude/agents/onboarding/start-scan-new-seats.md
+
+# Real customer data: never commit (Linh, 3 Dec 2026). Newcomers regenerate it with /setup.
+onboarding/data/*
+!onboarding/data/.gitkeep
+onboarding/out/*
+!onboarding/out/**/.gitkeep
+renewal/data/*
+renewal/out/*
+onboarding/tests/golden/
+onboarding/tests/golden_support/

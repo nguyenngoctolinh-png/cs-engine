@@ -1,0 +1,62 @@
+{
+ "why": "Two newly added people: one email each, to that person only, no CC (review D3)",
+ "input": {
+  "acct": {
+   "id": "G1",
+   "company": "Acme",
+   "group": "Onboarding",
+   "group_sub": "License Reassignment"
+  },
+  "cands": [
+   {
+    "email": "n1@acme-example.com",
+    "first": "Nia",
+    "source": "seat_contacts",
+    "role": "User",
+    "licensed": true,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02",
+    "newly_added": true
+   },
+   {
+    "email": "n2@acme-example.com",
+    "first": null,
+    "source": "seat_contacts",
+    "role": "User",
+    "licensed": true,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02",
+    "newly_added": true
+   }
+  ],
+  "leaders": [
+   {
+    "email": "cto@acme-example.com",
+    "title": "CTO",
+    "source": "sfdc_contact_title",
+    "ocr_role": null,
+    "verified": "2026-12-02",
+    "opted_out": false
+   }
+  ],
+  "am": {
+   "email": "owner.am@katalon.com"
+  },
+  "holds": {
+   "open_commercial_case": false,
+   "active_renewal_thread": false,
+   "plan_ends_within_2_weeks": false
+  }
+ },
+ "expect": {
+  "layout": "individual",
+  "emails_count": 2,
+  "cc": []
+ },
+ "id": "seat_two_people_two_emails",
+ "_meta": "synthetic account, example addresses only (Linh 3 Dec 2026)"
+}

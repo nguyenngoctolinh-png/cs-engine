@@ -1,0 +1,50 @@
+{
+ "id": "scope_rule_re_onboarding_stage",
+ "type": "scope",
+ "why": "Scope (Linh, 3 Dec 2026): Re-Onboarding = stage Not Started or Onboarding only; Adopting and unknown stage are out; New accounts and seat people are kept",
+ "_meta": "no accounts: rule rows only",
+ "rows": [
+  {
+   "group": "Re-onboarding",
+   "group_sub": null,
+   "stage": "NOT_STARTED",
+   "in": true
+  },
+  {
+   "group": "Re-onboarding",
+   "group_sub": null,
+   "stage": "ONBOARDING",
+   "in": true
+  },
+  {
+   "group": "Re-onboarding",
+   "group_sub": null,
+   "stage": "ADOPTING",
+   "in": false
+  },
+  {
+   "group": "Re-onboarding",
+   "group_sub": null,
+   "stage": "unknown",
+   "in": false
+  },
+  {
+   "group": "Re-onboarding",
+   "group_sub": null,
+   "stage": "OPERATING",
+   "in": false
+  },
+  {
+   "group": "Onboarding",
+   "group_sub": "New Accounts",
+   "stage": "ONBOARDING",
+   "in": true
+  },
+  {
+   "group": "Onboarding",
+   "group_sub": "New License Assignment",
+   "stage": "ADOPTING",
+   "in": true
+  }
+ ]
+}

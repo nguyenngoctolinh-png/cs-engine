@@ -1,0 +1,160 @@
+{
+ "why": "10 members + the leader in CC = 11 customer addresses: BCC layout, leader in To",
+ "input": {
+  "acct": {
+   "id": "G1",
+   "company": "Acme",
+   "group": "Re-onboarding",
+   "group_sub": null
+  },
+  "cands": [
+   {
+    "email": "u0@acme-example.com",
+    "first": "U0",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u1@acme-example.com",
+    "first": "U1",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u2@acme-example.com",
+    "first": "U2",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u3@acme-example.com",
+    "first": "U3",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u4@acme-example.com",
+    "first": "U4",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u5@acme-example.com",
+    "first": "U5",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u6@acme-example.com",
+    "first": "U6",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u7@acme-example.com",
+    "first": "U7",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u8@acme-example.com",
+    "first": "U8",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u9@acme-example.com",
+    "first": "U9",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   }
+  ],
+  "leaders": [
+   {
+    "email": "cto@acme-example.com",
+    "title": "CTO",
+    "source": "sfdc_contact_title",
+    "contact_role": null,
+    "verified": "2026-12-02",
+    "opted_out": false
+   }
+  ],
+  "am": {
+   "email": "owner.am@katalon.com"
+  },
+  "holds": {
+   "open_commercial_case": false,
+   "active_renewal_thread": false,
+   "plan_ends_within_2_weeks": false
+  }
+ },
+ "expect": {
+  "layout": "bcc",
+  "to": [
+   "cto@acme-example.com"
+  ],
+  "bcc_count": 10
+ },
+ "id": "ten_limit_counts_the_leader",
+ "_meta": "synthetic account, example addresses only (Linh 3 Dec 2026)"
+}

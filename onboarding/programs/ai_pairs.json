@@ -1,0 +1,132 @@
+{
+ "_meta": {
+  "rule": "Every suggestion shows two options, without AI and with AI. Where no AI video exists, show one option and write 'no AI version'. Linh, 2 Dec 2026.",
+  "with_ai_note": "Available when AI is turned on for your organization",
+  "no_ai_text": "no AI version",
+  "ids_from": "onboarding-video-library skill; never guess an id",
+  "keep_out": "uQbU_AX8muA (Katalon AI failure video) is never used for True Manual",
+  "pairs_are_keyed_by": "program + milestone + step (key 'M<n>:<step>'), one pair list per step; never by video id (Linh, 3 Dec 2026)",
+  "studio_kre": "Linh 2 Dec 2026: M1 without AI FzTjW1ieB4M, with AI 7E5JE6b85Uc; M2 no AI version.",
+  "jira_video_rule": "Linh 3 Dec 2026 (final): oHBxiB5hAhQ is shown only for accounts with confirmed Jira. The warehouse has no account-level Jira connection signal (checked 3 Dec 2026), so it is hidden for every account until one exists. Not shown to everyone."
+ },
+ "True Automation": {
+  "M1": {
+   "without": "FzTjW1ieB4M",
+   "with": [
+    "7E5JE6b85Uc"
+   ]
+  },
+  "M2": {
+   "without": "_PliEdCEEao",
+   "with": []
+  },
+  "M3": {
+   "without": "_vsxQJFKQn0",
+   "with": [
+    "uQbU_AX8muA"
+   ]
+  },
+  "M4": {
+   "without": null,
+   "with": [],
+   "note": "one option, no AI version"
+  }
+ },
+ "True Manual": {
+  "M1": {
+   "without": "-Y7NlJMKoVE",
+   "with": [
+    "AKJpdyQ_DFM",
+    "oHBxiB5hAhQ",
+    "8neAUZMYwBQ"
+   ],
+   "with_note": "AKJpdyQ_DFM: from an Excel file; oHBxiB5hAhQ: from Jira stories (when Jira is connected); 8neAUZMYwBQ: from text (Linh confirmed 3 Dec 2026 it is for True Platform)"
+  },
+  "M2": {
+   "without": "4YvXNU2j-5M",
+   "with": []
+  },
+  "M3": {
+   "without": "ua9Ra89_EDI",
+   "with": [
+    "ijUVo-d7izI"
+   ],
+   "without_condition": "Live Testing owned; otherwise the manual run doc without a video"
+  },
+  "M4": {
+   "without": null,
+   "with": [],
+   "note": "one option, no AI version"
+  }
+ },
+ "Studio + KRE": {
+  "M1": {
+   "without": "FzTjW1ieB4M",
+   "with": [
+    "7E5JE6b85Uc"
+   ]
+  },
+  "M2": {
+   "without": null,
+   "with": [],
+   "note": "one option, no AI version"
+  },
+  "M3": {
+   "without": null,
+   "with": [],
+   "note": "unknown milestone, no suggestion"
+  },
+  "M4": {
+   "without": null,
+   "with": [],
+   "note": "unknown milestone, no suggestion"
+  }
+ },
+ "labels": {
+  "_note": "Short label for when to use each with-AI video (Linh, 3 Dec 2026). A video with needs: jira is shown only when Jira is connected for the account (True Manual step s done, or a jira_connection signal). No such signal exists yet, so the Jira video is hidden for every account.",
+  "AKJpdyQ_DFM": {
+   "when": "when your test cases are in an Excel file"
+  },
+  "oHBxiB5hAhQ": {
+   "when": "when your requirements are Jira stories",
+   "needs": "jira"
+  },
+  "7E5JE6b85Uc": {
+   "when": "to write the steps with StudioAssist"
+  },
+  "uQbU_AX8muA": {
+   "when": "to find the cause of a failed result"
+  },
+  "ijUVo-d7izI": {
+   "when": "to let AI run the manual test"
+  },
+  "8neAUZMYwBQ": {
+   "when": "when you start from your requirement or idea as plain text"
+  }
+ },
+ "by_step": {
+  "True Automation": {
+   "M1:e": [
+    "7E5JE6b85Uc"
+   ],
+   "M3:h": [
+    "uQbU_AX8muA"
+   ]
+  },
+  "True Manual": {
+   "M1:q": [
+    "AKJpdyQ_DFM",
+    "oHBxiB5hAhQ",
+    "8neAUZMYwBQ"
+   ],
+   "M3:t": [
+    "ijUVo-d7izI"
+   ]
+  },
+  "Studio + KRE": {
+   "M1:k2": [
+    "7E5JE6b85Uc"
+   ]
+  }
+ }
+}

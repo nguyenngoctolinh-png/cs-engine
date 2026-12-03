@@ -1,0 +1,13 @@
+---
+description: Weekly Features scan: read new Katalon release notes, update the feature catalog, review, then refresh the Features tab on the Onboarding board.
+---
+
+Run the weekly feature scan for the Onboarding board. Follow `onboarding/CLAUDE.md` and `.claude/agents/onboarding/all-scan-features.md` exactly. Agents are read-only for customers: no email, Slack or Salesforce writes.
+
+1. **all-scan-features** finds what changed in the product. It reads the True Platform, TestCloud and Katalon Studio release notes since the last scan, adds new features to `onboarding/adopting/feature_catalog.json` with release date, verifies Counted for Operating against warehouse events, gives every new feature, and any row with no docs yet, 1 to 3 Katalon Docs links to the exact section, re-checks existing features (Counted flips, changes to the counted-action definition, Primary or Secondary changes) and re-opens every existing docs link (page moved, section renamed), and writes `onboarding/out/latest/feature_scan.json` (previous file archived to `onboarding/out/archive/<date>/`).
+2. **qa-review-outputs** audits it: every kept release entry became a row or a skipped line, descriptions are 20 words or fewer, every Yes or No has data evidence, videos come only from known ids, every row has 1 to 3 docs links to docs.katalon.com with an anchor that exists in the page, no duplicate names. FAIL: the scanner fixes the listed items, then the reviewer runs again (maximum 2 retries, then stop and tell Linh).
+3. Show Linh first: new features by product with Primary or Secondary and Counted status; then existing features whose Counted status, tier or behaviour changed, and any change to the counted-action definition; docs links added or fixed and features with no docs page; the skipped entries, the unknown cases and any source that could not be read.
+4. Only after Linh says yes, refresh the Features tab (artifact NwUrVnR8GCw5QwdDtcuoL8): replace `var FD={...}` in the page script with the catalog (rows as arrays of the first eleven catalog columns, new rows first) and `var DOCS={...}` (key `<product>|<feature name>`, value the row's `docs` list), republish to the same URL, and check the tab renders: product chips, "New since Oct 1" filter, paging of 10 rows, Documents column with working links, detail drawer.
+5. Show Linh each verdict. Any FAIL is shown with the reason. Do not set the schedule yourself: Linh sets it with `/schedule` or `/loop` (weekly, Monday morning).
+
+Every fix message to an agent must say: save the replaced output to `onboarding/out/scratch/<name>_failed_<n>` before rewriting it. The agent does this itself; the message repeats it.

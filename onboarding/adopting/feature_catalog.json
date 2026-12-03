@@ -1,0 +1,1919 @@
+{
+  "_meta": {
+    "columns": [
+      "level",
+      "name",
+      "what_it_does",
+      "when_to_use",
+      "how_to_use",
+      "signal",
+      "next_step",
+      "video",
+      "counted_for_operating",
+      "counted_note",
+      "released",
+      "docs"
+    ],
+    "products": {
+      "ta": "True Automation",
+      "tm": "True Manual",
+      "st": "KSE + KRE",
+      "tc": "TestCloud"
+    },
+    "sources": [
+      "Products Maturity sheet 1cxpIvjtIEonBqIbjPG9o9ESEyxEwPtTs45uUn9ln4zo (Sep 2026)",
+      "True Platform, TestCloud release notes 30 Sep to 5 Nov 2026",
+      "True Platform release notes 11 and 12 Nov 2026; Katalon Studio release notes 11.6 (Oct 7) and 11.7 (Oct 28) 2026",
+      "True Platform release notes 19 Nov 2026 (no TestCloud entry after 5 Nov 2026; no Katalon Studio version after 11.7.0 on 2 Dec 2026)"
+    ],
+    "last_scan": "2026-12-02",
+    "covered_releases": {
+      "true_platform": "2026-11-19",
+      "testcloud": "2026-11-05",
+      "studio": "11.7.0 (2026-10-28)"
+    },
+    "docs_note": "docs = list of [title, url] to docs.katalon.com, each to the section (anchor) of that feature. Re-opened and re-checked on 2026-12-02: the 104 links held on 2026-11-25 on 55 pages; 11 links in 11 rows were fixed (anchor missing or section moved), 31 links were added to 21 rows that had none, and 2 new rows carry 4 links. 2 rows have no docs page yet (see feature_scan.json docs_missing). Total now 139 links on 88 rows. The Job Progress row links the Job Progress view section, which documents the view but not its place beside the AI Assistant."
+  },
+  "ta": [
+    {
+      "level": "Intermediate",
+      "name": "Multi-project Release Health",
+      "what_it_does": "Assess releases across several projects in one Release Health dashboard.",
+      "when_to_use": "Several teams or projects share one release.",
+      "how_to_use": "Analytics > Release Health Dashboard.",
+      "signal": "Release health page opened by 107 users since Nov 11. Cross-project dashboard events: 30 users.",
+      "next_step": "Open Release Health and add the other projects.",
+      "video": "",
+      "counted_for_operating": "Yes",
+      "counted_note": "Opening Release health counts (view_dashboard). fct_user_activity view_page /project/{id}/home/release-health: 107 users, 2,302 views since Nov 11.",
+      "released": "Nov 11, 2026",
+      "docs": [
+        [
+          "Explore the dashboard",
+          "https://docs.katalon.com/katalon-platform/analyze/about-the-release-quality-dashboard#explore-the-dashboard"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Bulk configure selected suites in an automated run",
+      "what_it_does": "Select several suites or collections and set profiles, environments and run mode together.",
+      "when_to_use": "Runs have many suites with the same setup.",
+      "how_to_use": "Create Automated Test Run, select suites, Configure, Undo reverts.",
+      "signal": "No bulk-configure event found in the data.",
+      "next_step": "Bulk configure, then Run Now or Schedule.",
+      "video": "https://drive.google.com/file/d/1NozwxH29NKjtZDRgHSE1zTYIjlz3pwxY/view?usp=sharing",
+      "counted_for_operating": "No",
+      "counted_note": "The run it starts counts. The configure step does not.",
+      "released": "Nov 5, 2026",
+      "docs": [
+        [
+          "Create an automated test run: select several suites and Configure",
+          "https://docs.katalon.com/katalon-platform/execute/automated-executions/create-an-automated-test-run#create-an-automated-test-run"
+        ]
+      ]
+    },
+    {
+      "level": "Basic",
+      "name": "Upload automated test reports",
+      "what_it_does": "Ingests results from Katalon Studio or frameworks (Playwright, Pytest, Jest, Robot, etc.).",
+      "when_to_use": "Team already automates elsewhere and wants results in one place.",
+      "how_to_use": "Sync a Git repo, or upload a ZIP/project, then run or upload results.",
+      "signal": "Automated test results present with no linked requirements or custom fields.",
+      "next_step": "Add linkages and custom fields once reporting needs deepen.",
+      "video": "vUTmi4wOYg4",
+      "counted_for_operating": "No",
+      "counted_note": "Uploads are not a counted action. They only fill Reports.",
+      "released": null,
+      "docs": [
+        [
+          "Report Uploader: upload with the CLI",
+          "https://docs.katalon.com/katalon-platform/integrations/ci-cd/report-uploader-integration#upload-test-reports-using-report-uploader-in-cli"
+        ],
+        [
+          "Studio: upload reports automatically",
+          "https://docs.katalon.com/katalon-platform/integrations/codeless-automation-tool/katalon-studio-integration#upload-test-report-automatically"
+        ]
+      ]
+    },
+    {
+      "level": "Basic",
+      "name": "Automated Test Suites",
+      "what_it_does": "Groups related automated test cases (Smoke, Regression) for shared execution and reporting.",
+      "when_to_use": "More than a few automated cases exist and need a defined execution scope.",
+      "how_to_use": "Tests > Test Suites > + Create; choose Automated type, add automated test cases.",
+      "signal": "Automated-type test suites created; test cases attached to at least one.",
+      "next_step": "Add Automated Test Run orchestration once a repo is ready to sync.",
+      "video": "",
+      "counted_for_operating": "Yes",
+      "counted_note": "Creating a suite in True Platform counts (create_test_suite).",
+      "released": null,
+      "docs": [
+        [
+          "Create a test suite manually",
+          "https://docs.katalon.com/katalon-platform/create-tests/create-new-test-suite-and-add-test-cases#create-test-suite-manually"
+        ]
+      ]
+    },
+    {
+      "level": "Basic",
+      "name": "Core Dashboards for automation health (Live Monitor, Analytics & Trends)",
+      "what_it_does": "At-a-glance view of automated run health, pass rate, and coverage trend.",
+      "when_to_use": "Daily/weekly check-ins on automation status without digging into raw data.",
+      "how_to_use": "Open Analyze > Dashboards from the project navigation; filter to automated runs.",
+      "signal": "Dashboard views logged (view_page / dashboard_interacted events).",
+      "next_step": "Graduate to Deep Reports (Defect Trends, Coverage) for root-cause work.",
+      "video": "nuURva_pTqc",
+      "counted_for_operating": "Yes",
+      "counted_note": "Opening Dashboards, Trends or Live monitor counts (view_dashboard).",
+      "released": null,
+      "docs": [
+        [
+          "Navigate Analytics & Trends",
+          "https://docs.katalon.com/katalon-platform/analyze/about-the-analytics-and-trends-dashboard#navigate-the-analytics--trends-dashboard"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Automated Test Run orchestration",
+      "what_it_does": "Syncs Git-connected test artifacts and executes/orchestrates automated runs centrally.",
+      "when_to_use": "Automation already exists in source control and needs central tracking.",
+      "how_to_use": "Connect GitHub/GitLab/Bitbucket/Azure Repos; sync, then create an Automated Test Run.",
+      "signal": "Runs sourced from synced repositories vs. one-off ZIP uploads.",
+      "next_step": "Add scheduling next so runs trigger without manual initiation.",
+      "video": "p6PMMh_ZFuo",
+      "counted_for_operating": "Yes",
+      "counted_note": "A run with a job on a Local Agent or TestCloud counts (execute_test_case).",
+      "released": null,
+      "docs": [
+        [
+          "Create an automated test run",
+          "https://docs.katalon.com/katalon-platform/execute/automated-executions/create-an-automated-test-run#create-an-automated-test-run"
+        ],
+        [
+          "Create a command-line test run",
+          "https://docs.katalon.com/katalon-platform/execute/automated-executions/create-an-automated-test-run#create-a-command-line-test-run"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Scheduling automated test runs",
+      "what_it_does": "Sets a recurring time (nightly, pre-release) for automated regression to execute unattended.",
+      "when_to_use": "Nightly regression, pre-release checks, or any recurring automation cadence.",
+      "how_to_use": "On the run creation screen, choose Schedule instead of Create Test Run.",
+      "signal": "create-test-schedule / schedule-test-run actions present for automated runs.",
+      "next_step": "Pair with Jira/ADO integration to auto-file defects from scheduled failures.",
+      "video": "lOoggwtwmvs",
+      "counted_for_operating": "Yes",
+      "counted_note": "The scheduled run counts once it produces results. Creating the schedule does not.",
+      "released": null,
+      "docs": [
+        [
+          "Schedule and manage test runs",
+          "https://docs.katalon.com/katalon-platform/execute/automated-executions/create-an-automated-test-run#schedule-and-manage-test-runs"
+        ],
+        [
+          "Manage scheduled runs",
+          "https://docs.katalon.com/katalon-platform/execute/automated-executions/create-an-automated-test-run#manage-scheduled-runs"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Customizable Fields & Tags on automated entities",
+      "what_it_does": "Adds metadata (priority, module, release, framework) to automated cases and runs.",
+      "when_to_use": "Team needs to slice automated results by project phase, feature area, or suite.",
+      "how_to_use": "Account Settings > System > Configurations > Customizable Fields; define fields.",
+      "signal": "Custom-field/tag actions logged; automated entities tagged beyond defaults.",
+      "next_step": "Use tagged data to build filtered dashboards for stakeholder reporting.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Custom field and tag events are not in the counted sources.",
+      "released": null,
+      "docs": [
+        [
+          "Add a customizable field",
+          "https://docs.katalon.com/katalon-platform/administer/administration-and-licensing-alternate/manage-systems/configurations/customizable-fields#adding-a-custom-field"
+        ],
+        [
+          "Add a value to a field or Tag",
+          "https://docs.katalon.com/katalon-platform/project-settings/manage-system-fields-and-tags#add-a-value"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Linkages: Requirements to Automated Test Cases",
+      "what_it_does": "Connects automated test cases to Jira/ADO requirements and defects for traceability.",
+      "when_to_use": "Need to prove which requirements are automated, or trace a defect to its automated test.",
+      "how_to_use": "Open an automated test case, use the Linkages tab, link Requirements/Defects.",
+      "signal": "Linkage records present between automated test cases and requirements/defects.",
+      "next_step": "Layer on the Requirement Traceability Report once linkages are populated.",
+      "video": "ZlJ1dmZ7XXY",
+      "counted_for_operating": "No",
+      "counted_note": "Linkage events are not in the counted sources.",
+      "released": null,
+      "docs": [
+        [
+          "Linkages on a test case",
+          "https://docs.katalon.com/katalon-platform/create-tests/manage-test-cases#linkages"
+        ],
+        [
+          "Add or remove linkages",
+          "https://docs.katalon.com/katalon-platform/create-tests/manage-test-cases#add-or-remove-linkages"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Jira/ADO defect integration from automated failures",
+      "what_it_does": "Links a failed automated result directly to a Jira/Azure DevOps issue for tracking.",
+      "when_to_use": "An automated run fails and the team needs to file or track a bug against it.",
+      "how_to_use": "From a failed automated result, use Create Defect, or link an existing issue.",
+      "signal": "Jira/defect-linking actions present on automated results.",
+      "next_step": "Add the Bug Reporter AI agent to draft tickets automatically from failures.",
+      "video": "e8SBsXDgILw",
+      "counted_for_operating": "No",
+      "counted_note": "Jira and defect events are not in the counted sources.",
+      "released": null,
+      "docs": [
+        [
+          "Create a bug from a test result",
+          "https://docs.katalon.com/katalon-platform/execute/report-bugs-from-test-results#create-a-bug-from-a-test-result"
+        ],
+        [
+          "Configure Jira at project level",
+          "https://docs.katalon.com/katalon-platform/integrations/alm-and-test-management/jira-integration#configure-jira-integration-at-project-level"
+        ],
+        [
+          "Push results to Azure DevOps",
+          "https://docs.katalon.com/katalon-platform/integrations/alm-and-test-management/manage-azure-devops-integration#push-test-results-to-azure-devops"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Deep Reports & sharing for automation",
+      "what_it_does": "Drills into automation-specific analysis (Defect Trends, Coverage) and shares outside the team.",
+      "when_to_use": "Investigating a flaky suite or informing stakeholders beyond the core team.",
+      "how_to_use": "Analyze > Reports; pick a report type, or Share/Export an automated execution report.",
+      "signal": "Report views beyond dashboards; share-execution-report actions logged.",
+      "next_step": "Move to the Release Readiness dashboard for release-gate decisions.",
+      "video": "GeFKXGFRV0s",
+      "counted_for_operating": "Yes",
+      "counted_note": "Opening the Reports page counts (view_report).",
+      "released": null,
+      "docs": [
+        [
+          "Read the Test Results Analysis report",
+          "https://docs.katalon.com/katalon-platform/analyze/reports/test-results-analysis-report#read-the-report"
+        ],
+        [
+          "Test Runs Analysis report features",
+          "https://docs.katalon.com/katalon-platform/analyze/reports/test-runs-analysis-report#report-features"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "Katalon AI Assistant: automation-ready Test Planning & Generation",
+      "what_it_does": "Turns an uploaded requirement into refined test cases scoped for automation.",
+      "when_to_use": "A new requirement needs fast automated coverage, or existing coverage has gaps.",
+      "how_to_use": "Katalon AI Assistant > upload requirement > review and accept generated test cases.",
+      "signal": "AI-generated test cases present; requirement-linked generation events logged.",
+      "next_step": "Highest-leverage feature for teams still scripting every case by hand.",
+      "video": "8neAUZMYwBQ",
+      "counted_for_operating": "Yes",
+      "counted_note": "Each message to Katalon AI counts. Saved test cases count as create_test_case.",
+      "released": null,
+      "docs": [
+        [
+          "Plan and design tests with Katalon AI",
+          "https://docs.katalon.com/katalon-platform/use-katalon-ai-across-the-testing-life-cycle#plan-and-design-tests"
+        ],
+        [
+          "Refine requirements and generate tests",
+          "https://docs.katalon.com/katalon-platform/katalon-ai-assistant#refine-requirements-and-generate-test-cases"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "Failure Triage, Root Cause & Bug Reporter agents",
+      "what_it_does": "AI classifies an automated failure (bug/script issue/flaky) and can draft the ticket.",
+      "when_to_use": "Investigating automated failures at scale, where manual triage is a bottleneck.",
+      "how_to_use": "Open a failed automated result, choose Katalon AI Assistant > Analyze / File Bug.",
+      "signal": "Root Cause Analyzer / Bug Reporter agent invocations logged.",
+      "next_step": "Roll out once basic Jira/ADO linking is already routine.",
+      "video": "uQbU_AX8muA",
+      "counted_for_operating": "Yes",
+      "counted_note": "Each message to Katalon AI counts (interact_katalon_ai).",
+      "released": null,
+      "docs": [
+        [
+          "AI Failure Grouping",
+          "https://docs.katalon.com/katalon-platform/analyze/reports-and-analytics-features#ai-failure-grouping"
+        ],
+        [
+          "Analyze automation error patterns",
+          "https://docs.katalon.com/katalon-platform/analytics/test-results-failures/analyze-automation-error-patterns#steps-to-analyze-automation-error-patterns"
+        ],
+        [
+          "Katalon AI: file a bug from a failure",
+          "https://docs.katalon.com/katalon-platform/katalon-ai-assistant#specialized-workflows"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "Requirement Traceability Report (automation evidence, compliance)",
+      "what_it_does": "End-to-end requirement-to-automated-test-to-execution-to-defect chain as audit evidence.",
+      "when_to_use": "Regulated environments (FDA 21 CFR Part 11, ISO 13485) need automation audit proof.",
+      "how_to_use": "Analyze > Coverage Analysis > Requirement Traceability.",
+      "signal": "Report accessed; high requirement-to-automated-test linkage coverage.",
+      "next_step": "Flag specifically to regulated-industry accounts (healthcare, finance, medtech).",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Its page is not in the counted list: reports, dashboards, trends, live monitor, release health.",
+      "released": null,
+      "docs": [
+        [
+          "Steps to analyze traceability",
+          "https://docs.katalon.com/katalon-platform/analytics/test-coverage/analyze-requirement-traceability#steps-to-analyze-requirement-traceability"
+        ],
+        [
+          "Traceability matrix view",
+          "https://docs.katalon.com/katalon-platform/analyze/reports/requirement-traceability-report#traceability-matrix-view"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "Test Execution Cloud at scale + Production Insights",
+      "what_it_does": "Cloud-scale cross-browser/device execution, plus telemetry that auto-generates missing regression tests.",
+      "when_to_use": "Coverage gaps vs. real user behavior are unknown, or infra scaling blocks progress.",
+      "how_to_use": "Configure Production Insights ingestion; review the auto-generated coverage-gap tests.",
+      "signal": "Production Insights configured; tests auto-generated from real user journeys.",
+      "next_step": "Position for mature accounts already strong across Intermediate features.",
+      "video": "q9bQeosCms0",
+      "counted_for_operating": "Yes",
+      "counted_note": "Runs on TestCloud count. Production Insights events do not.",
+      "released": null,
+      "docs": [
+        [
+          "Test Execution - Cloud overview",
+          "https://docs.katalon.com/katalon-testcloud/testcloud-overview"
+        ],
+        [
+          "Enable parallel test case execution",
+          "https://docs.katalon.com/katalon-testcloud/parallel-test-case-execution#enable-parallel-test-case-execution"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "Release Readiness dashboard & MCP entity management",
+      "what_it_does": "Cross-project release-gate view for automated coverage, plus programmatic entity management via MCP.",
+      "when_to_use": "Multiple teams/projects need a shared go/no-go signal, or workflows need automation.",
+      "how_to_use": "Analyze > Release Readiness; or connect an MCP client to manage entities via AI.",
+      "signal": "Release Readiness dashboard views; MCP server entity actions logged.",
+      "next_step": "Reserve for your most sophisticated, platform-mature accounts.",
+      "video": "zvwPhwtVgTo",
+      "counted_for_operating": "Yes",
+      "counted_note": "Opening Release health counts (view_dashboard). MCP actions do not.",
+      "released": null,
+      "docs": [
+        [
+          "Explore the dashboard",
+          "https://docs.katalon.com/katalon-platform/analyze/about-the-release-quality-dashboard#explore-the-dashboard"
+        ],
+        [
+          "MCP server: example use cases",
+          "https://docs.katalon.com/katalon-platform/testops-mcp-server#example-use-cases"
+        ]
+      ]
+    }
+  ],
+  "tm": [
+    {
+      "level": "Intermediate",
+      "name": "Katalon AI reads the live Jira issue for synced records",
+      "what_it_does": "Katalon AI reads the current Jira issue for synced requirements, and falls back to the Katalon True copy.",
+      "when_to_use": "A requirement synced from Jira may have changed since the last sync.",
+      "how_to_use": "Katalon AI chat: name the connected Jira tracker in your question (the note gives no menu path).",
+      "signal": "Needs Katalon AI on and a Jira connection. No event found for live Jira reads. 213 users messaged Katalon AI since Nov 19.",
+      "next_step": "Ask Katalon AI for the current status of one Jira-synced requirement.",
+      "video": "",
+      "counted_for_operating": "Yes",
+      "counted_note": "The chat message counts as interact_katalon_ai: 213 users since Nov 19 (fct_trueplatform_user_active_action). No event isolates live Jira reads.",
+      "released": "Nov 19, 2026",
+      "docs": [
+        [
+          "Use a connected app in a chat",
+          "https://docs.katalon.com/katalon-platform/connect-external-apps-to-katalon-ai-assistant#use-a-connected-app-in-a-chat"
+        ],
+        [
+          "Use Jira-mapped requirement fields",
+          "https://docs.katalon.com/katalon-platform/katalon-ai-assistant#use-jira-mapped-requirement-fields"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Custom Instructions are replaced by Agent Rules",
+      "what_it_does": "Custom Instructions retire account by account; suggested rules move to Agent Rules for admin review.",
+      "when_to_use": "Your team used Custom Instructions and the dialog disappears from your account.",
+      "how_to_use": "Project Settings > AI > Agent Rules > Needs your review.",
+      "signal": "Needs Katalon AI on. Agent Rules page opened by 13 users since Nov 19; Custom Instructions page by 1 user.",
+      "next_step": "A project admin reviews each suggested rule and accepts or dismisses it.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Settings pages are not counted. Messages sent in the chat count separately.",
+      "released": "Nov 19, 2026",
+      "docs": [
+        [
+          "Custom instructions moved to Agent Rules",
+          "https://docs.katalon.com/katalon-platform/ai-settings#custom-instructions-moved-to-agent-rules"
+        ],
+        [
+          "Review suggested rules",
+          "https://docs.katalon.com/katalon-platform/ai-settings#review-suggested-rules"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Choose context and knowledge sources per conversation",
+      "what_it_does": "Turn Knowledge Base and Project memory on or off for a single Katalon AI conversation.",
+      "when_to_use": "A chat should use only some of the project context.",
+      "how_to_use": "Katalon AI composer > Sources.",
+      "signal": "Needs Katalon AI on for the account. Sources toggled by 4 users since Nov 11.",
+      "next_step": "Switch Project memory off in one chat and compare answers.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Toggle event kai_conversation_source_toggled is not one of the seven counted actions. Messages sent in the chat count separately.",
+      "released": "Nov 12, 2026",
+      "docs": [
+        [
+          "Turn a source off for one conversation",
+          "https://docs.katalon.com/katalon-platform/ai-settings#turn-a-source-off-for-one-conversation"
+        ],
+        [
+          "Choose context and knowledge sources for a conversation",
+          "https://docs.katalon.com/katalon-platform/katalon-ai-assistant#choose-context-and-knowledge-sources-for-a-conversation"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Automatic tags for Agent Rules",
+      "what_it_does": "Katalon AI gives a tag to any rule added or imported without a valid one.",
+      "when_to_use": "Team adds or imports many Agent Rules.",
+      "how_to_use": "Project Settings > AI > Agent Rules.",
+      "signal": "Needs Katalon AI on for the account. Agent Rules page opened by 21 users since Nov 11.",
+      "next_step": "Import one rule and check the tag it receives.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Settings pages are not counted.",
+      "released": "Nov 12, 2026",
+      "docs": [
+        [
+          "Automatic tags",
+          "https://docs.katalon.com/katalon-platform/ai-settings#automatic-tags"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Dismiss all suggested rules or memories",
+      "what_it_does": "Clears every suggested rule or memory waiting for review in one click.",
+      "when_to_use": "Many suggestions wait and none are useful.",
+      "how_to_use": "Project Settings > AI > Agent Rules, or Personalization.",
+      "signal": "Needs Katalon AI on for the account. No event found in the data yet.",
+      "next_step": "Review the suggestions, then dismiss the ones you do not need.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Settings pages are not counted.",
+      "released": "Nov 12, 2026",
+      "docs": [
+        [
+          "Review suggested rules",
+          "https://docs.katalon.com/katalon-platform/ai-settings#review-suggested-rules"
+        ],
+        [
+          "Review suggested memories",
+          "https://docs.katalon.com/katalon-platform/ai-settings#review-suggested-memories"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Run with AI on desktop browsers and mobile native apps",
+      "what_it_does": "Run with AI covers desktop browsers and native mobile apps, with parallel test cases capped at your TestCloud license limit.",
+      "when_to_use": "Team wants AI runs beyond one test case at a time.",
+      "how_to_use": "Run with AI; the parallel test cases value cannot exceed your TestCloud license limit.",
+      "signal": "Needs AI on; desktop and mobile depend on your TestCloud license. No desktop or mobile run event found yet.",
+      "next_step": "Start Run with AI on up to five test cases.",
+      "video": "ijUVo-d7izI",
+      "counted_for_operating": "Yes",
+      "counted_note": "Run with AI messages count as interact_katalon_ai: 208 users, Nov 12-22, all chats, fct_trueplatform_user_active_action.",
+      "released": "Nov 12, 2026",
+      "docs": [
+        [
+          "Parallel test cases",
+          "https://docs.katalon.com/katalon-platform/execute/manual-executions/create-a-manual-test-run#parallel-test-cases"
+        ],
+        [
+          "Run with AI",
+          "https://docs.katalon.com/katalon-platform/execute/manual-executions/create-a-manual-test-run#run-with-ai"
+        ]
+      ]
+    },
+    {
+      "level": "Basic",
+      "name": "Ask Katalon AI product questions",
+      "what_it_does": "Katalon AI answers product questions from the public documentation inside the chat.",
+      "when_to_use": "A tester is stuck on how a feature works.",
+      "how_to_use": "Katalon AI Assistant, then ask a product question.",
+      "signal": "Needs Katalon AI on. Katalon AI chat used by 194 users since Nov 11, all chats.",
+      "next_step": "Ask one how-to question in the Katalon AI chat.",
+      "video": "",
+      "counted_for_operating": "Yes",
+      "counted_note": "Counted through Katalon AI messages (interact_katalon_ai): 208 users, 11,595 usetime on Nov 12 to 22, all chats, fct_trueplatform_user_active_action.",
+      "released": "Nov 12, 2026",
+      "docs": []
+    },
+    {
+      "level": "Advanced",
+      "name": "Client certificates in Run with AI on Windows Chrome 145",
+      "what_it_does": "Run with AI uses a client certificate named in a test case tag, for enabled accounts.",
+      "when_to_use": "App under test asks for a client certificate.",
+      "how_to_use": "Run with AI; name the certificate in a test case tag.",
+      "signal": "Needs the account enabled, and works only in Chrome 145 on Windows. No event found in the data yet.",
+      "next_step": "Ask Katalon support to enable it, then tag one test case.",
+      "video": "",
+      "counted_for_operating": "Yes",
+      "counted_note": "Counted through Katalon AI messages (interact_katalon_ai): 208 users, 11,595 usetime on Nov 12 to 22, all chats, fct_trueplatform_user_active_action.",
+      "released": "Nov 12, 2026",
+      "docs": []
+    },
+    {
+      "level": "Basic",
+      "name": "Enhanced Test Cases list view",
+      "what_it_does": "One tree shows folders and test cases across repositories, with search and details beside it.",
+      "when_to_use": "Team browses or searches many test cases.",
+      "how_to_use": "Tests > Test Cases.",
+      "signal": "Test Cases page opened by 587 users since Nov 11.",
+      "next_step": "Open Tests > Test Cases and search one folder.",
+      "video": "",
+      "counted_for_operating": "Yes",
+      "counted_note": "Page views are not counted, but editing counts as edit_test_case (au_tc_edited, 74 users on the list since Nov 11).",
+      "released": "Nov 11, 2026",
+      "docs": [
+        [
+          "Find and update test cases in the list",
+          "https://docs.katalon.com/katalon-platform/create-tests/manage-test-cases#find-and-update-test-cases-in-the-list"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Map Azure DevOps fields to requirements",
+      "what_it_does": "Choose which Azure DevOps work item fields sync and how they appear on requirements.",
+      "when_to_use": "Requirements need fields that sync by default does not show.",
+      "how_to_use": "Integrations > ALM and Test Management > Azure DevOps (Requirement Fields Mapping).",
+      "signal": "Integration settings pages opened by 9 users since Nov 11. No field-mapping event found.",
+      "next_step": "Ask the Account Admin to review the field mapping.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Integration settings are not a counted action.",
+      "released": "Nov 11, 2026",
+      "docs": [
+        [
+          "Additional requirement fields",
+          "https://docs.katalon.com/katalon-platform/integrations/alm-and-test-management/azure-devops-integration#additional-requirement-fields"
+        ],
+        [
+          "Requirements",
+          "https://docs.katalon.com/katalon-platform/integrations/alm-and-test-management/azure-devops-integration#requirements"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Keep requirement links on Azure DevOps test case import",
+      "what_it_does": "Imported Azure DevOps test cases keep their links to requirements that already exist.",
+      "when_to_use": "Team imports test cases from Azure DevOps.",
+      "how_to_use": "Import from Azure DevOps, then open the test case Linkages tab.",
+      "signal": "Linkages page opened by 7 users since Nov 11. No import event found.",
+      "next_step": "Import one test case and check its Linkages tab.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Import and linkage events are not in the counted sources.",
+      "released": "Nov 11, 2026",
+      "docs": [
+        [
+          "Import test cases from Azure DevOps",
+          "https://docs.katalon.com/katalon-platform/create-tests/create-new-test-cases#import-test-cases-from-azure-devops"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Optional Jira defect fields",
+      "what_it_does": "Configure extra Jira fields in the integration settings so Report Defect can fill them.",
+      "when_to_use": "Jira projects require fields beyond the default ones.",
+      "how_to_use": "Integrations > Jira, then Report Defect.",
+      "signal": "Link-defect button clicked by 10 users since Nov 11. No optional-field event found.",
+      "next_step": "Ask the Account Admin to add the required Jira fields.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Jira and defect events are not in the counted sources.",
+      "released": "Nov 11, 2026",
+      "docs": [
+        [
+          "Optional Jira custom fields",
+          "https://docs.katalon.com/katalon-platform/integrations/alm-and-test-management/jira-integration#optional-jira-custom-fields"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Run manual test cases once per dataset row",
+      "what_it_does": "Link a CSV dataset to a manual test case. Run with AI runs one session per row.",
+      "when_to_use": "Same flow needs many data sets and the team copies test cases.",
+      "how_to_use": "Tests > Datasets, import CSV, link on the DATA tab, use <<column>> in steps, Run with AI.",
+      "signal": "Dataset pages opened by 73 users since Oct 15.",
+      "next_step": "Run with AI on the linked test case.",
+      "video": "ijUVo-d7izI",
+      "counted_for_operating": "Yes",
+      "counted_note": "Counted through Run with AI messages. Dataset page views are not counted.",
+      "released": "Nov 5, 2026",
+      "docs": [
+        [
+          "Link a dataset to a test case",
+          "https://docs.katalon.com/katalon-platform/create-tests/run-manual-test-cases-with-datasets#link-a-dataset-to-a-test-case"
+        ],
+        [
+          "Run a data-bound test case with AI",
+          "https://docs.katalon.com/katalon-platform/create-tests/run-manual-test-cases-with-datasets#run-a-data-bound-test-case-with-ai"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Generated test cases call a shared test case",
+      "what_it_does": "Katalon AI starts generated cases with a Call Test Case step, such as one shared login case.",
+      "when_to_use": "Many test cases repeat the same login or setup flow.",
+      "how_to_use": "Add an Agent Rule or name the shared case in the prompt, then generate.",
+      "signal": "Generation messages counted from Katalon AI chat users.",
+      "next_step": "Add an Agent Rule naming the shared login case.",
+      "video": "",
+      "counted_for_operating": "Yes",
+      "counted_note": "Counted through Katalon AI chat messages.",
+      "released": "Nov 5, 2026",
+      "docs": [
+        [
+          "Call a manual test case",
+          "https://docs.katalon.com/katalon-platform/create-tests/call-a-manual-test-case-from-another-test-case#call-a-manual-test-case"
+        ],
+        [
+          "View call relationships",
+          "https://docs.katalon.com/katalon-platform/create-tests/call-a-manual-test-case-from-another-test-case#view-call-relationships"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Create and update test cases with every field through MCP",
+      "what_it_does": "Katalon AI sets tags, feature areas, custom types, requirements and call steps when creating test cases.",
+      "when_to_use": "Test cases must follow project organization without manual cleanup.",
+      "how_to_use": "Ask Katalon AI in chat, or call the tools from a connected agent.",
+      "signal": "Katalon AI users: 673 since Oct 1.",
+      "next_step": "Ask Katalon AI to tag and organize existing test cases.",
+      "video": "",
+      "counted_for_operating": "Yes",
+      "counted_note": "Only when asked in Katalon AI chat. Calls from a connected agent are not counted.",
+      "released": "Nov 5, 2026",
+      "docs": [
+        [
+          "MCP server: supported tools",
+          "https://docs.katalon.com/katalon-platform/testops-mcp-server#supported-tools"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "Account-level AI feature settings",
+      "what_it_does": "Admins switch AI features on or off for the whole account and see a change history.",
+      "when_to_use": "Admin must control which AI features the team may use.",
+      "how_to_use": "Administration > System > Configurations > AI SERVICES.",
+      "signal": "Admin-only page, rolling out by account.",
+      "next_step": "Confirm with the Account Admin which AI features stay on.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Admin settings are not a counted action.",
+      "released": "Nov 5, 2026",
+      "docs": [
+        [
+          "Choose which AI features are available",
+          "https://docs.katalon.com/katalon-platform/administer/administration-and-licensing-alternate/manage-systems/configurations/configure-ai-services#choose-which-ai-features-are-available"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Push test cases to Azure DevOps",
+      "what_it_does": "Export True Platform test cases to Azure DevOps as native test cases, fresh or by linkage.",
+      "when_to_use": "Team plans and tracks work in Azure DevOps.",
+      "how_to_use": "Choose Fresh or Linkage when pushing from a Cloud repository.",
+      "signal": "No push event found in the data yet.",
+      "next_step": "Connect Azure DevOps, then push one repository.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "No push event feeds a counted action.",
+      "released": "Oct 22, 2026",
+      "docs": [
+        [
+          "Push test cases to Azure DevOps",
+          "https://docs.katalon.com/katalon-platform/integrations/alm-and-test-management/manage-azure-devops-integration#push-test-cases-to-azure-devops"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "Memory suggestions from your edits and discards (early access)",
+      "what_it_does": "Edits and reasoned discards become suggestions Katalon AI can learn from after you accept them.",
+      "when_to_use": "Reviewers keep correcting the same AI-generated patterns.",
+      "how_to_use": "Open Personalization from the Katalon AI header, then accept, edit or dismiss.",
+      "signal": "Memory pages opened by 36 users since Oct 1.",
+      "next_step": "Review pending suggestions in Personalization.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Accepting a suggestion has no counted event.",
+      "released": "Oct 22, 2026",
+      "docs": [
+        [
+          "AI settings: Project Memory",
+          "https://docs.katalon.com/katalon-platform/ai-settings#project-memory"
+        ]
+      ]
+    },
+    {
+      "level": "Basic",
+      "name": "Tell Katalon AI why you discard a generated test case",
+      "what_it_does": "A Why discard? menu records your reason so Katalon AI learns what your team rejects.",
+      "when_to_use": "Team reviews AI-generated drafts and discards some.",
+      "how_to_use": "Pick a reason when discarding a draft.",
+      "signal": "Review events: 2,888 users since Oct 1.",
+      "next_step": "Pick a reason on each discard.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Discard is not a counted action.",
+      "released": "Oct 22, 2026",
+      "docs": [
+        [
+          "Generate test cases and test steps with AI (review and discard are steps 5 and 6)",
+          "https://docs.katalon.com/katalon-platform/create-tests/generate-test-cases-with-ai"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Charts and dashboards in Katalon AI chat (early access)",
+      "what_it_does": "Katalon AI answers data questions with chart pages inside the chat, saved under Artifacts.",
+      "when_to_use": "Leads want a quick health view without building dashboards.",
+      "how_to_use": "Ask Katalon AI for a weekly health dashboard.",
+      "signal": "Katalon AI users: 673 since Oct 1.",
+      "next_step": "Ask for a weekly health dashboard.",
+      "video": "",
+      "counted_for_operating": "Yes",
+      "counted_note": "Counted through Katalon AI chat messages.",
+      "released": "Oct 22, 2026",
+      "docs": [
+        [
+          "Katalon AI: analyze project health",
+          "https://docs.katalon.com/katalon-platform/katalon-ai-assistant#analyze-project-health-and-readiness"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Personalize what Katalon AI learns from conversations",
+      "what_it_does": "After a chat goes idle, Katalon AI suggests a personal memory or project rule from your corrections.",
+      "when_to_use": "Users repeat the same guidance in every chat.",
+      "how_to_use": "Review suggestions in Personalization. Admins review personal instructions under Project Settings > AI > Agent Rules > Needs your review.",
+      "signal": "Project memory pages opened by 4 users since Oct 1.",
+      "next_step": "Review suggestions under Needs your review.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Accepting a suggestion has no counted event.",
+      "released": "Oct 15, 2026",
+      "docs": [
+        [
+          "AI settings: how they work",
+          "https://docs.katalon.com/katalon-platform/ai-settings#how-the-settings-work"
+        ]
+      ]
+    },
+    {
+      "level": "Basic",
+      "name": "Edit AI-generated test cases during review",
+      "what_it_does": "Edit title, priority and steps of drafts in the side panel before saving them.",
+      "when_to_use": "Team generates test cases with Katalon AI and reviews drafts.",
+      "how_to_use": "Edit in the Katalon AI side panel, or ask Katalon AI to revise.",
+      "signal": "Review events: 2,888 users since Oct 1.",
+      "next_step": "Use Full review, then save the drafts.",
+      "video": "",
+      "counted_for_operating": "Unknown",
+      "counted_note": "Edit event au_tc_edited counts as edit_test_case. Genie cannot tell draft side-panel edits apart.",
+      "released": "Oct 15, 2026",
+      "docs": [
+        [
+          "Generate test cases and test steps with AI (edit drafts in step 5)",
+          "https://docs.katalon.com/katalon-platform/create-tests/generate-test-cases-with-ai"
+        ]
+      ]
+    },
+    {
+      "level": "Basic",
+      "name": "Track TestPak execution progress",
+      "what_it_does": "A live summary shows Passed, Blocked, Failed and Skipped counts for a manual execution.",
+      "when_to_use": "Team runs manual TestPak executions.",
+      "how_to_use": "Open the TestPak execution page.",
+      "signal": "TestPak pages opened by 135 users since Oct 1.",
+      "next_step": "Open the live summary during a manual run.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Manual runs have no job ID. Page views are not counted.",
+      "released": "Oct 15, 2026",
+      "docs": [
+        [
+          "TestPak: execute test cases",
+          "https://docs.katalon.com/katalon-platform/execute/generate-automated-tests-from-manual-executions#execute-test-cases"
+        ],
+        [
+          "Run manually in TestPak",
+          "https://docs.katalon.com/katalon-platform/execute/manual-executions/create-a-manual-test-run#run-manually"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Update a test case during a manual execution",
+      "what_it_does": "Move an active TestPak run to the latest test case version and keep results for unchanged steps.",
+      "when_to_use": "A test case is fixed while a manual run is in progress.",
+      "how_to_use": "The run owner updates the test case inside the active execution.",
+      "signal": "Version pages opened by 26 users since Oct 1.",
+      "next_step": "Update the case instead of restarting the run.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "No counted event for this action.",
+      "released": "Oct 8, 2026",
+      "docs": [
+        [
+          "Update a test case in a running TestPak run",
+          "https://docs.katalon.com/katalon-platform/create-tests/manage-test-case-versions#update-a-test-case-in-a-running-testpak-execution"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Compare test case versions",
+      "what_it_does": "See two versions side by side, with a short change summary on each version card.",
+      "when_to_use": "Reviewers need to see what changed before running or restoring.",
+      "how_to_use": "Test case > Versions tab > Compare.",
+      "signal": "Compare events: 10 users since Oct 8.",
+      "next_step": "Compare versions before restoring one.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Compare events are not mapped to a counted action.",
+      "released": "Oct 8, 2026",
+      "docs": [
+        [
+          "Compare two versions",
+          "https://docs.katalon.com/katalon-platform/create-tests/manage-test-case-versions#compare-two-versions"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Project context settings for Katalon AI",
+      "what_it_does": "Project Settings > AI gathers Knowledge Base, Agent Rules, Project Memory, and MCP & Skills.",
+      "when_to_use": "Team wants AI answers that follow project standards.",
+      "how_to_use": "Project Settings > AI.",
+      "signal": "AI settings pages viewed by 35 users since Oct 1.",
+      "next_step": "Ask the project admin to add Agent Rules.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Settings pages are not counted.",
+      "released": "Oct 1, 2026",
+      "docs": [
+        [
+          "AI settings: Knowledge Base",
+          "https://docs.katalon.com/katalon-platform/ai-settings#knowledge-base"
+        ],
+        [
+          "AI settings: Agent Rules",
+          "https://docs.katalon.com/katalon-platform/ai-settings#agent-rules"
+        ]
+      ]
+    },
+    {
+      "level": "Basic",
+      "name": "Create & manage manual test cases",
+      "what_it_does": "Authors manual test cases with steps, expected results, and test data in one workspace.",
+      "when_to_use": "Team runs manual scripts and needs a shared repository instead of spreadsheets.",
+      "how_to_use": "Tests > Test Cases > + Create; add steps, expected results, and data.",
+      "signal": "Manual test cases present (dim_test_case type = MANUAL).",
+      "next_step": "Organize into Manual Test Suites once case count grows past a handful.",
+      "video": "-Y7NlJMKoVE",
+      "counted_for_operating": "Yes",
+      "counted_note": "Creating a test case in True Platform counts (create_test_case); editing counts too.",
+      "released": null,
+      "docs": [
+        [
+          "Create a test case manually",
+          "https://docs.katalon.com/katalon-platform/create-tests/create-new-test-cases#create-test-case-manually"
+        ],
+        [
+          "Import test cases from CSV",
+          "https://docs.katalon.com/katalon-platform/create-tests/create-new-test-cases#import-test-cases"
+        ]
+      ]
+    },
+    {
+      "level": "Basic",
+      "name": "Manual Test Run execution",
+      "what_it_does": "Executes a manual test run in a focused workspace, capturing step-level pass/fail evidence.",
+      "when_to_use": "Validating behavior by hand, or for scenarios not yet automated.",
+      "how_to_use": "Executions > + Create > Create Manual Test Run; select tests, run.",
+      "signal": "fct_execution rows with test_case_type = MANUAL present.",
+      "next_step": "Try Run with AI once manual steps are written clearly enough for AI.",
+      "video": "ua9Ra89_EDI",
+      "counted_for_operating": "No",
+      "counted_note": "Manual runs have no job. 65,048 manual executions since September, none counted.",
+      "released": null,
+      "docs": [
+        [
+          "Execute a manual test run",
+          "https://docs.katalon.com/katalon-platform/execute/manual-executions/create-a-manual-test-run#execute-a-manual-test-run"
+        ]
+      ]
+    },
+    {
+      "level": "Basic",
+      "name": "Manual Test Suites",
+      "what_it_does": "Groups related manual test cases (Smoke, Regression, UAT) for one shared execution pass.",
+      "when_to_use": "More than a handful of manual cases exist and need a defined execution scope.",
+      "how_to_use": "Tests > Test Suites > + Create; choose Manual type, add manual test cases.",
+      "signal": "Manual-type test suites created; test cases attached to at least one.",
+      "next_step": "Add Customizable Fields & Tags once suites need finer slicing.",
+      "video": "",
+      "counted_for_operating": "Yes",
+      "counted_note": "Creating a suite in True Platform counts (create_test_suite).",
+      "released": null,
+      "docs": [
+        [
+          "Create a manual test suite",
+          "https://docs.katalon.com/katalon-platform/create-tests/create-new-test-suite-and-add-test-cases#create-test-suite-manually"
+        ]
+      ]
+    },
+    {
+      "level": "Basic",
+      "name": "Core Dashboards for manual status (Live Monitor, Analytics & Trends)",
+      "what_it_does": "At-a-glance view of manual run progress, pass/fail split, and tester activity.",
+      "when_to_use": "Daily/weekly check-ins on manual testing status without digging into raw data.",
+      "how_to_use": "Open Analyze > Dashboards from the project navigation; filter to manual runs.",
+      "signal": "Dashboard views logged (view_page / dashboard_interacted events).",
+      "next_step": "Graduate to Deep Reports (Defect Trends, Coverage) for root-cause work.",
+      "video": "nuURva_pTqc",
+      "counted_for_operating": "Yes",
+      "counted_note": "Opening Dashboards, Trends or Live monitor counts (view_dashboard).",
+      "released": null,
+      "docs": [
+        [
+          "Analytics & Trends components",
+          "https://docs.katalon.com/katalon-platform/analyze/about-the-analytics-and-trends-dashboard#analytics--trends-components"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Customizable Fields & Tags on manual test cases",
+      "what_it_does": "Adds metadata (priority, module, release, tester) to manual cases and runs for filtering.",
+      "when_to_use": "Team needs to slice manual coverage by feature area, release, or owner.",
+      "how_to_use": "Account Settings > System > Configurations > Customizable Fields; define fields.",
+      "signal": "Custom-field/tag actions logged; manual entities tagged beyond defaults.",
+      "next_step": "Use tagged data to build filtered dashboards for stakeholder/UAT reporting.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Custom field and tag events are not in the counted sources.",
+      "released": null,
+      "docs": [
+        [
+          "Customizable field types",
+          "https://docs.katalon.com/katalon-platform/administer/administration-and-licensing-alternate/manage-systems/configurations/customizable-fields#field-types-and-descriptions"
+        ],
+        [
+          "Apply values to test cases",
+          "https://docs.katalon.com/katalon-platform/project-settings/manage-system-fields-and-tags#apply-values-to-test-cases"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Linkages: Requirements to Manual Test Cases",
+      "what_it_does": "Connects manual test cases to Jira/ADO requirements and defects for traceability.",
+      "when_to_use": "Need to prove which requirements are covered by manual scripts, or trace a bug back.",
+      "how_to_use": "Open a manual test case, use the Linkages tab, link Requirements/Defects.",
+      "signal": "Linkage records present between manual test cases and requirements/defects.",
+      "next_step": "Layer on the Requirement Traceability Report once linkages are populated.",
+      "video": "ZlJ1dmZ7XXY",
+      "counted_for_operating": "No",
+      "counted_note": "Linkage events are not in the counted sources.",
+      "released": null,
+      "docs": [
+        [
+          "Linkages on a test case",
+          "https://docs.katalon.com/katalon-platform/create-tests/manage-test-cases#linkages"
+        ],
+        [
+          "Import linkages from CSV",
+          "https://docs.katalon.com/katalon-platform/create-tests/manage-test-cases#import-linkages"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Scheduling manual test runs",
+      "what_it_does": "Sets a future or recurring time for a manual test run to become due for execution.",
+      "when_to_use": "Recurring UAT cycles, pre-release manual sign-off, or release-calendar cadence.",
+      "how_to_use": "On the run creation screen, choose Schedule instead of Create Test Run.",
+      "signal": "create-test-schedule / schedule-test-run actions present for manual runs.",
+      "next_step": "Pair with Jira/ADO integration to auto-file defects from scheduled failures.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Manual runs have no job, and the schedule dialog is not counted.",
+      "released": null,
+      "docs": [
+        [
+          "Create a manual test run",
+          "https://docs.katalon.com/katalon-platform/execute/manual-executions/create-a-manual-test-run#create-a-manual-test-run"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Jira/ADO defect integration from manual runs",
+      "what_it_does": "Links a failed manual test step directly to a Jira/Azure DevOps issue for tracking.",
+      "when_to_use": "A manual tester finds a bug and needs to file or track it without leaving the run.",
+      "how_to_use": "From a failed manual result, use Create Defect, or link an existing issue.",
+      "signal": "Jira/defect-linking actions present on manual results.",
+      "next_step": "Add the Bug Reporter AI agent to draft tickets automatically from failures.",
+      "video": "e8SBsXDgILw",
+      "counted_for_operating": "No",
+      "counted_note": "Jira and defect events are not in the counted sources.",
+      "released": null,
+      "docs": [
+        [
+          "Create a bug from a test result",
+          "https://docs.katalon.com/katalon-platform/execute/report-bugs-from-test-results#create-a-bug-from-a-test-result"
+        ],
+        [
+          "Configure Jira at project level",
+          "https://docs.katalon.com/katalon-platform/integrations/alm-and-test-management/jira-integration#configure-jira-integration-at-project-level"
+        ],
+        [
+          "Push results to Azure DevOps",
+          "https://docs.katalon.com/katalon-platform/integrations/alm-and-test-management/manage-azure-devops-integration#push-test-results-to-azure-devops"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Deep Reports & sharing for manual coverage",
+      "what_it_does": "Drills into manual-specific analysis (Coverage, Defect Trends) and shares outside the team.",
+      "when_to_use": "Investigating a manual-testing gap or informing stakeholders/UAT sign-off.",
+      "how_to_use": "Analyze > Reports; pick a report type, or Share/Export a manual execution report.",
+      "signal": "Report views beyond dashboards; share-execution-report actions logged.",
+      "next_step": "Move to the Release Readiness dashboard for release-gate decisions.",
+      "video": "_vsxQJFKQn0",
+      "counted_for_operating": "Yes",
+      "counted_note": "Opening the Reports page counts (view_report).",
+      "released": null,
+      "docs": [
+        [
+          "Narrow the test results",
+          "https://docs.katalon.com/katalon-platform/analyze/reports/test-results-analysis-report#narrow-the-results"
+        ],
+        [
+          "Test Runs Analysis report features",
+          "https://docs.katalon.com/katalon-platform/analyze/reports/test-runs-analysis-report#report-features"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "Katalon AI Assistant: manual Test Planning & Generation",
+      "what_it_does": "Turns an uploaded requirement into refined, ambiguity-free manual test cases.",
+      "when_to_use": "A new requirement needs fast manual coverage, or existing coverage has gaps.",
+      "how_to_use": "Katalon AI Assistant > upload requirement > review and accept generated test cases.",
+      "signal": "AI-generated manual test cases present; requirement-linked generation events logged.",
+      "next_step": "Highest-leverage feature for teams still authoring every manual case by hand.",
+      "video": "oHBxiB5hAhQ",
+      "counted_for_operating": "Yes",
+      "counted_note": "Katalon AI messages count. Saved test cases count as create_test_case.",
+      "released": null,
+      "docs": [
+        [
+          "Generate test cases and test steps with AI",
+          "https://docs.katalon.com/katalon-platform/create-tests/generate-test-cases-with-ai"
+        ],
+        [
+          "Generate test cases with Katalon AI",
+          "https://docs.katalon.com/katalon-platform/use-katalon-ai-across-the-testing-life-cycle#generate-test-cases"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "Run with AI: Autonomous Test Runner",
+      "what_it_does": "Executes manual test steps autonomously, asking a human only when it needs input.",
+      "when_to_use": "Manual backlog is large, or the team wants to cut manual execution time.",
+      "how_to_use": "On a manual test run, choose Run with AI instead of Run Manually.",
+      "signal": "ai_manual_test_run_managed / autonomous execution events present.",
+      "next_step": "Prioritize for accounts with high manual-test volume but low run frequency.",
+      "video": "ijUVo-d7izI",
+      "counted_for_operating": "Yes",
+      "counted_note": "Only the messages to Katalon AI count. The manual run itself does not.",
+      "released": null,
+      "docs": [
+        [
+          "Run with AI",
+          "https://docs.katalon.com/katalon-platform/execute/manual-executions/create-a-manual-test-run#run-with-ai"
+        ],
+        [
+          "Run with AI via Katalon Tunnel",
+          "https://docs.katalon.com/katalon-testcloud/local-testing-with-testcloud/local-testing-with-testcloud-in-testops#run-tests-with-ai-via-katalon-tunnel"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "Requirement Traceability Report (manual evidence, compliance)",
+      "what_it_does": "End-to-end requirement-to-manual-test-to-execution-to-defect chain, usable as audit evidence.",
+      "when_to_use": "Regulated environments (FDA 21 CFR Part 11, ISO 13485) need manual-testing audit proof.",
+      "how_to_use": "Analyze > Coverage Analysis > Requirement Traceability.",
+      "signal": "Report accessed; high requirement-to-manual-test linkage coverage.",
+      "next_step": "Flag specifically to regulated-industry accounts (healthcare, finance, medtech).",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Its page is not in the counted list: reports, dashboards, trends, live monitor, release health.",
+      "released": null,
+      "docs": [
+        [
+          "Share or export the matrix for audits",
+          "https://docs.katalon.com/katalon-platform/analytics/test-coverage/analyze-requirement-traceability#step-3-shareexport-traceability-matrix-for-audits"
+        ],
+        [
+          "Traceability matrix view",
+          "https://docs.katalon.com/katalon-platform/analyze/reports/requirement-traceability-report#traceability-matrix-view"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "Release Readiness dashboard (manual sign-off view)",
+      "what_it_does": "Cross-project release-gate view combining manual sign-off status with automated results.",
+      "when_to_use": "Multiple teams/projects need a shared go/no-go signal before release.",
+      "how_to_use": "Analyze > Release Readiness; filter to manual test suite completion.",
+      "signal": "Release Readiness dashboard views; manual suites tracked toward the gate.",
+      "next_step": "Reserve for your most sophisticated, platform-mature accounts.",
+      "video": "zvwPhwtVgTo",
+      "counted_for_operating": "Yes",
+      "counted_note": "Opening Release health counts (view_dashboard).",
+      "released": null,
+      "docs": [
+        [
+          "Read the readiness result",
+          "https://docs.katalon.com/katalon-platform/analyze/about-the-release-quality-dashboard#read-the-readiness-result"
+        ]
+      ]
+    }
+  ],
+  "st": [
+    {
+      "level": "Advanced",
+      "name": "Hybrid mobile app testing",
+      "what_it_does": "Record and run native and WebView steps together in one mobile test.",
+      "when_to_use": "App mixes native screens and WebView content.",
+      "how_to_use": "Smart Mobile Recorder (menu path not given in the note).",
+      "signal": "No event found in the data yet.",
+      "next_step": "Record one hybrid screen with Smart Mobile Recorder.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted. The table comment of fct_trueplatform_user_active_action lists no Studio source.",
+      "released": "Oct 28, 2026",
+      "docs": [
+        [
+          "Overview",
+          "https://docs.katalon.com/katalon-studio/record-and-spy/mobile-record-and-spy-utilities/hybrid-mobile-apps-testing/hybrid-mobile-apps-testing-in-katalon-studio#overview"
+        ],
+        [
+          "Record a hybrid mobile app test",
+          "https://docs.katalon.com/katalon-studio/record-and-spy/mobile-record-and-spy-utilities/hybrid-mobile-apps-testing/hybrid-mobile-apps-testing-in-katalon-studio#record-a-hybrid-mobile-app-test"
+        ],
+        [
+          "Run a hybrid test case",
+          "https://docs.katalon.com/katalon-studio/record-and-spy/mobile-record-and-spy-utilities/hybrid-mobile-apps-testing/hybrid-mobile-apps-testing-in-katalon-studio#run-a-hybrid-test-case"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "BDD authoring through the Studio MCP Server",
+      "what_it_does": "Generate step definitions from feature-file steps with the writeStepDefinition tool.",
+      "when_to_use": "Team writes BDD feature files and wants steps generated.",
+      "how_to_use": "Call the writeStepDefinition tool from an MCP client.",
+      "signal": "Needs a paid plan (MCP Server is off for Free users). MCP tools called by 1,813 users since Oct 11.",
+      "next_step": "Generate step definitions for one feature file.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted. The table comment of fct_trueplatform_user_active_action lists no Studio source.",
+      "released": "Oct 28, 2026",
+      "docs": [
+        [
+          "BDD testing tools (writeStepDefinition)",
+          "https://docs.katalon.com/katalon-studio/studioassist/mcp-servers/katalons-built-in-mcp-servers#bdd-behavior-driven-development-testing-tools"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Postman environment import",
+      "what_it_does": "Import a Postman environment with its collection so variables carry into the API project.",
+      "when_to_use": "API tests already live in Postman.",
+      "how_to_use": "Import the Postman collection with its environment (menu path not given in the note).",
+      "signal": "Postman imports by 62 users since Oct 11, collections only, not environments.",
+      "next_step": "Import one collection together with its environment.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted. The table comment of fct_trueplatform_user_active_action lists no Studio source.",
+      "released": "Oct 28, 2026",
+      "docs": [
+        [
+          "Import a Postman collection or environment",
+          "https://docs.katalon.com/katalon-studio/test-objects/api-test-objects/import-web-service-objects/import-restful-from-postman-to-katalon-studio#import-a-postman-collection-or-environment"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Studio follows administrator AI controls",
+      "what_it_does": "Studio follows administrator AI controls from Katalon True; project AI settings sit under one master control.",
+      "when_to_use": "Admin must control which AI features Studio users may use.",
+      "how_to_use": "Project Settings.",
+      "signal": "No event found in the data yet.",
+      "next_step": "Confirm with the Account Admin which AI features stay on.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted. The table comment of fct_trueplatform_user_active_action lists no Studio source.",
+      "released": "Oct 28, 2026",
+      "docs": [
+        [
+          "Turn AI features on or off in Katalon Studio",
+          "https://docs.katalon.com/katalon-studio/studioassist/studioassist-preferences#turn-ai-features-on-or-off-in-katalon-studio"
+        ],
+        [
+          "Turn AI capabilities on or off for a project",
+          "https://docs.katalon.com/katalon-studio/studioassist/studioassist-preferences#turn-ai-capabilities-on-or-off-for-a-project"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "New Mobile element check keywords",
+      "what_it_does": "Mobile.isElement and Mobile.assertElement keywords give consistent checks on mobile elements.",
+      "when_to_use": "Mobile tests check whether elements exist or match.",
+      "how_to_use": "Call the Mobile.isElement* or Mobile.assertElement* keywords in a test (no menu path in the note).",
+      "signal": "No event found in the data yet.",
+      "next_step": "Replace one custom mobile check with these keywords.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted. The table comment of fct_trueplatform_user_active_action lists no Studio source.",
+      "released": "Oct 28, 2026",
+      "docs": [
+        [
+          "Available keywords by platform",
+          "https://docs.katalon.com/katalon-studio/keywords/using-keywords-in-katalon-studio/check-element-state-with-iselement-and-assertelement-keywords#available-keywords-by-platform"
+        ],
+        [
+          "Mobile locator and state notes",
+          "https://docs.katalon.com/katalon-studio/keywords/using-keywords-in-katalon-studio/check-element-state-with-iselement-and-assertelement-keywords#mobile-locator-and-state-notes"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Pause and resume Test Suite executions",
+      "what_it_does": "Pause a running suite between test cases and resume later without restarting it.",
+      "when_to_use": "A suite must stop for a fix or a shared environment.",
+      "how_to_use": "Job Progress > Pause / Resume.",
+      "signal": "No event found in the data yet.",
+      "next_step": "Pause one long suite run and resume it.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted. The table comment of fct_trueplatform_user_active_action lists no Studio source.",
+      "released": "Oct 7, 2026",
+      "docs": [
+        [
+          "Pause a test suite execution",
+          "https://docs.katalon.com/katalon-studio/execute-tests/pause-and-resume-a-test-suite-execution#pause-a-test-suite-execution"
+        ],
+        [
+          "Resume a test suite execution",
+          "https://docs.katalon.com/katalon-studio/execute-tests/pause-and-resume-a-test-suite-execution#resume-a-test-suite-execution"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "AND/OR query search in Dynamic Test Suite",
+      "what_it_does": "Combine tag filters with grouped AND and OR conditions to pick test cases.",
+      "when_to_use": "Test cases are selected by several tags.",
+      "how_to_use": "Dynamic Test Suite > Built-in Search > Query.",
+      "signal": "Dynamic Test Suite query opened by 242 users since Oct 11, all queries, not only AND/OR.",
+      "next_step": "Rebuild one tag filter as a grouped query.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted. The table comment of fct_trueplatform_user_active_action lists no Studio source.",
+      "released": "Oct 7, 2026",
+      "docs": [
+        [
+          "Built-in search with AND - OR conditions",
+          "https://docs.katalon.com/katalon-studio/manage-test-artifacts/dynamic-test-suite/manage-dynamic-test-suites-in-katalon-studio#built-in-search-with-and---or-conditions"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "Data binding through the MCP Server",
+      "what_it_does": "Create and manage data-driven configurations from an MCP client or AI agent.",
+      "when_to_use": "Many test cases need data binding set up in bulk.",
+      "how_to_use": "Ask through the Studio MCP Server (menu path not given in the note).",
+      "signal": "Needs a paid plan (MCP Server is off for Free users). MCP tools called by 1,813 users since Oct 11.",
+      "next_step": "Bind one data file through the MCP Server.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted. The table comment of fct_trueplatform_user_active_action lists no Studio source.",
+      "released": "Oct 7, 2026",
+      "docs": [
+        [
+          "Test case tools (writeTestCase writes data binding)",
+          "https://docs.katalon.com/katalon-studio/studioassist/mcp-servers/katalons-built-in-mcp-servers#test-case-tools"
+        ],
+        [
+          "Test suite tools (bindTestDataForTestSuite)",
+          "https://docs.katalon.com/katalon-studio/studioassist/mcp-servers/katalons-built-in-mcp-servers#test-suite-tools"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Editable XPath locator properties",
+      "what_it_does": "Add, edit, delete and clear XPath locators on Web Test Objects.",
+      "when_to_use": "Locators break and need small manual fixes.",
+      "how_to_use": "Test Object > Selection Method: XPath.",
+      "signal": "XPath edits by 113 users since Oct 11.",
+      "next_step": "Edit one broken XPath locator.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted. The table comment of fct_trueplatform_user_active_action lists no Studio source.",
+      "released": "Oct 7, 2026",
+      "docs": [
+        [
+          "Manage XPath entries for a Web test object",
+          "https://docs.katalon.com/katalon-studio/test-objects/web-test-objects/selection-methods-for-web-objects#manage-xpath-entries-for-a-web-test-object"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "Selenium Manager by default",
+      "what_it_does": "Driver updates use Selenium Manager, and you can switch back to WebDriverManager.",
+      "when_to_use": "Browser driver updates fail or lag behind browsers.",
+      "how_to_use": "Project Settings > Execution > WebUI > Driver Manager.",
+      "signal": "No event found in the data yet.",
+      "next_step": "Check the Driver Manager setting on one project.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted. The table comment of fct_trueplatform_user_active_action lists no Studio source.",
+      "released": "Oct 7, 2026",
+      "docs": [
+        [
+          "WebUI settings (Driver Manager option)",
+          "https://docs.katalon.com/katalon-studio/manage-projects/project-settings/execution-settings-in-katalon-studio#webui-settings"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Job Progress sidebar beside Katalon AI Assistant",
+      "what_it_does": "Job Progress opens beside Katalon AI Assistant in the right sidebar.",
+      "when_to_use": "Team watches a run while chatting with Katalon AI Assistant.",
+      "how_to_use": "Open Job Progress from the right sidebar (menu path not given in the note).",
+      "signal": "No event found in the data yet.",
+      "next_step": "Start a suite and keep Job Progress open in the sidebar.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted. The table comment of fct_trueplatform_user_active_action lists no Studio source.",
+      "released": "Oct 7, 2026",
+      "docs": [
+        [
+          "Job Progress view",
+          "https://docs.katalon.com/katalon-studio/get-started/workspace-settings/toolbars-and-views-in-katalon-studio#job-progress-view"
+        ]
+      ]
+    },
+    {
+      "level": "Basic",
+      "name": "Web/Mobile/Desktop Recorder & Object Spy",
+      "what_it_does": "Records clicks and actions on the app; auto-generates test steps and object locators.",
+      "when_to_use": "First tests, exploratory scripts, or teams without coding skills yet.",
+      "how_to_use": "Open Recorder, interact with the app, save captured steps as a test case.",
+      "signal": "Test cases created via Recorder; low custom-keyword or script usage.",
+      "next_step": "Move to Object Repository reuse + Data-Driven Testing as volume grows.",
+      "video": "FzTjW1ieB4M",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted.",
+      "released": null,
+      "docs": [
+        [
+          "Record from an existing test case",
+          "https://docs.katalon.com/katalon-studio/record-and-spy/webui-record-and-spy-utilities/katalon-web-recorder-plus#recording-from-an-existing-test-case"
+        ],
+        [
+          "Record a new test case",
+          "https://docs.katalon.com/katalon-studio/record-and-spy/webui-record-and-spy-utilities/record-web-utility-in-katalon-studio#record-a-new-test-case"
+        ]
+      ]
+    },
+    {
+      "level": "Basic",
+      "name": "Manual / Script Editor toggle",
+      "what_it_does": "Switches between plain-English manual steps and Groovy script view for one test case.",
+      "when_to_use": "Reviewing or editing recorded steps, or when a tester prefers a no-code view.",
+      "how_to_use": "Use the Manual and Script tabs on a test case; edits sync both ways.",
+      "signal": "Test cases with steps but no CustomKeywords calls in script view.",
+      "next_step": "Introduce custom keywords once repeated logic appears across cases.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted.",
+      "released": null,
+      "docs": [
+        [
+          "Choose how to create a script",
+          "https://docs.katalon.com/katalon-studio/create-test-cases/generate-test-steps-in-katalon-studio-script-view#choose-how-to-create-or-update-a-script"
+        ],
+        [
+          "Add and edit steps in Manual view",
+          "https://docs.katalon.com/katalon-studio/create-test-cases/generate-test-steps-in-katalon-studio-manual-view#add-and-edit-test-steps-manually"
+        ]
+      ]
+    },
+    {
+      "level": "Basic",
+      "name": "Run a Test Case / Test Suite locally",
+      "what_it_does": "Executes one or more test cases directly in Katalon Studio on a local browser or device.",
+      "when_to_use": "Day-to-day authoring, debugging a script, quick local verification.",
+      "how_to_use": "Right-click a test case or suite, choose Run, pick browser/profile.",
+      "signal": "Executions logged only from local IDE sessions.",
+      "next_step": "Move to Test Suite Collections + Katalon Runtime Engine to scale up.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted.",
+      "released": null,
+      "docs": [
+        [
+          "Execute a test case",
+          "https://docs.katalon.com/katalon-studio/execute-tests/how-to-execute-test-cases#execute-a-test-case"
+        ],
+        [
+          "Execute a test suite",
+          "https://docs.katalon.com/katalon-studio/execute-tests/how-to-execute-test-cases#execute-a-test-suite"
+        ]
+      ]
+    },
+    {
+      "level": "Basic",
+      "name": "Built-in keywords & basic verifications",
+      "what_it_does": "Ready-made actions (click, setText, verify) covering common Web/Mobile/API steps.",
+      "when_to_use": "Standard interactions and assertions that need no special logic.",
+      "how_to_use": "Drag from the keyword palette, or call directly in Script view.",
+      "signal": "Steps use only built-in keywords; no CustomKeywords class calls.",
+      "next_step": "Add a custom keyword once a step sequence repeats often.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted.",
+      "released": null,
+      "docs": [
+        [
+          "Verify Match keyword example",
+          "https://docs.katalon.com/katalon-studio/keywords/keyword-description-in-katalon-studio/common-assertions/common-verify-match"
+        ]
+      ]
+    },
+    {
+      "level": "Basic",
+      "name": "Detailed per-test-case HTML reports",
+      "what_it_does": "Generates a step-by-step HTML report for each run, with screenshots and failure detail.",
+      "when_to_use": "Debugging a failed local run or confirming exactly what a test did.",
+      "how_to_use": "Run a test case/suite; open the generated report from the Reports panel or output folder.",
+      "signal": "Reports opened/reviewed after runs; screenshots attached to failed steps.",
+      "next_step": "Move to Self-Healing + Smart Wait once failures trace back to flaky locators/timing.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted.",
+      "released": null,
+      "docs": [
+        [
+          "Export reports manually",
+          "https://docs.katalon.com/katalon-studio/test-reports/view-test-reports/view-test-suite-and-test-suite-collection-reports-in-katalon-studio#manually-export-reports"
+        ],
+        [
+          "Consolidated HTML report",
+          "https://docs.katalon.com/katalon-studio/test-reports/view-test-reports/view-test-suite-and-test-suite-collection-reports-in-katalon-studio#consolidated-html-report"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Data-Driven Testing (DDT)",
+      "what_it_does": "Runs the same test logic against many data rows from CSV, Excel, DB, or internal tables.",
+      "when_to_use": "Testing many input combinations, e.g. login with 50 credential sets.",
+      "how_to_use": "Bind a Data File or Object to a test case's or suite's data binding. Free plan cannot run data-driven tests.",
+      "signal": "Test cases with bound Data Files; multiple iterations logged per run.",
+      "next_step": "Prepare the account for AI-generated test data and dynamic test suites.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted.",
+      "released": null,
+      "docs": [
+        [
+          "Bind data in a test suite",
+          "https://docs.katalon.com/katalon-studio/data-driven-testing/data-driven-testing-in-a-test-suite#perform-data-binding-in-test-suite"
+        ],
+        [
+          "Bind data for web service requests",
+          "https://docs.katalon.com/katalon-studio/data-driven-testing/data-driven-testing-with-restful-web-service-requests#bind-data-in-the-test-suite"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Test Suites & Test Suite Collections",
+      "what_it_does": "Groups test cases into purpose-built suites (Smoke, Regression) and suites into collections.",
+      "when_to_use": "Organizing coverage by feature, release, or environment for repeatable runs.",
+      "how_to_use": "Tests Explorer > New > Test Suite / Test Suite Collection; add cases.",
+      "signal": "Free plan: 10 suites, no data-binding collections, no retry.",
+      "next_step": "Layer environment Profiles and scheduling for release-based execution.",
+      "video": "1XsexSpmssw",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted.",
+      "released": null,
+      "docs": [
+        [
+          "Create a test suite collection",
+          "https://docs.katalon.com/katalon-studio/manage-test-artifacts/manage-test-suite-collections-in-katalon-studio#create-a-new-test-suite-collection"
+        ],
+        [
+          "Execute a test suite collection",
+          "https://docs.katalon.com/katalon-studio/execute-tests/how-to-execute-test-cases#execute-a-test-suite-collection"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Custom Keywords (Groovy)",
+      "what_it_does": "Reusable methods that encapsulate multi-step logic, callable across many test cases.",
+      "when_to_use": "The same action sequence (login, API auth) repeats across tests.",
+      "how_to_use": "Tests Explorer > Keywords > New; annotate the method with @Keyword.",
+      "signal": "CustomKeywords.* calls appear in scripts; Keywords package is populated.",
+      "next_step": "Pair with Katalon AI Assistant to draft and explain keyword code faster.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted.",
+      "released": null,
+      "docs": [
+        [
+          "Create a custom keyword",
+          "https://docs.katalon.com/katalon-studio/keywords/custom-keywords/introduction-to-custom-keywords-in-katalon-studio#create-a-custom-keyword"
+        ],
+        [
+          "Custom keyword best practices",
+          "https://docs.katalon.com/katalon-studio/keywords/custom-keywords/custom-keywords-best-practices#best-practices-steps"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "API / Web Service testing",
+      "what_it_does": "Sends and validates REST/SOAP requests (auth, schema, response body) inside test flows.",
+      "when_to_use": "Validating backend/service layers, or combining UI and API in one flow.",
+      "how_to_use": "Create a Web Service Test Object; configure method, auth, verification script.",
+      "signal": "Web Service test objects present; OpenAPI/Swagger validation in use.",
+      "next_step": "Add AI-powered OpenAPI test generation once the API surface grows.",
+      "video": "wCgGz5TtK-A",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted.",
+      "released": null,
+      "docs": [
+        [
+          "Create web service request objects",
+          "https://docs.katalon.com/katalon-studio/data-driven-testing/data-driven-testing-with-restful-web-service-requests#create-web-service-request-objects-with-variables"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Self-healing, Smart Wait & Time Capsule",
+      "what_it_does": "Auto-adjusts broken object locators and dynamic wait times to cut flaky or broken tests.",
+      "when_to_use": "Tests break often from UI/DOM changes or timing issues.",
+      "how_to_use": "Enable Self-Healing / Smart Wait in Project Settings > Test Design. Smart Wait now waits for element readiness.",
+      "signal": "Low locator-break rate; self-healing events logged during runs.",
+      "next_step": "Combine with scheduled regression runs to catch drift automatically.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted.",
+      "released": null,
+      "docs": [
+        [
+          "Configure AI Self-healing",
+          "https://docs.katalon.com/katalon-studio/maintain-tests/self-healing-tests-in-katalon-studio#configure-ai-self-healing"
+        ],
+        [
+          "Enable or disable Smart Wait",
+          "https://docs.katalon.com/katalon-studio/record-and-spy/webui-record-and-spy-utilities/smart-wait-function#enabledisable-smart-wait-in-katalon-studio"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Intention Groups for generated test steps",
+      "what_it_does": "Groups AI-generated or recorded sub-steps under a named business intent (e.g. Login).",
+      "when_to_use": "Reviewing or maintaining AI-generated or recorded automation, not just writing it.",
+      "how_to_use": "In Manual Editor or Recorder Plus, select steps, right-click, choose Group.",
+      "signal": "Intention-grouped test steps present; faster review cycles on generated tests.",
+      "next_step": "Pair with StudioAssist so generated automation stays reviewable as volume grows.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio work is not counted.",
+      "released": null,
+      "docs": [
+        [
+          "Organize steps with intention groups",
+          "https://docs.katalon.com/katalon-studio/create-test-cases/generate-test-steps-in-katalon-studio-manual-view#organize-test-steps-with-intention-groups"
+        ],
+        [
+          "Intention groups in Script view",
+          "https://docs.katalon.com/katalon-studio/create-test-cases/generate-test-steps-in-katalon-studio-script-view#intention-groups-in-script-view"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "Katalon AI Assistant (StudioAssist)",
+      "what_it_does": "AI that generates or explains Groovy code, custom keywords, and test scripts from prompts.",
+      "when_to_use": "Speeding up scripting, onboarding new testers, writing complex custom logic.",
+      "how_to_use": "Select code or a prompt, right-click, choose Katalon AI Assistant > Generate/Explain Code.",
+      "signal": "AI test-case-generator / save-ai-gen-test-cases events present in activity.",
+      "next_step": "Best next unlock for teams stuck hand-writing every keyword.",
+      "video": "7E5JE6b85Uc",
+      "counted_for_operating": "No",
+      "counted_note": "StudioAssist chats are not counted. None matched the counted AI messages.",
+      "released": null,
+      "docs": [
+        [
+          "Katalon AI Assistant: AI capabilities",
+          "https://docs.katalon.com/katalon-studio/studioassist/studioassist-overview#ai-capabilities"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "Katalon Runtime Engine (KRE) + CI/CD pipelines",
+      "what_it_does": "Runs test suites headlessly from the command line inside Jenkins, Azure DevOps, or CircleCI.",
+      "when_to_use": "Tests must run automatically on every build or deploy, not manually.",
+      "how_to_use": "Package the project; invoke the KRE / katalonc command with suite and profile args.",
+      "signal": "Executions tagged with CI job IDs; scheduled/triggered, not manual, runs.",
+      "next_step": "Pair with parallel execution to cut pipeline runtime further.",
+      "video": "dREI33L7I2s",
+      "counted_for_operating": "No",
+      "counted_note": "Runs from Runtime Engine are not counted.",
+      "released": null,
+      "docs": [
+        [
+          "Runtime Engine: integration arguments",
+          "https://docs.katalon.com/katalon-studio/execute-tests/katalon-runtime-engine/command-line-syntax-in-katalon-runtime-engine#integration-arguments"
+        ],
+        [
+          "Generate a command with Command Builder",
+          "https://docs.katalon.com/katalon-studio/execute-tests/katalon-runtime-engine/get-started-with-katalon-runtime-engine#command-builder-in-katalon-studio"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "Test Execution Cloud (cross-browser/device grid)",
+      "what_it_does": "Runs tests at scale across many browsers, OSes, and real devices with no local setup.",
+      "when_to_use": "Cross-browser/device coverage is needed beyond local machine capacity.",
+      "how_to_use": "Select Test Execution Cloud as the environment when running a suite or collection.",
+      "signal": "Executions run against Cloud environments, not local-only browsers.",
+      "next_step": "Natural next step once local execution volume plateaus.",
+      "video": "gEz8ZYIYX9Q",
+      "counted_for_operating": "No",
+      "counted_note": "Runs started from Studio are not counted.",
+      "released": null,
+      "docs": [
+        [
+          "Enable TestCloud in Katalon Studio",
+          "https://docs.katalon.com/katalon-testcloud/integrations/enable-testcloud-integration-in-katalon-studio"
+        ],
+        [
+          "Test Execution - Cloud overview",
+          "https://docs.katalon.com/katalon-testcloud/testcloud-overview"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "Test-case-level parallel execution",
+      "what_it_does": "Runs multiple test cases inside a suite concurrently instead of one after another.",
+      "when_to_use": "Suite execution time is a bottleneck for release or CI cadence.",
+      "how_to_use": "Enable Parallel Execution and set Max Concurrent Instances in suite settings.",
+      "signal": "Concurrency configured above 1; shorter suite duration for the same test count.",
+      "next_step": "Combine with CI/CD to shrink pipeline feedback loops further.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Studio runs are not counted.",
+      "released": null,
+      "docs": [
+        [
+          "Parallel test case execution: introduction",
+          "https://docs.katalon.com/katalon-testcloud/parallel-test-case-execution#introduction"
+        ],
+        [
+          "Run suites in parallel mode",
+          "https://docs.katalon.com/katalon-studio/execute-tests/how-to-execute-test-cases#execute-a-test-suite-collection"
+        ]
+      ]
+    },
+    {
+      "level": "Advanced",
+      "name": "Multi-app-type flows + True Platform orchestration",
+      "what_it_does": "Combines Web, API, Mobile, and Desktop steps in one project, orchestrated via True Platform.",
+      "when_to_use": "End-to-end journeys span multiple app layers or channels.",
+      "how_to_use": "Add mixed test-object types in one project; sync or upload to True Platform.",
+      "signal": "Multiple test-object types in one project; results uploaded to True Platform.",
+      "next_step": "Pair with Production Insights to prioritize which journeys to cover next.",
+      "video": "p6PMMh_ZFuo",
+      "counted_for_operating": "No",
+      "counted_note": "Counts only once runs start from True Platform.",
+      "released": null,
+      "docs": [
+        [
+          "Upload reports automatically",
+          "https://docs.katalon.com/katalon-platform/integrations/codeless-automation-tool/katalon-studio-integration#upload-test-report-automatically"
+        ],
+        [
+          "Create an automated test run",
+          "https://docs.katalon.com/katalon-platform/execute/automated-executions/create-an-automated-test-run#create-an-automated-test-run"
+        ]
+      ]
+    }
+  ],
+  "tc": [
+    {
+      "level": "Intermediate",
+      "name": "New Live Testing interface by default",
+      "what_it_does": "Start live sessions without opting in to the new interface.",
+      "when_to_use": "Team checks bugs by hand on real browsers or devices.",
+      "how_to_use": "Live Testing.",
+      "signal": "Needs the Live Testing license. Live session pages opened by at least 7 users since Nov 11.",
+      "next_step": "Confirm the account owns Live Testing first.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Live Testing sessions are manual and not counted. No counted action in fct_trueplatform_user_active_action comes from /tc/live pages.",
+      "released": "Nov 11, 2026",
+      "docs": [
+        [
+          "Perform live testing on desktop",
+          "https://docs.katalon.com/katalon-testcloud/live-testing/live-desktop-testing#perform-live-testing-on-desktop"
+        ]
+      ]
+    },
+    {
+      "level": "Basic",
+      "name": "Run with AI on a TestCloud browser",
+      "what_it_does": "Choose OS, browser and version for Run with AI from a test list or test case.",
+      "when_to_use": "Team wants to run a test on a specific browser in one dialog.",
+      "how_to_use": "Run with AI > Environment, pick OS, browser, version. Licensed accounts get more choices.",
+      "signal": "Run with AI conversations: 304 users since Oct 1.",
+      "next_step": "Start Run with AI from a test case.",
+      "video": "ijUVo-d7izI",
+      "counted_for_operating": "Yes",
+      "counted_note": "Counted through Run with AI messages.",
+      "released": "Oct 22, 2026",
+      "docs": [
+        [
+          "Run with AI: choose the environment",
+          "https://docs.katalon.com/katalon-platform/execute/manual-executions/create-a-manual-test-run#run-with-ai"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Choose a Tunnel when starting Run with AI",
+      "what_it_does": "Pick a Tunnel or IP whitelisting from the Run with AI dialog for apps on a private network.",
+      "when_to_use": "App under test sits on a private network.",
+      "how_to_use": "Run with AI dialog > Tunnel or IP whitelisting.",
+      "signal": "Run with AI conversations: 304 users since Oct 1.",
+      "next_step": "Pick a Tunnel when starting Run with AI.",
+      "video": "Ole0rNrYomY",
+      "counted_for_operating": "Yes",
+      "counted_note": "Counted through Run with AI messages.",
+      "released": "Oct 15, 2026",
+      "docs": [
+        [
+          "Run with AI via Katalon Tunnel",
+          "https://docs.katalon.com/katalon-testcloud/local-testing-with-testcloud/local-testing-with-testcloud-in-testops#run-tests-with-ai-via-katalon-tunnel"
+        ]
+      ]
+    },
+    {
+      "level": "Basic",
+      "name": "Monitor TestCloud capacity and agent availability",
+      "what_it_does": "Run capacity strip shows running and queued sessions by license type and available agents.",
+      "when_to_use": "Runs queue and the team needs to see capacity.",
+      "how_to_use": "Open the Run capacity strip on Executions.",
+      "signal": "Strip opened by 215 users since Oct 1.",
+      "next_step": "Open the strip when runs queue.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Executions page and popover are not counted.",
+      "released": "Sep 30, 2026",
+      "docs": [
+        [
+          "What the capacity view shows",
+          "https://docs.katalon.com/katalon-testcloud/monitor-testcloud-license-usage#what-the-view-shows"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Live Testing desktop browser picker",
+      "what_it_does": "New picker lists mainstream and alternative browsers, older versions and legacy OS releases.",
+      "when_to_use": "Team checks bugs on older or alternative browsers.",
+      "how_to_use": "Live Testing > Desktop Browser.",
+      "signal": "Needs the Live Testing license.",
+      "next_step": "Confirm the account owns Live Testing first.",
+      "video": "ua9Ra89_EDI",
+      "counted_for_operating": "No",
+      "counted_note": "Live Testing sessions are manual and not counted.",
+      "released": "Nov 5, 2026",
+      "docs": [
+        [
+          "Perform live testing on desktop",
+          "https://docs.katalon.com/katalon-testcloud/live-testing/live-desktop-testing#perform-live-testing-on-desktop"
+        ]
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "name": "Private Devices filter in Live Testing",
+      "what_it_does": "Accounts with a private device pool can show only their private devices.",
+      "when_to_use": "Account owns a private device pool.",
+      "how_to_use": "Select Private Devices in Live Testing for mobile apps or browsers.",
+      "signal": "Needs a Private Device license.",
+      "next_step": "Confirm the account owns Private Device first.",
+      "video": "",
+      "counted_for_operating": "No",
+      "counted_note": "Live Testing sessions are manual and not counted.",
+      "released": "Oct 8, 2026",
+      "docs": [
+        [
+          "Perform live testing on mobile browser",
+          "https://docs.katalon.com/katalon-testcloud/live-testing/live-testing-on-mobile-browser#perform-live-testing-on-mobile-browser"
+        ],
+        [
+          "Use TestCloud private mobile devices",
+          "https://docs.katalon.com/katalon-testcloud/private-mobile-devices/use-testcloud-private-mobile-devices"
+        ]
+      ]
+    }
+  ]
+}

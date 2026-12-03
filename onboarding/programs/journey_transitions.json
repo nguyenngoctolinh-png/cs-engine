@@ -1,0 +1,275 @@
+{
+ "_meta": {
+  "title": "Authoritative transition matrix for the New Account shadow journey (Linh, 3 Dec 2026)",
+  "scope": "New Account only. Shadow mode: decisions are simulated, nothing is sent, no sending history is written.",
+  "rule": "Rules are evaluated in the listed order; the first rule whose condition is true decides. definitions/journey_matrix.md is generated from this file by scripts/check_journey.py --write.",
+  "spec": "spec/onboarding_communication_spec.md sections 3.1, 3.2, 4, 6; decision ids OB-018, OB-020, OB-050, OB-053 to OB-056, OB-101 to OB-108, OB-114, OB-117, OB-118, OB-120, OB-134, OB-137"
+ },
+ "limits": {
+  "consecutive_followups": 3,
+  "total_proactive": 6,
+  "recipient_gap_days": 7,
+  "hold_days": 7,
+  "deadline_weeks_by_licences": [
+   [
+    5,
+    4
+   ],
+   [
+    25,
+    5
+   ],
+   [
+    null,
+    6
+   ]
+  ],
+  "deadline_note": "1 to 5 licences four weeks, 6 to 25 five weeks, 26 or more six weeks; clock starts at the first onboarding action (OB-112)",
+  "individual": {
+   "total_proactive": 3,
+   "followups": 2,
+   "note": "1 initial plus at most 2 follow-ups (OB-105, OB-123)"
+  }
+ },
+ "statuses": [
+  "Achieved",
+  "Progressing",
+  "Stalled",
+  "Not Engaged",
+  "Insufficient Evidence"
+ ],
+ "followups": {
+  "FU1": {
+   "goal": "Address the barrier and enable the action",
+   "spec": "OB-053",
+   "content": "observable barrier first, else getting-started guidance; carries the one open action"
+  },
+  "FU2": {
+   "goal": "Show product value and discover expectations",
+   "spec": "OB-054",
+   "content": "a specific outcome and the expectation question; a recorded demo only when an approved video exists"
+  },
+  "FU3": {
+   "goal": "Clarify adoption intent",
+   "spec": "OB-055",
+   "content": "the intent question only"
+  }
+ },
+ "personalisation": {
+  "Not Engaged": "initial_adoption_failure",
+  "Stalled": "milestone_progression_failure",
+  "note": "Personalise follow-up content; they are not separate email types (OB-117)"
+ },
+ "rules": [
+  {
+   "id": "T01",
+   "when": "unsupported_family",
+   "decision": "Hold",
+   "email": "none",
+   "target": "none",
+   "fu": "keep",
+   "total": "keep",
+   "reason": "Out of scope: only New Account and Individual journeys are handled by this engine",
+   "spec": "Linh 3 Dec 2026"
+  },
+  {
+   "id": "T02",
+   "when": "suppressed",
+   "decision": "Suppress",
+   "email": "none",
+   "target": "none",
+   "fu": "keep",
+   "total": "keep",
+   "reason": "Opt-out, bounce or no-reply address: prohibited by a rule, never interchangeable with Hold",
+   "spec": "OB-021, OB-137"
+  },
+  {
+   "id": "T03",
+   "when": "human_reply",
+   "decision": "Pause",
+   "email": "none",
+   "target": "none",
+   "fu": "keep",
+   "total": "keep",
+   "reason": "Unresolved human reply pauses account-level proactive outreach; handle it, then reassess",
+   "spec": "OB-020, OB-137"
+  },
+  {
+   "id": "T04",
+   "when": "customer_waiting",
+   "decision": "Hold",
+   "email": "none",
+   "target": "none",
+   "fu": "keep",
+   "total": "keep",
+   "reason": "Customer waiting for Katalon (or case in progress): answer before any proactive email",
+   "spec": "OB-018, OB-134"
+  },
+  {
+   "id": "T05",
+   "when": "journey_closed",
+   "decision": "Close",
+   "email": "none",
+   "target": "none",
+   "fu": "keep",
+   "total": "keep",
+   "reason": "Journey already closed; never auto-restart",
+   "spec": "OB-114"
+  },
+  {
+   "id": "T06",
+   "when": "completed",
+   "decision": "Close",
+   "email": "none",
+   "target": "none",
+   "fu": "keep",
+   "total": "keep",
+   "reason": "All four milestones achieved: close outreach, keep eligible monitoring",
+   "spec": "OB-114"
+  },
+  {
+   "id": "T07",
+   "when": "deadline_reached",
+   "decision": "Close",
+   "email": "none",
+   "target": "none",
+   "fu": "keep",
+   "total": "keep",
+   "reason": "Customer achievement deadline reached: close the proactive sequence, record remaining milestones",
+   "spec": "OB-112, OB-114"
+  },
+  {
+   "id": "T08",
+   "when": "total_cap_reached",
+   "decision": "Close",
+   "email": "none",
+   "target": "none",
+   "fu": "keep",
+   "total": "keep",
+   "reason": "Six proactive emails sent: close; the total counter is never reset and progress after the limit does not allow another email",
+   "spec": "OB-104, OB-108"
+  },
+  {
+   "id": "T18",
+   "when": "individual_cap_reached",
+   "decision": "Close",
+   "email": "none",
+   "target": "none",
+   "fu": "keep",
+   "total": "keep",
+   "reason": "Individual journey limit reached: one initial plus at most two follow-ups",
+   "spec": "OB-105"
+  },
+  {
+   "id": "T09",
+   "when": "insufficient_evidence",
+   "decision": "Hold",
+   "email": "none",
+   "target": "none",
+   "fu": "keep",
+   "total": "keep",
+   "reason": "Progress cannot be reliably assessed: Hold and validate evidence; missing evidence is never inactivity",
+   "spec": "OB-052, OB-120"
+  },
+  {
+   "id": "T20",
+   "when": "individual_progress_undefined",
+   "decision": "Hold",
+   "email": "none",
+   "target": "none",
+   "fu": "keep",
+   "total": "keep",
+   "reason": "Progress handling for an individual journey is not defined (OB-123 defines FU1 and FU2 only): Hold and validate",
+   "spec": "OB-123"
+  },
+  {
+   "id": "T10",
+   "when": "rate_limited",
+   "decision": "Hold",
+   "email": "none",
+   "target": "none",
+   "fu": "keep",
+   "total": "keep",
+   "reason": "At most one proactive email per recipient in a rolling 7 days: Hold until the gap has passed",
+   "spec": "OB-106"
+  },
+  {
+   "id": "T11",
+   "when": "achieved",
+   "decision": "Send",
+   "email": "milestone",
+   "target": "next",
+   "fu": "reset",
+   "total": "increment",
+   "reason": "Milestone achieved: next eligible milestone; consecutive follow-up counter resets, total does not",
+   "spec": "OB-101, OB-117"
+  },
+  {
+   "id": "T12",
+   "when": "progressing",
+   "decision": "Send",
+   "email": "milestone_guidance",
+   "target": "same",
+   "fu": "reset",
+   "total": "increment",
+   "reason": "Meaningful progress: acknowledge it and guide the remaining actions; the discovery sequence stops",
+   "spec": "OB-117, OB-118"
+  },
+  {
+   "id": "T13",
+   "when": "discovery_exhausted",
+   "decision": "Close",
+   "email": "none",
+   "target": "none",
+   "fu": "keep",
+   "total": "keep",
+   "reason": "Three consecutive follow-ups without meaningful progress: close; record Adoption Intent Unknown",
+   "spec": "OB-103, OB-056"
+  },
+  {
+   "id": "T14",
+   "when": "stalled_or_not_engaged_fu1",
+   "decision": "Send",
+   "email": "FU1",
+   "target": "same",
+   "fu": "increment",
+   "total": "increment",
+   "reason": "No meaningful progress: first follow-up addresses the barrier and enables the action",
+   "spec": "OB-053"
+  },
+  {
+   "id": "T15",
+   "when": "stalled_or_not_engaged_fu2",
+   "decision": "Send",
+   "email": "FU2",
+   "target": "same",
+   "fu": "increment",
+   "total": "increment",
+   "reason": "Still no meaningful progress: second follow-up shows product value and asks about expectations",
+   "spec": "OB-054"
+  },
+  {
+   "id": "T16",
+   "when": "stalled_or_not_engaged_fu3",
+   "decision": "Send",
+   "email": "FU3",
+   "target": "same",
+   "fu": "increment",
+   "total": "increment",
+   "reason": "Still no meaningful progress: third follow-up asks about adoption intent",
+   "spec": "OB-055"
+  },
+  {
+   "id": "T17",
+   "when": "no_new_value",
+   "decision": "Hold",
+   "email": "none",
+   "target": "none",
+   "fu": "keep",
+   "total": "keep",
+   "reason": "Every email must add new customer value; nothing new is available, so nothing is sent",
+   "spec": "Linh 3 Dec 2026"
+  }
+ ],
+ "note_order": "T17 is a post-check: it replaces any Send decision whose content plan has no new value key."
+}

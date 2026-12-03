@@ -1,0 +1,971 @@
+{
+ "_meta": {
+  "rule": "One field per row: next.first (first missing step). do, who, video and options are read from this table by script, never typed per account. Linh, 2 Dec 2026.",
+  "created": "2026-12-02",
+  "word_limit": "20 words or fewer per field, plain English, no customer names",
+  "admin_only_pattern": "who names Account Admin and the action: steps a, b, c, s (and Git in l)",
+  "step_definition_sources": {
+   "True Automation a-d": "agents/onboarding/all-check-program-steps.md, 'True Automation required steps' (Team)",
+   "True Automation e-g": "all-check-program-steps.md Milestone 1 and 2; programs/true_automation_videos.md",
+   "True Automation h-k": "all-check-program-steps.md Milestone 3; definitions/signals.md",
+   "True Automation l-p": "all-check-program-steps.md Milestone 4; programs/true_automation_videos.md",
+   "True Manual a-c": "same Team steps as True Automation; programs/true_manual_videos.md Setup",
+   "True Manual q, r": "programs/true_manual_videos.md M1 and M2; definitions/signals.md 'True Manual M1 and M2' (Linh, 2 Dec 2026)",
+   "True Manual s-u": "step statuses kept from 1 Dec 2026 (not approved by Linh); programs/true_manual_videos.md",
+   "video ids": "programs/true_automation_videos.md, programs/true_manual_videos.md, onboarding-video-library; never guessed",
+   "pairs": "programs/ai_pairs.json 'lookup' keyed by program and without-AI video id; step t has key __step_t_no_video__"
+  },
+  "templates": "{n} = users lacking a project role, read from steps.c evidence; {last_upload} = date in steps.f evidence",
+  "with_ai_note": "Available when AI is turned on for your organization",
+  "no_ai_text": "no AI version",
+  "ai_titles": {
+   "7E5JE6b85Uc": "Write steps with AI (StudioAssist)",
+   "uQbU_AX8muA": "Investigate failures with Katalon AI",
+   "AKJpdyQ_DFM": "Generate test cases from an Excel file",
+   "oHBxiB5hAhQ": "Generate test cases from Jira stories",
+   "ijUVo-d7izI": "Run with AI",
+   "8neAUZMYwBQ": "Create AI test cases from text"
+  },
+  "keep_out": "uQbU_AX8muA never for True Manual (pairs file has no such key)",
+  "no_video_note": "No video for this step yet",
+  "first_step_exceptions": {
+   "1449573": {
+    "step": "a",
+    "decided": "2026-12-02 by Linh",
+    "reason": "0 real projects; activity only in sample or trial projects"
+   }
+  },
+  "milestone_field": "Every step entry carries milestone (1 to 4 = the bar milestone; Setup counts as 1). next.milestone = milestone of next.first[0].step, or of the no_missing_step case. Linh, 2 Dec 2026. True Automation a,b,c,d,e = 1; f,g = 2; h,i,j,k = 3; l,m,n,o,p = 4. True Manual a,b,c,s,q = 1; r = 2; t = 3; u = 4.",
+  "order_rule_m3_before_m4": "True Automation, stage_scan.json signals.milestones.m3 not true, first step in l,m,n,o,p: next.first starts with the first missing M3 step (h, i, j, k order; only status missing); the M4 steps follow (list kept at 3 steps). If no M3 step is missing the first stays. Linh, 2 Dec 2026.",
+  "ownership_rule": "Customer text never says 'no AI version', 'if owned' or '(owned)'. Step m text depends on accounts.json owns.testcloud.owned (true: TestCloud variant; false or unknown: Local Agent only). The internal field options.with_ai may hold 'no AI version'.",
+  "route_rule": "Linh 3 Dec 2026: one source. Milestone content (checklist, sentence, bar label) is generated from this file. Steps with setup true are shown first as Set up. Milestone status follows stage_scan m1..m4; THIS WEEK is the first unreached milestone. TA M1 steps e, e2, e3 are all done when any Studio or KRE run exists in fct_execution (step e status), otherwise missing."
+ },
+ "true_automation": {
+  "a": {
+   "first": "Account Admin creates a True Platform project so the team has a place for tests and results",
+   "do": "Create a True Platform project so tests and results have a place to live",
+   "who": "Account Admin creates a True Platform project",
+   "video": "HDVi4-jM728",
+   "milestone": 1,
+   "product": "Katalon True Platform",
+   "clause": "a True Platform project exists",
+   "done_text": "You have a project in True Platform.",
+   "setup": true,
+   "evidence_source": "dim_testops_project",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "window": "all_time",
+   "investigate": "Check dim_testops_project for a real project (not sample or Trial #); ask the admin whether a project exists.",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Setup: create project. Produces no counted event: the 7 action_names are authoring, AI, run, report and dashboard actions. Source: action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names"
+  },
+  "b": {
+   "first": "Account Admin invites members and assigns True Platform licences so the team can start",
+   "do": "Invite members and assign True Platform licences",
+   "who": "Account Admin invites members and assigns True Platform licences",
+   "video": "H7107k05Ea0",
+   "milestone": 1,
+   "product": "Katalon True Platform",
+   "clause": "licences are assigned to your team",
+   "done_text": "Your team has True Platform licences.",
+   "setup": true,
+   "evidence_source": "dim_license_allocation, dim_license_source",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "window": "all_time",
+   "investigate": "Check live seats in dim_license_allocation and the admin page; ask the admin to assign licences.",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Setup: invite members, assign licences. Produces no counted event: the 7 action_names are authoring, AI, run, report and dashboard actions. Source: action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names"
+  },
+  "c": {
+   "first": "Add {n} licensed users to the project so they can open it",
+   "do": "Add licensed users to the project with a project role so they can open it",
+   "who": "Account Admin adds licensed users to the project",
+   "video": "UnKOkh1iTR8",
+   "milestone": 1,
+   "product": "Katalon True Platform",
+   "clause": "your team can open the project",
+   "done_text": "Your team members have a project role.",
+   "setup": true,
+   "evidence_source": "bridge_account_user",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "first_one": "Add 1 licensed user to the project so they can open it",
+   "window": "all_time",
+   "investigate": "Check the project member list: a user without a project role cannot open the project.",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Setup: project membership. Produces no counted event: the 7 action_names are authoring, AI, run, report and dashboard actions. Source: action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names"
+  },
+  "p1": {
+   "first": "Review the account role and project role of each user",
+   "do": "Review the account role and project role of each user",
+   "who": "Team members: review the account role and project role of each user",
+   "video": "QRmMfa_nhTk",
+   "milestone": 1,
+   "product": "Katalon True Platform",
+   "evidence_source": "none (program guide only)",
+   "clause": "review the account role and project role of each user",
+   "done_text": "Done: review the account role and project role of each user",
+   "plan_only": true,
+   "window": "all_time",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Setup: review roles. Produces no counted event: the 7 action_names are authoring, AI, run, report and dashboard actions. Source: action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names"
+  },
+  "p2": {
+   "first": "Download and activate Katalon Studio",
+   "do": "Download and activate Katalon Studio",
+   "who": "Team members: download and activate Katalon Studio",
+   "video": "LKG48Z1LK6k",
+   "milestone": 1,
+   "product": "Katalon Studio",
+   "evidence_source": "none (program guide only)",
+   "clause": "download and activate Katalon Studio",
+   "done_text": "Done: download and activate Katalon Studio",
+   "plan_only": true,
+   "window": "all_time",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Studio-side: download and activate Studio. No Studio action_name in the table; counted_sources: Studio work, uploads and StudioAssist chats not included (0 of 27,336 matched). Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec)"
+  },
+  "e": {
+   "first": "Create a test case in Studio (record a web test)",
+   "do": "Create a test case in Studio by recording a web test",
+   "who": "Studio users record a web test",
+   "video": "FzTjW1ieB4M",
+   "milestone": 1,
+   "product": "Katalon Studio",
+   "clause": "create a test case in Studio",
+   "done_text": "A test case exists in your Studio project.",
+   "evidence_source": "fct_execution",
+   "with_ai": [
+    "7E5JE6b85Uc"
+   ],
+   "window": "all_time",
+   "investigate": "Check fct_execution for Studio or KRE runs; ask whether the team runs tests in Studio.",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Studio-side: create test case in Studio. No Studio action_name in the table; counted_sources: Studio work, uploads and StudioAssist chats not included (0 of 27,336 matched). Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec)",
+   "value": "Recording turns your clicks into a test, so you can start without coding.",
+   "outcome": "your first test case appears in your Studio project.",
+   "done_when": "You have a test case in your Studio project."
+  },
+  "e2": {
+   "first": "Create a test suite in Studio",
+   "do": "Create a test suite in Studio",
+   "who": "Studio users create a test suite",
+   "video": "1XsexSpmssw",
+   "milestone": 1,
+   "product": "Katalon Studio",
+   "clause": "create a test suite in Studio",
+   "done_text": "A test suite exists in your Studio project.",
+   "evidence_source": "fct_execution",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "requires": [
+    "e"
+   ],
+   "window": "all_time",
+   "investigate": "Same as the Studio run check: fct_execution Studio or KRE runs.",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Studio-side: create test suite in Studio. No Studio action_name in the table; counted_sources: Studio work, uploads and StudioAssist chats not included (0 of 27,336 matched). Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec)",
+   "value": "A suite groups test cases, so you can run them together.",
+   "outcome": "your suite appears in your Studio project.",
+   "done_when": "You have a test suite in your Studio project.",
+   "prereq": "a test case in your Studio project.",
+   "prereq_steps": [
+    "e"
+   ]
+  },
+  "e3": {
+   "first": "Run the test suite in Studio",
+   "do": "Run the test suite in Studio",
+   "who": "Studio users run the test suite",
+   "video": null,
+   "milestone": 1,
+   "product": "Katalon Studio",
+   "doc": "https://docs.katalon.com/katalon-studio/execute-tests/execute-test-suites-in-katalon-studio",
+   "clause": "run the suite in Studio",
+   "done_text": "Your suite has run in Studio.",
+   "evidence_source": "fct_execution",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "requires": [
+    "e2"
+   ],
+   "window": "all_time",
+   "investigate": "Same as the Studio run check: fct_execution Studio or KRE runs.",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Studio-side: run suite in Studio; execute_test_case needs fct_testops_execution job_id not null, Studio runs are not counted. No Studio action_name in the table; counted_sources: Studio work, uploads and StudioAssist chats not included (0 of 27,336 matched). Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec)",
+   "value": "A suite run shows which test cases pass and which fail.",
+   "outcome": "the run report opens in Studio with each result.",
+   "done_when": "You have run your suite in Studio.",
+   "prereq": "a test suite in your Studio project.",
+   "prereq_steps": [
+    "e2"
+   ]
+  },
+  "f": {
+   "first": "Turn on the Studio integration (Project > Settings > Katalon TestOps; older: Katalon True Platform), then run a suite",
+   "do": "Turn on the Studio integration under Project > Settings > Katalon TestOps (older: Katalon True Platform)",
+   "who": "Studio users turn on the integration and run a suite",
+   "video": "_PliEdCEEao",
+   "variant_stopped": {
+    "first": "Last upload to True Platform was {last_upload}; run a suite in Studio with the integration on",
+    "do": "Run a suite in Studio with the integration on so results reach True Platform again",
+    "who": "Studio users run a suite with the integration on",
+    "video": "_PliEdCEEao"
+   },
+   "variant_rule": "stopped when steps.f evidence says 'over 60 days ago'; {last_upload} read from that evidence (rule 4, no cause stated)",
+   "milestone": 2,
+   "product": "Katalon Studio and Katalon True Platform",
+   "doc": "https://docs.katalon.com/katalon-studio/get-started/workspace-settings/integrate-katalon-platform-with-katalon-studio",
+   "clause": "turn on the Studio integration with True Platform",
+   "done_text": "Studio sends your results to True Platform.",
+   "evidence_source": "stg_testops__execution",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "requires": [
+    "e3"
+   ],
+   "window": "all_time",
+   "investigate": "Check Studio integration (Project > Settings > Katalon TestOps) and last upload date; M2 can come from other run sources.",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Integration/upload setting. Uploaded results are listed as not counted in counted_sources; no upload action_name. Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec)",
+   "value": "Results stop living only on one laptop.",
+   "outcome": "each Studio suite run appears in True Platform.",
+   "done_when": "Your Studio results show in True Platform.",
+   "prereq": "a suite that has run in Studio.",
+   "prereq_steps": [
+    "e3"
+   ]
+  },
+  "g": {
+   "first": "Open Reports in True Platform",
+   "do": "Open Reports to see the results of your runs",
+   "who": "Reviewers open Reports",
+   "video": "_vsxQJFKQn0",
+   "milestone": 2,
+   "product": "Katalon True Platform",
+   "clause": "open your run results in Reports",
+   "done_text": "You have opened your run results in Reports.",
+   "evidence_source": "none yet (not measurable)",
+   "with_ai": [],
+   "requires": [
+    "f"
+   ],
+   "window": "all_time",
+   "link_pending": "Reports: no page_url pattern in step_check _meta; no link",
+   "investigate": "Report views are merged with other pages in the data: ask the customer to confirm in the product.",
+   "watu": "yes",
+   "watu_source": "counted_action_check 2026-12-03: action_name view_report (573 accounts, 2515 rows, 28d), view_dashboard (1768 accounts, 14222 rows, 28d); counted_sources: reports page views map to view_report / view_dashboard. Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec); action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names; 28d list in this file",
+   "single_option": "no with-AI video exists for this step (the Katalon AI failure video belongs to step h)",
+   "value": "Pass and fail counts are ready when asked.",
+   "outcome": "a list of your runs with their results.",
+   "done_when": "You have opened your run results in Reports.",
+   "prereq": "results shared from Studio.",
+   "prereq_steps": [
+    "f"
+   ]
+  },
+  "h": {
+   "first": "Review why a test failed in True Platform",
+   "do": "Open a failed result in True Platform and find its likely cause",
+   "who": "Any licensed user opens a failed result and finds its cause",
+   "video": "_vsxQJFKQn0",
+   "milestone": 3,
+   "product": "Katalon True Platform",
+   "clause": "review why a test failed",
+   "done_text": "You have opened a failed result and found its likely cause.",
+   "evidence_source": "fct_testops_ai_user_activity",
+   "with_ai": [
+    "uQbU_AX8muA"
+   ],
+   "window": "m3",
+   "investigate": "Check test_analysis_agent rows in fct_testops_ai_user_activity; ask whether AI features are on.",
+   "watu": "yes",
+   "watu_source": "counted_action_check 2026-12-03 (unknown): Asking Katalon AI matches interact_katalon_ai (454 accounts, 28d), but the table gives no agent column, so a message to the failed-result agent (test_analysis_agent in fct_testops_ai_user_activity) cannot be confirmed as inside it. Tried: DESCRIBE (5 columns, none identifies agent). Linh 3 Dec 2026 requires yes or no. Judgement: asking Katalon AI is an interact_katalon_ai event and Use Katalon AI is one of the six counted activities. The data cannot confirm that the failed-result agent is inside interact_katalon_ai.",
+   "value": "Finding the cause early keeps the same failure from coming back.",
+   "prereq": "a run with a failed result in True Platform.",
+   "outcome": "the likely cause of that failed result.",
+   "done_when": "You have opened a failed result and found its likely cause in True Platform.",
+   "prereq_steps": [
+    "f"
+   ],
+   "outcome_method": "manual: open the result, read the error, screenshot and log; AI-assisted: ask Katalon AI (alternative method, not shown in emails)",
+   "manual_unobservable": true,
+   "evidence_note": "Only the AI-assisted method is observable (test_analysis_agent rows in fct_testops_ai_user_activity). Manual review leaves no signal, so a missing AI row means Unknown, not missing."
+  },
+  "i": {
+   "first": "Open Trends to see quality over time",
+   "do": "Open Trends to see how results change over time",
+   "who": "Reviewers open Trends",
+   "video": "GeFKXGFRV0s",
+   "milestone": 3,
+   "product": "Katalon True Platform",
+   "clause": "open Trends",
+   "done_text": "You have opened Trends.",
+   "evidence_source": "fct_user_usage",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "window": "m3",
+   "link": "https://{katone_domain}.katalon.io/project/{project_id}/home/analytics-trends",
+   "investigate": "Check Trends page views and their last date in tou_pages; ask the customer to open the page.",
+   "watu": "yes",
+   "watu_source": "counted_action_check 2026-12-03: action_name view_report (573 accounts, 2515 rows, 28d), view_dashboard (1768 accounts, 14222 rows, 28d); counted_sources: analytics-trends page views map to view_report / view_dashboard. Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec); action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names; 28d list in this file",
+   "value": "A drop is easiest to fix while it is new.",
+   "prereq": "results from several runs in True Platform.",
+   "outcome": "a chart of your results over time.",
+   "done_when": "You have opened Trends in your project.",
+   "prereq_steps": [
+    "f"
+   ]
+  },
+  "j": {
+   "first": "Open Release health to check release readiness",
+   "do": "Open Release health to check if a release is ready",
+   "who": "Reviewers open Release health",
+   "video": "zvwPhwtVgTo",
+   "milestone": 3,
+   "product": "Katalon True Platform",
+   "clause": "open Release health",
+   "done_text": "You have opened Release health.",
+   "evidence_source": "fct_user_usage",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "window": "m3",
+   "link_pending": "page path is in step_check _meta.page_url_patterns but no real URL shape has been verified (Trends shape not copied); no link until Linh gives a real URL",
+   "investigate": "Check Release health page views and their last date in tou_pages; ask the customer to open the page.",
+   "watu": "yes",
+   "watu_source": "counted_action_check 2026-12-03: action_name view_report (573 accounts, 2515 rows, 28d), view_dashboard (1768 accounts, 14222 rows, 28d); counted_sources: release-health page views map to view_report / view_dashboard. Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec); action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names; 28d list in this file",
+   "value": "It brings your latest results together in one readiness view.",
+   "prereq": "recent run results in True Platform.",
+   "outcome": "a readiness view of your current results.",
+   "done_when": "You have opened Release health in your project.",
+   "prereq_steps": [
+    "f"
+   ]
+  },
+  "k": {
+   "first": "Open Live monitor to watch runs as they happen",
+   "do": "Open Live monitor to watch runs as they happen",
+   "who": "Reviewers open Live monitor",
+   "video": null,
+   "milestone": 3,
+   "product": "Katalon True Platform",
+   "clause": "open Live monitor",
+   "done_text": "You have opened Live monitor.",
+   "evidence_source": "fct_user_usage",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "window": "m3",
+   "link_pending": "page path is in step_check _meta.page_url_patterns but no real URL shape has been verified (Trends shape not copied); no link until Linh gives a real URL",
+   "alt_videos": [
+    "nuURva_pTqc"
+   ],
+   "investigate": "Check Live monitor page views and their last date in tou_pages; ask the customer to open the page.",
+   "watu": "yes",
+   "watu_source": "counted_action_check 2026-12-03: action_name view_report (573 accounts, 2515 rows, 28d), view_dashboard (1768 accounts, 14222 rows, 28d); counted_sources: live-monitor page views map to view_report / view_dashboard. Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec); action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names; 28d list in this file",
+   "value": "Failures show up while a run is still going.",
+   "prereq": "a run that is starting or running in True Platform.",
+   "outcome": "the live status of each running test.",
+   "done_when": "You have opened Live monitor in your project.",
+   "prereq_steps": [
+    "f"
+   ]
+  },
+  "l": {
+   "first": "Add a repository by ZIP or Git (Admin for Git)",
+   "do": "Upload the project as a ZIP or connect Git so True Platform can run it",
+   "who": "Authors upload a ZIP; Account Admin connects Git",
+   "video": "vUTmi4wOYg4",
+   "milestone": 4,
+   "product": "Katalon True Platform",
+   "clause": "upload your project or connect Git",
+   "done_text": "Your project is uploaded or connected to Git.",
+   "evidence_source": "stg_testops__run_configuration, stg_testops__job",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "window": "all_time",
+   "alt_videos": [
+    "ovUwCBwiPUo"
+   ],
+   "investigate": "Check the repository link: ZIP upload or Git on the project (run configuration or job).",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Setup: ZIP or Git repository. Produces no counted event: the 7 action_names are authoring, AI, run, report and dashboard actions. Source: action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names",
+   "value": "True Platform can start runs for you once it has your tests.",
+   "outcome": "your tests are available to run from True Platform.",
+   "done_when": "Your project is uploaded or connected to Git."
+  },
+  "m": {
+   "first": "Set up a Local Agent with Runtime Engine",
+   "do": "Set up a Local Agent with Runtime Engine",
+   "who": "Runners set up a Local Agent",
+   "video": "dREI33L7I2s",
+   "milestone": 4,
+   "variant_testcloud_owned": {
+    "first": "Set up a Local Agent with Runtime Engine, or use TestCloud",
+    "do": "Set up a Local Agent with Runtime Engine, or use TestCloud",
+    "who": "Runners set up a Local Agent or use TestCloud",
+    "video": "dREI33L7I2s",
+    "alt_video": "gEz8ZYIYX9Q",
+    "alt_video_title": "Run on TestCloud",
+    "requires_ownership": "testcloud"
+   },
+   "variant_rule": "accounts.json owns.testcloud.owned is true: use variant_testcloud_owned (adds Run on TestCloud gEz8ZYIYX9Q as alt_video on the without-AI option). 'false' or 'unknown': Local Agent only text above. Ownership is resolved per account by script; no conditional wording in customer text (Linh, 2 Dec 2026).",
+   "product": "Katalon Runtime Engine and Katalon True Platform",
+   "clause": "set up a Local Agent with Runtime Engine",
+   "done_text": "A Local Agent with Runtime Engine is set up.",
+   "evidence_source": "stg_testops__job",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "window": "all_time",
+   "alt_videos": [],
+   "investigate": "Check Local Agent or TestCloud jobs in stg_testops__job; confirm TestCloud on the account admin page.",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Setup: Local Agent / TestCloud environment. Produces no counted event: the 7 action_names are authoring, AI, run, report and dashboard actions. Source: action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names",
+   "value": "A Local Agent runs your tests on your own machine.",
+   "outcome": "your agent shows as online in True Platform.",
+   "done_when": "A Local Agent with Runtime Engine is set up."
+  },
+  "mt": {
+   "first": "Run on TestCloud",
+   "do": "Run on TestCloud",
+   "who": "Runners start a run on TestCloud",
+   "video": "gEz8ZYIYX9Q",
+   "milestone": 4,
+   "product": "Katalon TestCloud and Katalon True Platform",
+   "evidence_source": "none (program guide only)",
+   "clause": "run on TestCloud",
+   "done_text": "Done: run on TestCloud",
+   "plan_only": true,
+   "window": "all_time",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "requires_ownership": "testcloud",
+   "table_label": "if your package includes TestCloud",
+   "watu": "yes",
+   "watu_source": "counted_action_check 2026-12-03: action_name execute_test_case (147 accounts, 5030 rows, 28d); the agent file 'Counted actions' line says a run started from True Platform (Run Now, schedule, agent, TestCloud) counts, which maps to execute_test_case (job_id not null). counted_sources does not mention TestCloud. Ownership of TestCloud is separate. Source: agent file (all-check-program-steps) 'Counted actions' line; action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names"
+  },
+  "n": {
+   "first": "Create a test suite in True Platform",
+   "do": "Create a test suite in True Platform",
+   "who": "Authors create a test suite in True Platform",
+   "video": null,
+   "milestone": 4,
+   "product": "Katalon True Platform",
+   "clause": "create a test suite in True Platform",
+   "done_text": "A test suite exists in True Platform.",
+   "evidence_source": "stg_testops__run_configuration",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "window": "m4",
+   "investigate": "Check create_test_suite events; ask whether test suites exist in True Platform.",
+   "watu": "yes",
+   "watu_source": "counted_action_check 2026-12-03: action_name create_test_suite (2177 accounts, 14464 rows, 28d) Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec); action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names; 28d list in this file",
+   "value": "A suite in True Platform groups tests so you can run or schedule them together.",
+   "outcome": "your suite appears in True Platform.",
+   "done_when": "You have a test suite in True Platform.",
+   "prereq": "your project uploaded or connected to Git.",
+   "prereq_steps": [
+    "l"
+   ]
+  },
+  "o": {
+   "first": "Start an automated run from True Platform",
+   "do": "Run a suite from True Platform with Run now",
+   "who": "Runners start a run from True Platform",
+   "video": "p6PMMh_ZFuo",
+   "milestone": 4,
+   "product": "Katalon True Platform",
+   "clause": "run a suite from True Platform",
+   "done_text": "You have run a suite from True Platform.",
+   "evidence_source": "fct_testops_execution",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "window": "m4",
+   "investigate": "Check TRUE_PLATFORM runs with a job in fct_execution; ask whether runs start from True Platform.",
+   "watu": "yes",
+   "watu_source": "counted_action_check 2026-12-03: action_name execute_test_case (147 accounts, 5030 rows, 28d); counted only when the run has a job (fct_testops_execution job_id not null). Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec); action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names; 28d list in this file",
+   "value": "Anyone on your team can start a run, without opening Studio.",
+   "outcome": "a new run appears in True Platform with its results.",
+   "done_when": "You have run a suite from True Platform.",
+   "prereq": "a suite in True Platform.",
+   "prereq_steps": [
+    "n"
+   ]
+  },
+  "p": {
+   "first": "Schedule the run",
+   "do": "Schedule the suite so it runs on its own",
+   "who": "Runners schedule the suite",
+   "video": "lOoggwtwmvs",
+   "milestone": 4,
+   "product": "Katalon True Platform",
+   "clause": "schedule the suite",
+   "done_text": "A schedule runs your suite.",
+   "evidence_source": "stg_testops__execution",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "window": "m4",
+   "investigate": "Check scheduler_id runs in stg_testops__execution; the schedule scan (schedule_issues) gives the cause.",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Creating a schedule is not counted (schedule dialogs listed as not counted). Scheduled runs count only later, as execute_test_case, when they produce results. Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec)",
+   "value": "A schedule starts your suite on its own, so results are waiting for your team.",
+   "outcome": "your suite runs at the times you choose.",
+   "done_when": "A schedule runs your suite.",
+   "prereq": "a suite you have already run from True Platform.",
+   "prereq_steps": [
+    "o"
+   ]
+  }
+ },
+ "true_manual": {
+  "a": {
+   "first": "Account Admin creates a True Platform project so the team has a place for tests and results",
+   "do": "Create a True Platform project so tests and results have a place to live",
+   "who": "Account Admin creates a True Platform project",
+   "video": "HDVi4-jM728",
+   "milestone": 1,
+   "product": "Katalon True Platform",
+   "clause": "a True Platform project exists",
+   "done_text": "You have a project in True Platform.",
+   "setup": true,
+   "evidence_source": "dim_testops_project",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "window": "all_time",
+   "investigate": "Check dim_testops_project for a real project (not sample or Trial #); ask the admin whether a project exists.",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Setup: create project. Produces no counted event: the 7 action_names are authoring, AI, run, report and dashboard actions. Source: action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names"
+  },
+  "b": {
+   "first": "Account Admin invites members and assigns True Platform licences so the team can start",
+   "do": "Invite members and assign True Platform licences",
+   "who": "Account Admin invites members and assigns True Platform licences",
+   "video": "H7107k05Ea0",
+   "milestone": 1,
+   "product": "Katalon True Platform",
+   "clause": "licences are assigned to your team",
+   "done_text": "Your team has True Platform licences.",
+   "setup": true,
+   "evidence_source": "dim_license_allocation, dim_license_source",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "window": "all_time",
+   "investigate": "Check live seats in dim_license_allocation and the admin page; ask the admin to assign licences.",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Setup: invite members, assign licences. Produces no counted event: the 7 action_names are authoring, AI, run, report and dashboard actions. Source: action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names"
+  },
+  "c": {
+   "first": "Add {n} licensed users to the project so they can open it",
+   "do": "Add licensed users to the project with a project role so they can open it",
+   "who": "Account Admin adds licensed users to the project",
+   "video": "UnKOkh1iTR8",
+   "milestone": 1,
+   "product": "Katalon True Platform",
+   "clause": "your team can open the project",
+   "done_text": "Your team members have a project role.",
+   "setup": true,
+   "evidence_source": "bridge_account_user",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "first_one": "Add 1 licensed user to the project so they can open it",
+   "window": "all_time",
+   "investigate": "Check the project member list: a user without a project role cannot open the project.",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Setup: project membership. Produces no counted event: the 7 action_names are authoring, AI, run, report and dashboard actions. Source: action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names"
+  },
+  "p1": {
+   "first": "Turn on AI features",
+   "do": "Turn on AI features",
+   "who": "Team members: turn on AI features",
+   "video": "dgRmZAOPz8E",
+   "milestone": 1,
+   "product": "Katalon True Platform",
+   "evidence_source": "none (program guide only)",
+   "clause": "turn on AI features",
+   "done_text": "Done: turn on AI features",
+   "plan_only": true,
+   "window": "all_time",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Setup: turn on AI features. Produces no counted event: the 7 action_names are authoring, AI, run, report and dashboard actions. Source: action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names"
+  },
+  "q": {
+   "first": "Create manual test cases in True Platform (Authors)",
+   "do": "Create manual test cases in True Platform",
+   "who": "Authors create manual test cases in True Platform",
+   "video": "-Y7NlJMKoVE",
+   "milestone": 1,
+   "product": "Katalon True Platform",
+   "clause": "save your first manual test cases",
+   "done_text": "You have saved manual test cases in True Platform.",
+   "evidence_source": "dim_test_case",
+   "with_ai": [
+    "AKJpdyQ_DFM",
+    "oHBxiB5hAhQ",
+    "8neAUZMYwBQ"
+   ],
+   "window": "all_time",
+   "investigate": "Check dim_test_case manual cases with a saved status.",
+   "watu": "yes",
+   "watu_source": "counted_action_check 2026-12-03: action_name create_test_case (692 accounts, 1360 rows, 28d); source dim_test_case test_case_place TRUE_PLATFORM. Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec); action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names; 28d list in this file",
+   "value": "Each one can be run and tracked later.",
+   "prereq": "a True Platform project and a project role for you.",
+   "outcome": "your first test cases appear in your project.",
+   "done_when": "You can see saved test cases in your True Platform project.",
+   "prereq_steps": [
+    "a",
+    "c"
+   ]
+  },
+  "p2": {
+   "first": "Edit a test case in the editor",
+   "do": "Edit a test case in the editor",
+   "who": "Team members: edit a test case in the editor",
+   "video": null,
+   "milestone": 2,
+   "product": "Katalon True Platform",
+   "evidence_source": "none (program guide only)",
+   "clause": "edit a test case in the editor",
+   "done_text": "Done: edit a test case in the editor",
+   "plan_only": true,
+   "window": "all_time",
+   "with_ai": [],
+   "single_option": "no video yet; a video is missing",
+   "watu": "yes",
+   "watu_source": "counted_action_check 2026-12-03: action_name edit_test_case (704 accounts, 2923 rows, 28d); event au_tc_edited. Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec); action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names; 28d list in this file"
+  },
+  "r": {
+   "first": "Review Draft manual test cases and publish them",
+   "do": "Review Draft manual test cases and publish them",
+   "who": "Reviewers review Draft test cases and publish them",
+   "video": "4YvXNU2j-5M",
+   "milestone": 2,
+   "product": "Katalon True Platform",
+   "clause": "publish your test cases",
+   "done_text": "Your test cases are published.",
+   "evidence_source": "dim_test_case",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "requires": [
+    "q"
+   ],
+   "window": "all_time",
+   "investigate": "Check dim_test_case manual cases with status PUBLISHED.",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03 (unknown): Publishing is a status change. Only edit_test_case (event au_tc_edited) could carry it; the table gives no status or event column to show it. Tried: DESCRIBE and 28d action list. Linh 3 Dec 2026 requires yes or no. Judgement: publishing a Draft shows no counted action_name (edit_test_case is editing content). The data cannot confirm whether publishing emits one.",
+   "value": "Drafts wait for a review before anyone runs them.",
+   "outcome": "your test cases show as Published.",
+   "done_when": "Your test cases are published.",
+   "prereq": "draft test cases to review.",
+   "prereq_steps": [
+    "q"
+   ]
+  },
+  "s": {
+   "first": "Connect Jira to the account and link a Jira project",
+   "do": "Connect Jira and link a Jira project",
+   "who": "Account Admin connects Jira and links a Jira project",
+   "video": "e8SBsXDgILw",
+   "video_alt": "mdKqQCabq-s (Link a Jira project)",
+   "milestone": 1,
+   "product": "Katalon True Platform and Jira",
+   "clause": "connect Jira and link a project",
+   "done_text": "Jira is connected to your project.",
+   "evidence_source": "dim_testops_project",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "window": "all_time",
+   "alt_videos": [
+    "mdKqQCabq-s"
+   ],
+   "investigate": "Check the Jira connection and project link; no account-level Jira signal exists yet.",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Jira connect and link: Jira or defect events are listed as not counted. Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec)",
+   "value": "Linked Jira stories can become test cases and show what is not tested yet.",
+   "outcome": "your Jira project is linked to your True Platform project.",
+   "done_when": "Jira is connected to the account and a Jira project is linked.",
+   "content_note": "Status is Unknown for every account in production (no account-level Jira signal), so no real email shows this step. Content validated with synthetic fixtures only (3 Dec 2026)."
+  },
+  "t": {
+   "first": "Start a manual run (see manual test run docs; no video)",
+   "do": "Start a manual run and record the results",
+   "who": "Runners start a manual run",
+   "video": null,
+   "milestone": 3,
+   "product": "Katalon True Platform",
+   "clause": "run a manual test and record the results",
+   "done_text": "You have run a manual test.",
+   "doc": "https://docs.katalon.com/katalon-platform/execute/manual-executions/create-a-manual-test-run",
+   "evidence_source": "fct_execution",
+   "with_ai": [
+    "ijUVo-d7izI"
+   ],
+   "window": "all_time",
+   "alt_videos": [
+    "ua9Ra89_EDI"
+   ],
+   "investigate": "Check manual runs in True Platform in fct_execution.",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Manual runs never have a job; 65,048 manual executions, none counted (execute_test_case needs job_id not null). Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec)",
+   "value": "A manual run records a result for each test case in one place.",
+   "outcome": "your run and its results appear in True Platform.",
+   "done_when": "You have run a manual test.",
+   "prereq": "test cases saved in True Platform.",
+   "prereq_steps": [
+    "q"
+   ]
+  },
+  "u": {
+   "first": "Open Reports to review manual run results",
+   "do": "Open Reports to review manual run results",
+   "who": "Reviewers open Reports",
+   "video": "_vsxQJFKQn0",
+   "milestone": 4,
+   "product": "Katalon True Platform",
+   "clause": "open run results in Reports",
+   "done_text": "You have opened manual run results in Reports.",
+   "evidence_source": "fct_user_usage",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "requires": [
+    "t"
+   ],
+   "window": "m3",
+   "investigate": "Report views are not measurable yet: ask the customer to confirm in the product.",
+   "watu": "yes",
+   "watu_source": "counted_action_check 2026-12-03: action_name view_report (573 accounts, 2515 rows, 28d), view_dashboard (1768 accounts, 14222 rows, 28d); counted_sources: reports page views map to view_report / view_dashboard. Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec); action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names; 28d list in this file",
+   "value": "Reports show how your manual runs went, run after run.",
+   "outcome": "the results of your manual runs, by run.",
+   "done_when": "You have opened manual run results in Reports.",
+   "prereq": "a manual run with results.",
+   "prereq_steps": [
+    "t"
+   ]
+  },
+  "p3": {
+   "first": "Open Reports to find your manual run",
+   "do": "Open Reports to find your manual run",
+   "who": "Team members: open Reports to find your manual run",
+   "video": null,
+   "milestone": 3,
+   "product": "Katalon True Platform",
+   "evidence_source": "none (program guide only)",
+   "clause": "open Reports to find your manual run",
+   "done_text": "Done: open Reports to find your manual run",
+   "plan_only": true,
+   "window": "all_time",
+   "with_ai": [],
+   "single_option": "no video yet; a video is missing",
+   "watu": "yes",
+   "watu_source": "counted_action_check 2026-12-03: action_name view_report (573 accounts, 2515 rows, 28d), view_dashboard (1768 accounts, 14222 rows, 28d); counted_sources: reports page views map to view_report / view_dashboard. Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec); action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names; 28d list in this file"
+  },
+  "p4": {
+   "first": "Open Trends to see how results change over time",
+   "do": "Open Trends to see how results change over time",
+   "who": "Team members: open Trends to see how results change over time",
+   "video": "GeFKXGFRV0s",
+   "milestone": 4,
+   "product": "Katalon True Platform",
+   "evidence_source": "none (program guide only)",
+   "clause": "open Trends to see how results change over time",
+   "done_text": "Done: open Trends to see how results change over time",
+   "plan_only": true,
+   "window": "all_time",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "watu": "yes",
+   "watu_source": "counted_action_check 2026-12-03: action_name view_report (573 accounts, 2515 rows, 28d), view_dashboard (1768 accounts, 14222 rows, 28d); counted_sources: analytics-trends page views map to view_report / view_dashboard. Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec); action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names; 28d list in this file"
+  },
+  "p5": {
+   "first": "Open Release health to check if a release is ready",
+   "do": "Open Release health to check if a release is ready",
+   "who": "Team members: open Release health to check if a release is ready",
+   "video": "zvwPhwtVgTo",
+   "milestone": 4,
+   "product": "Katalon True Platform",
+   "evidence_source": "none (program guide only)",
+   "clause": "open Release health to check if a release is ready",
+   "done_text": "Done: open Release health to check if a release is ready",
+   "plan_only": true,
+   "window": "all_time",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "watu": "yes",
+   "watu_source": "counted_action_check 2026-12-03: action_name view_report (573 accounts, 2515 rows, 28d), view_dashboard (1768 accounts, 14222 rows, 28d); counted_sources: release-health page views map to view_report / view_dashboard. Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec); action_name column comment read 3 Dec 2026 (DESCRIBE): lists exactly the 7 names; 28d list in this file"
+  },
+  "p6": {
+   "first": "Analyze requirement coverage",
+   "do": "Analyze requirement coverage",
+   "who": "Team members: analyze requirement coverage",
+   "video": "ZlJ1dmZ7XXY",
+   "milestone": 4,
+   "product": "Katalon True Platform",
+   "evidence_source": "none (program guide only)",
+   "clause": "analyze requirement coverage",
+   "done_text": "Done: analyze requirement coverage",
+   "plan_only": true,
+   "window": "all_time",
+   "with_ai": [],
+   "single_option": "no with-AI video exists in the video library",
+   "watu": "no",
+   "watu_source": "counted_action_check 2026-12-03: Requirement Traceability page is listed as not counted. Source: counted_sources in the agent file (copy of the table comment verified 2026-11-23; not re-read 3 Dec)"
+  }
+ },
+ "milestones": {
+  "_note": "Customer-facing name, product and reached_text per milestone. The sentence \"You reach milestone N when\" is generated from the milestone steps (clause per step), never written here. 3 Dec 2026.",
+  "true_automation": {
+   "1": {
+    "product": "Katalon True Platform and Katalon Studio",
+    "name": "Team in, first test created in Studio",
+    "reached_text": "Your suites run in Katalon Studio.",
+    "value": "A working suite in Studio is the base for everything that follows."
+   },
+   "2": {
+    "product": "Katalon Studio and Katalon True Platform",
+    "name": "Results shared in True Platform",
+    "reached_text": "Your Studio results show in True Platform.",
+    "value": "Shared results let your whole team see Studio suite runs in one place."
+   },
+   "3": {
+    "product": "Katalon True Platform",
+    "name": "Weekly results review",
+    "reached_text": "Your team reviews its results in True Platform in more than one week.",
+    "window_text": "It is a weekly habit: it counts when you do it in at least {min_weeks} of the last {weeks} weeks.",
+    "habit": true,
+    "value": "A short weekly look keeps failures from piling up."
+   },
+   "4": {
+    "product": "Katalon True Platform",
+    "name": "Runs start from True Platform",
+    "reached_text": "Runs start from True Platform.",
+    "window_text": "It counts when it happens in the last {days} days.",
+    "value": "Runs start from True Platform, so nobody has to launch them by hand."
+   }
+  },
+  "true_manual": {
+   "1": {
+    "product": "Katalon True Platform",
+    "name": "Team in, first test cases created",
+    "reached_text": "You have saved manual test cases in True Platform.",
+    "value": "Saved test cases give your team one shared place for every manual test."
+   },
+   "2": {
+    "product": "Katalon True Platform",
+    "name": "Test cases published and ready to run",
+    "reached_text": "Your manual test cases are published and ready to run.",
+    "value": "Only Published test cases count toward requirement coverage."
+   },
+   "3": {
+    "product": "Katalon True Platform",
+    "name": "First manual run with results",
+    "reached_text": "Your team runs manual tests and the results are in True Platform.",
+    "window_text": "It is a weekly habit: it counts when you do it in at least {min_weeks} of the last {weeks} weeks.",
+    "habit": true,
+    "habit_next_step": "t",
+    "value": "Running tests in True Platform records every result where the team can see it."
+   },
+   "4": {
+    "product": "Katalon True Platform",
+    "name": "Release and requirement review",
+    "reached_text": "Your team reviews run results each week in True Platform.",
+    "window_text": "It is a weekly habit: it counts when you do it in at least {min_weeks} of the last {weeks} weeks.",
+    "habit": true,
+    "value": "A weekly look shows release readiness and coverage gaps."
+   }
+  },
+  "studio_kre": {
+   "1": {
+    "name": "First test created in Studio",
+    "product": "Katalon Studio and Katalon Runtime Engine",
+    "reached_text": "Your first test runs in Katalon Studio.",
+    "value": "Recording a test is an easy way to see Studio at work."
+   },
+   "2": {
+    "name": "Suite runs in Studio and Runtime Engine",
+    "product": "Katalon Studio and Katalon Runtime Engine",
+    "reached_text": "Your suite runs in Studio and in Runtime Engine.",
+    "value": "Runtime Engine runs your suites without opening Studio."
+   },
+   "3": {
+    "name": "Runs start from your CI pipeline",
+    "product": "Katalon Studio and Katalon Runtime Engine",
+    "reached_text": "Your runs start from your CI pipeline.",
+    "window": "not_defined",
+    "note": "not defined yet"
+   },
+   "4": {
+    "name": "More tests faster with StudioAssist",
+    "product": "Katalon Studio and Katalon Runtime Engine",
+    "reached_text": "Your team creates tests faster with StudioAssist.",
+    "window": "not_defined",
+    "note": "not defined yet"
+   }
+  }
+ },
+ "no_missing_step": {
+  "_meta": {
+   "rule": "Accounts with no missing step in step_check.json (True Manual and True Automation). Cases in order: 1 activate users, 2 weakest counted activity, 3 needs a conversation.",
+   "decided": "Linh, 2 Dec 2026",
+   "case_1_condition": "users_needed_for_target above 0 (step_check.json field users_needed_for_target). Licences missing = licensed below need (fields licensed, need): variant with video H7107k05Ea0, else no video.",
+   "case_2_condition": "users_needed_for_target is 0 and at least one of the six counted activities above 0 in the last 4 weeks (2026-11-02 to 2026-11-29, scan_adopting.json tt, order ai, suite, create, edit, run, report, dash). Weakest = fewest actions; tie order and rules in definitions/signals.md 'Type B map'; an activity with no approved video (or True Manual execute without Live Testing proof) is skipped for the next weakest.",
+   "case_3_condition": "all six at 0.",
+   "unknown": "six counts not pulled for the account: next left unchanged and listed in _meta.no_missing_step_rule_2026-12-02.unknown_ids",
+   "with_ai": "Pairs from programs/ai_pairs.json 'lookup' by program and without-AI video; none: 'no AI version'. uQbU_AX8muA never for True Manual.",
+   "word_limit": "20 words or fewer per field"
+  },
+  "activate_users": {
+   "case": 1,
+   "do": "Activate the named users so they reach 15 counted actions",
+   "who": "Account Admin activates the named users",
+   "video": null,
+   "milestone": 1
+  },
+  "activate_users_assign_licences": {
+   "case": 1,
+   "do": "Assign more licences and activate the named users so they reach 15 counted actions",
+   "who": "Account Admin assigns licences and activates the named users",
+   "video": "H7107k05Ea0",
+   "milestone": 1
+  },
+  "weakest": {
+   "test_cases": {
+    "case": 2,
+    "activity": "Create/edit test cases",
+    "do": "Create or edit test cases in True Platform this week",
+    "who": "Authors create or edit test cases",
+    "video": "-Y7NlJMKoVE",
+    "milestone_by_program": {
+     "True Automation": 1,
+     "True Manual": 1
+    },
+    "milestone_source": "Linh 2 Dec 2026: -Y7NlJMKoVE = 1 (step_milestone_mapping video_to_milestones true_manual; not listed for true_automation, taken as 1)"
+   },
+   "reports": {
+    "case": 2,
+    "activity": "View reports and analytics",
+    "do": "Open Reports in True Platform this week",
+    "who": "Reviewers open Reports",
+    "video": "_vsxQJFKQn0",
+    "milestone_by_program": {
+     "True Automation": 3,
+     "True Manual": 4
+    },
+    "milestone_source": "step_milestone_mapping_2026-12-02.json video_to_milestones for _vsxQJFKQn0: true_automation M3, true_manual M4"
+   }
+  },
+  "conversation": {
+   "case": 3,
+   "do": "Needs a conversation",
+   "who": "Linh talks with the account",
+   "video": null,
+   "options": null,
+   "milestone": null,
+   "milestone_source": "stage_scan.json next_milestone of the account (Linh, 2 Dec 2026)"
+  }
+ }
+}

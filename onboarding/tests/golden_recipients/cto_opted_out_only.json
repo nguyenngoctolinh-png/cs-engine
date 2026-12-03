@@ -1,0 +1,55 @@
+{
+ "why": "Only leader is an opted-out CTO: no leader, members still get the email, account is noted",
+ "input": {
+  "acct": {
+   "id": "G1",
+   "company": "Acme",
+   "group": "Re-onboarding",
+   "group_sub": null
+  },
+  "cands": [
+   {
+    "email": "a@acme-example.com",
+    "first": "Ann",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   }
+  ],
+  "leaders": [
+   {
+    "email": "cto@acme-example.com",
+    "title": "CTO",
+    "source": "sfdc_contact_title",
+    "ocr_role": null,
+    "verified": "2026-12-02",
+    "opted_out": true
+   }
+  ],
+  "am": {
+   "email": "owner.am@katalon.com"
+  },
+  "holds": {
+   "open_commercial_case": false,
+   "active_renewal_thread": false,
+   "plan_ends_within_2_weeks": false
+  }
+ },
+ "expect": {
+  "layout": "visible",
+  "leader_email": null,
+  "not_anywhere": [
+   "cto@acme-example.com"
+  ],
+  "note_has": "no leader found",
+  "to": [
+   "a@acme-example.com"
+  ]
+ },
+ "id": "cto_opted_out_only",
+ "_meta": "synthetic account, example addresses only (Linh 3 Dec 2026)"
+}

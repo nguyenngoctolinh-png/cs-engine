@@ -1,0 +1,59 @@
+{
+ "why": "Leader order 2: with no senior title the SFDC renewal owner (Economic Buyer) beats the Account Admin",
+ "input": {
+  "acct": {
+   "id": "G1",
+   "company": "Acme",
+   "group": "Re-onboarding",
+   "group_sub": null
+  },
+  "cands": [
+   {
+    "email": "a@acme-example.com",
+    "first": "Ann",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   }
+  ],
+  "leaders": [
+   {
+    "email": "adm@acme-example.com",
+    "title": null,
+    "source": "account_admin",
+    "contact_role": null,
+    "verified": "2026-12-02",
+    "opted_out": false
+   },
+   {
+    "email": "eb@acme-example.com",
+    "title": null,
+    "source": "sfdc_contact_role",
+    "contact_role": "Economic Buyer",
+    "verified": "2026-12-02",
+    "opted_out": false
+   }
+  ],
+  "am": {
+   "email": "owner.am@katalon.com"
+  },
+  "holds": {
+   "open_commercial_case": false,
+   "active_renewal_thread": false,
+   "plan_ends_within_2_weeks": false
+  }
+ },
+ "expect": {
+  "layout": "visible",
+  "leader_email": "eb@acme-example.com",
+  "leader_source": "sfdc_renewal_owner",
+  "leader_flagged_fallback": false
+ },
+ "id": "leader_order_renewal_owner_second",
+ "_meta": "synthetic account, example addresses only (Linh 3 Dec 2026)"
+}

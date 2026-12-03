@@ -1,0 +1,180 @@
+{
+ "why": "BCC layout with no leader: To = onboarding@katalon.com, members in BCC, AM and thanh.nguyen in CC, never an empty To",
+ "input": {
+  "acct": {
+   "id": "G1",
+   "company": "Acme",
+   "group": "Re-onboarding",
+   "group_sub": null
+  },
+  "cands": [
+   {
+    "email": "u00@acme-example.com",
+    "first": "U0",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u01@acme-example.com",
+    "first": "U1",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u02@acme-example.com",
+    "first": "U2",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u03@acme-example.com",
+    "first": "U3",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u04@acme-example.com",
+    "first": "U4",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u05@acme-example.com",
+    "first": "U5",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u06@acme-example.com",
+    "first": "U6",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u07@acme-example.com",
+    "first": "U7",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u08@acme-example.com",
+    "first": "U8",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u09@acme-example.com",
+    "first": "U9",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u10@acme-example.com",
+    "first": "U10",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u11@acme-example.com",
+    "first": "U11",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "admin": false,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   }
+  ],
+  "leaders": [],
+  "am": {
+   "email": "owner.am@katalon.com"
+  },
+  "holds": {
+   "open_commercial_case": false,
+   "active_renewal_thread": false,
+   "plan_ends_within_2_weeks": false
+  }
+ },
+ "expect": {
+  "layout": "bcc",
+  "to": [
+   "onboarding@katalon.com"
+  ],
+  "bcc_count": 12,
+  "cc": [
+   "owner.am@katalon.com",
+   "thanh.nguyen@katalon.com"
+  ],
+  "greeting": "Hi Acme Team"
+ },
+ "id": "bcc_without_leader_to_onboarding",
+ "_meta": "synthetic account, example addresses only (Linh 3 Dec 2026)"
+}

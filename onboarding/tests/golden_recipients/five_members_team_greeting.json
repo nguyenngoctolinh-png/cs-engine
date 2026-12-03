@@ -1,0 +1,85 @@
+{
+ "why": "5 recipients on one domain: names visible, greeting Hi Acme Team (first names only for 1 to 4 people)",
+ "input": {
+  "acct": {
+   "id": "G1",
+   "company": "Acme",
+   "group": "Re-onboarding",
+   "group_sub": null
+  },
+  "cands": [
+   {
+    "email": "u0@acme-example.com",
+    "first": "U0",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u1@acme-example.com",
+    "first": "U1",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u2@acme-example.com",
+    "first": "U2",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u3@acme-example.com",
+    "first": "U3",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "u4@acme-example.com",
+    "first": "U4",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   }
+  ],
+  "leaders": [],
+  "am": {
+   "email": "owner.am@katalon.com"
+  },
+  "holds": {
+   "open_commercial_case": false,
+   "active_renewal_thread": false,
+   "plan_ends_within_2_weeks": false
+  }
+ },
+ "expect": {
+  "layout": "visible",
+  "to_count": 5,
+  "greeting": "Hi Acme Team",
+  "leader_email": null
+ },
+ "id": "five_members_team_greeting",
+ "_meta": "synthetic account, example addresses only (Linh 3 Dec 2026)"
+}

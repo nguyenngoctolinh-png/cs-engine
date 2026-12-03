@@ -1,0 +1,1 @@
+Golden cases for the recipient rules (scripts/recipient_rules.py, definitions/recipients.md). Synthetic accounts and example addresses only: no customer data. Run: python3 onboarding/scripts/check_recipients.py. Required cases (Linh, 3 Dec 2026): members_12, cto_opted_out_next_leader (and cto_opted_out_only), active_renewal_thread.

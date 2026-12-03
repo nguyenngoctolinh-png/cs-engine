@@ -1,0 +1,81 @@
+{
+ "why": "Active renewal thread: the SFDC renewal owner (Contact Role Decision Maker) CC is held, the account is listed for the AM, the AM stays in CC",
+ "input": {
+  "acct": {
+   "id": "G1",
+   "company": "Acme",
+   "group": "Re-onboarding",
+   "group_sub": null
+  },
+  "cands": [
+   {
+    "email": "a@acme-example.com",
+    "first": "Ann",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "b@acme-example.com",
+    "first": "Bob",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "c@acme-example.com",
+    "first": "Cy",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   }
+  ],
+  "leaders": [
+   {
+    "email": "ren@acme-example.com",
+    "title": null,
+    "source": "sfdc_contact_role",
+    "verified": "2026-12-02",
+    "opted_out": false,
+    "contact_role": "Decision Maker"
+   }
+  ],
+  "am": {
+   "email": "owner.am@katalon.com"
+  },
+  "holds": {
+   "open_commercial_case": false,
+   "active_renewal_thread": true,
+   "plan_ends_within_2_weeks": false
+  }
+ },
+ "expect": {
+  "layout": "visible",
+  "leader_kind": "sfdc_renewal_owner",
+  "not_anywhere": [
+   "ren@acme-example.com"
+  ],
+  "cc": [
+   "owner.am@katalon.com",
+   "thanh.nguyen@katalon.com"
+  ],
+  "held_for_renewal": true,
+  "renewal_cc_dropped": true,
+  "listed_for_am": true,
+  "greeting": "Hi Ann, Bob and Cy"
+ },
+ "id": "active_renewal_thread",
+ "_meta": "synthetic account, example addresses only (Linh 3 Dec 2026)"
+}

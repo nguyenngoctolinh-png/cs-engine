@@ -1,0 +1,71 @@
+{
+ "why": "The CTO is opted out: never a recipient or CC; the QA Manager becomes the leader",
+ "input": {
+  "acct": {
+   "id": "G1",
+   "company": "Acme",
+   "group": "Re-onboarding",
+   "group_sub": null
+  },
+  "cands": [
+   {
+    "email": "a@acme-example.com",
+    "first": "Ann",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   },
+   {
+    "email": "b@acme-example.com",
+    "first": "Bob",
+    "source": "portal",
+    "role": "User",
+    "licensed": true,
+    "flags": [],
+    "opted_out": false,
+    "title": null,
+    "verified": "2026-12-02"
+   }
+  ],
+  "leaders": [
+   {
+    "email": "cto@acme-example.com",
+    "title": "CTO",
+    "source": "sfdc_contact_title",
+    "ocr_role": null,
+    "verified": "2026-12-02",
+    "opted_out": true
+   },
+   {
+    "email": "qam@acme-example.com",
+    "title": "QA Manager",
+    "source": "sfdc_contact_title",
+    "ocr_role": null,
+    "verified": "2026-12-02",
+    "opted_out": false
+   }
+  ],
+  "am": {
+   "email": "owner.am@katalon.com"
+  },
+  "holds": {
+   "open_commercial_case": false,
+   "active_renewal_thread": false,
+   "plan_ends_within_2_weeks": false
+  }
+ },
+ "expect": {
+  "layout": "visible",
+  "leader_email": "qam@acme-example.com",
+  "not_anywhere": [
+   "cto@acme-example.com"
+  ],
+  "greeting": "Hi Ann and Bob"
+ },
+ "id": "cto_opted_out_next_leader",
+ "_meta": "synthetic account, example addresses only (Linh 3 Dec 2026)"
+}

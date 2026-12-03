@@ -1,0 +1,23 @@
+flowchart TD
+  P[Previous email: recommended steps, expected evidence, baseline statuses] --> A[Assess expected versus observed since the baseline]
+  A --> S{Rule order T01 to T17}
+  S -->|not a New Account T01| H0[Hold: out of scope]
+  S -->|opt-out, bounce T02| X[Suppress]
+  S -->|human reply T03| PA[Pause and handle, then reassess]
+  S -->|customer waiting for Katalon T04| H1[Hold]
+  S -->|closed T05, all four milestones T06, deadline T07, 6 emails T08| C[Close outreach]
+  S -->|Insufficient Evidence T09| H2[Hold and validate evidence]
+  S -->|less than 7 days since last email T10| H3[Hold until day 7]
+  S -->|Achieved T11| M[Next milestone email; reset consecutive counter]
+  S -->|Progressing T12| G[Acknowledge progress, guide remaining actions; reset consecutive counter]
+  S -->|Stalled or Not Engaged, 3 follow-ups used T13| C2[Close: Adoption Intent Unknown]
+  S -->|Stalled or Not Engaged, 0 used T14| F1[FU1 barrier and enablement]
+  S -->|1 used T15| F2[FU2 value and expectation]
+  S -->|2 used T16| F3[FU3 adoption intent]
+  M --> N{New customer value available?}
+  G --> N
+  F1 --> N
+  F2 --> N
+  F3 --> N
+  N -->|no T17| H4[Hold]
+  N -->|yes| SEND[Simulated send in shadow: total counter plus one]

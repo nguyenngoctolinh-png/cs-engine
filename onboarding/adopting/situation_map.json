@@ -1,0 +1,523 @@
+{
+ "situations": [
+  {
+   "n": 1,
+   "s": "Results not in True Platform yet",
+   "c": 76,
+   "chk": "Studio integration on and a real project. Licensed users are project members.",
+   "sug": [
+    [
+     "Upload automated test reports",
+     "_PliEdCEEao",
+     "Required",
+     "No"
+    ],
+    [
+     "Core Dashboards (Trends, Live monitor)",
+     "GeFKXGFRV0s",
+     "Required",
+     "Yes"
+    ],
+    [
+     "Deep Reports & sharing",
+     "_vsxQJFKQn0",
+     "Optional",
+     "Yes"
+    ]
+   ],
+   "why": "Reports and Trends fill with their own results, so the first upload unlocks every counted action.",
+   "not": "Scheduling, Release health and Katalon AI on failures. They need results first.",
+   "goal": "Core Dashboards (Trends, Live monitor)"
+  },
+  {
+   "n": 2,
+   "s": "Results arrive, Reports not opened",
+   "c": 46,
+   "chk": "Package: Studio licence is True Automation, none is True Manual. Latest uploads are recent. AI on.",
+   "sug": [
+    [
+     "Core Dashboards (Trends, Live monitor)",
+     "GeFKXGFRV0s",
+     "Required",
+     "Yes"
+    ],
+    [
+     "Failure Triage with Katalon AI",
+     "uQbU_AX8muA",
+     "Required",
+     "Yes"
+    ],
+    [
+     "Release Readiness",
+     "zvwPhwtVgTo",
+     "Required",
+     "Yes"
+    ],
+    [
+     "Charts and dashboards in Katalon AI chat (early access)",
+     "",
+     "Optional",
+     "Yes"
+    ],
+    [
+     "Deep Reports & sharing",
+     "_vsxQJFKQn0",
+     "Optional",
+     "Yes"
+    ]
+   ],
+   "why": "The team already has results. Opening them weekly gives the fastest counted actions and shows failures early.",
+   "not": "Scheduling and TestCloud at scale. The team has not run from True Platform yet.",
+   "goal": "Failure Triage with Katalon AI",
+   "alt": {
+    "goal": "Run with AI: Autonomous Test Runner",
+    "sug": [
+     [
+      "Run with AI: Autonomous Test Runner",
+      "ijUVo-d7izI",
+      "Optional",
+      "Yes"
+     ],
+     [
+      "Core Dashboards for manual status",
+      "nuURva_pTqc",
+      "Required",
+      "Yes"
+     ],
+     [
+      "Release Readiness (manual sign-off)",
+      "zvwPhwtVgTo",
+      "Required",
+      "Yes"
+     ],
+     [
+      "Charts and dashboards in Katalon AI chat (early access)",
+      "",
+      "Optional",
+      "Yes"
+     ],
+     [
+      "Deep Reports for manual coverage",
+      "_vsxQJFKQn0",
+      "Optional",
+      "Yes"
+     ]
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "s": "Activity only in trial or sample project",
+   "c": 46,
+   "chk": "Account Admin confirms whether the team wants to use these projects again.",
+   "sug": [
+    [
+     "Manual testing: Create & manage manual test cases",
+     "-Y7NlJMKoVE",
+     "Required",
+     "Yes"
+    ],
+    [
+     "Automation testing: Core Dashboards (Trends, Live monitor)",
+     "nuURva_pTqc",
+     "Required",
+     "Yes"
+    ]
+   ],
+   "why": "One core feature for each testing type gives the team a reason to work on True Platform.",
+   "not": "Runs and schedules until a real project exists.",
+   "goal": null
+  },
+  {
+   "n": 4,
+   "s": "Uploads stopped, Studio still runs",
+   "c": 45,
+   "chk": "Last real upload date, over 60 days ago. Never state the cause.",
+   "sug": [
+    [
+     "Upload automated test reports",
+     "_PliEdCEEao",
+     "Required",
+     "No"
+    ],
+    [
+     "Core Dashboards (Trends, Live monitor)",
+     "GeFKXGFRV0s",
+     "Required",
+     "Yes"
+    ],
+    [
+     "Failure Triage with Katalon AI",
+     "uQbU_AX8muA",
+     "Required",
+     "Yes"
+    ],
+    [
+     "Release Readiness",
+     "zvwPhwtVgTo",
+     "Required",
+     "Yes"
+    ]
+   ],
+   "why": "Without results in True Platform the team misses trends, release readiness, AI on failures and scheduled runs.",
+   "not": "Scheduling until a repository and environment exist.",
+   "goal": "Release Readiness"
+  },
+  {
+   "n": 5,
+   "s": "Never ran a test on True Platform",
+   "c": 27,
+   "chk": "AI on and a test case with steps. Repository for automation. Confirm TestCloud on the admin page (11 accounts).",
+   "sug": [
+    [
+     "Run with AI on a TestCloud browser",
+     "ijUVo-d7izI",
+     "Optional",
+     "Yes"
+    ],
+    [
+     "Automated Test Run orchestration",
+     "p6PMMh_ZFuo",
+     "Required",
+     "Yes"
+    ],
+    [
+     "Option: run on a Local Agent",
+     "dREI33L7I2s",
+     "Optional",
+     "Yes"
+    ],
+    [
+     "Option: run on TestCloud",
+     "gEz8ZYIYX9Q",
+     "Optional",
+     "Yes"
+    ]
+   ],
+   "why": "Run with AI starts a run from one dialog, with no agent or repository, and every run counts.",
+   "not": "Scheduling and Release health until the first run finishes.",
+   "goal": "Run with AI on a TestCloud browser"
+  },
+  {
+   "n": 6,
+   "s": "Ran from True Platform, no schedule",
+   "c": 13,
+   "chk": "Package: Studio licence is True Automation, none is True Manual. The same suite finished one run.",
+   "sug": [
+    [
+     "Scheduling automated runs",
+     "lOoggwtwmvs",
+     "Required",
+     "Yes"
+    ],
+    [
+     "Core Dashboards (Trends, Live monitor)",
+     "GeFKXGFRV0s",
+     "Required",
+     "Yes"
+    ],
+    [
+     "Failure Triage with Katalon AI",
+     "uQbU_AX8muA",
+     "Required",
+     "Yes"
+    ]
+   ],
+   "why": "Scheduled runs start on their own and results wait for the team each morning.",
+   "not": "TestCloud at scale unless the type is owned.",
+   "goal": "Scheduling automated runs",
+   "alt": {
+    "goal": "Run with AI: Autonomous Test Runner",
+    "sug": [
+     [
+      "Run with AI: Autonomous Test Runner",
+      "ijUVo-d7izI",
+      "Optional",
+      "Yes"
+     ],
+     [
+      "Core Dashboards for manual status",
+      "nuURva_pTqc",
+      "Required",
+      "Yes"
+     ],
+     [
+      "Scheduling manual test runs",
+      "",
+      "Optional",
+      "No"
+     ]
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "s": "Scheduled, keep the weekly habit",
+   "c": 14,
+   "chk": "Package: Studio licence is True Automation, none is True Manual. Scheduled runs produce results. AI on.",
+   "sug": [
+    [
+     "Core Dashboards (Trends, Live monitor)",
+     "GeFKXGFRV0s",
+     "Required",
+     "Yes"
+    ],
+    [
+     "Failure Triage with Katalon AI",
+     "uQbU_AX8muA",
+     "Required",
+     "Yes"
+    ],
+    [
+     "Release Readiness",
+     "zvwPhwtVgTo",
+     "Required",
+     "Yes"
+    ],
+    [
+     "Charts and dashboards in Katalon AI chat (early access)",
+     "",
+     "Optional",
+     "Yes"
+    ],
+    [
+     "Katalon AI Assistant: test generation",
+     "8neAUZMYwBQ",
+     "Optional",
+     "Yes"
+    ],
+    [
+     "Deep Reports & sharing",
+     "_vsxQJFKQn0",
+     "Optional",
+     "Yes"
+    ]
+   ],
+   "why": "A weekly look at failures and trends keeps many users above 15 actions without new setup.",
+   "not": "Setup steps. The team already completed them.",
+   "goal": "Katalon AI Assistant: test generation",
+   "alt": {
+    "goal": "Run with AI: Autonomous Test Runner",
+    "sug": [
+     [
+      "Run with AI: Autonomous Test Runner",
+      "ijUVo-d7izI",
+      "Optional",
+      "Yes"
+     ],
+     [
+      "Core Dashboards for manual status",
+      "nuURva_pTqc",
+      "Required",
+      "Yes"
+     ],
+     [
+      "Release Readiness (manual sign-off)",
+      "zvwPhwtVgTo",
+      "Required",
+      "Yes"
+     ],
+     [
+      "Run manual test cases once per dataset row",
+      "",
+      "Optional",
+      "Yes"
+     ],
+     [
+      "Charts and dashboards in Katalon AI chat (early access)",
+      "",
+      "Optional",
+      "Yes"
+     ],
+     [
+      "Katalon AI: manual test generation",
+      "oHBxiB5hAhQ",
+      "Optional",
+      "Yes"
+     ]
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "s": "Uploads only, no run from True Platform",
+   "c": 3,
+   "chk": "A repository exists. Local Agent online or TestCloud owned.",
+   "sug": [
+    [
+     "Automated Test Run orchestration (Run now)",
+     "p6PMMh_ZFuo",
+     "Required",
+     "Yes"
+    ],
+    [
+     "Core Dashboards (Trends, Live monitor)",
+     "GeFKXGFRV0s",
+     "Required",
+     "Yes"
+    ],
+    [
+     "Deep Reports & sharing",
+     "_vsxQJFKQn0",
+     "Optional",
+     "Yes"
+    ]
+   ],
+   "why": "Runs started from True Platform count, while results uploaded from Studio do not.",
+   "not": "Scheduling until a first run works.",
+   "goal": "Core Dashboards (Trends, Live monitor)"
+  },
+  {
+   "n": 9,
+   "s": "No licensed user",
+   "c": 2,
+   "chk": "Account Admin is reachable. Licences are available to assign.",
+   "sug": [
+    [
+     "No counted feature yet. Invite members and assign licences",
+     "H7107k05Ea0",
+     "Required",
+     "No"
+    ]
+   ],
+   "why": "Only licensed users can reach 15 counted actions, so assignment comes first.",
+   "not": "Every feature. Nobody can use it yet.",
+   "goal": null
+  },
+  {
+   "n": 10,
+   "s": "True Manual team",
+   "c": 1,
+   "chk": "Test cases created in True Platform, not Studio. Draft or Published status. AI on.",
+   "sug": [
+    [
+     "Run with AI: Autonomous Test Runner",
+     "ijUVo-d7izI",
+     "Optional",
+     "Yes"
+    ],
+    [
+     "Create & manage manual test cases",
+     "-Y7NlJMKoVE",
+     "Required",
+     "Yes"
+    ],
+    [
+     "Manual Test Suites",
+     "1XsexSpmssw",
+     "Required",
+     "Yes"
+    ],
+    [
+     "Manual Test Run execution",
+     "",
+     "Required",
+     "No"
+    ],
+    [
+     "Core Dashboards for manual status",
+     "nuURva_pTqc",
+     "Required",
+     "Yes"
+    ],
+    [
+     "Run manual test cases once per dataset row",
+     "",
+     "Optional",
+     "Yes"
+    ],
+    [
+     "Generated test cases call a shared test case",
+     "",
+     "Optional",
+     "Yes"
+    ],
+    [
+     "Katalon AI: manual test generation",
+     "oHBxiB5hAhQ",
+     "Optional",
+     "Yes"
+    ],
+    [
+     "Deep Reports for manual coverage",
+     "_vsxQJFKQn0",
+     "Optional",
+     "Yes"
+    ]
+   ],
+   "why": "Manual runs are not counted. Run with AI is, and saves testers time.",
+   "not": "Live Testing unless the account owns it.",
+   "goal": "Run with AI: Autonomous Test Runner"
+  }
+ ],
+ "roles": [
+  {
+   "r": "Authors",
+   "use": "Create and edit test cases and suites",
+   "sug": [
+    [
+     "Create & manage manual test cases",
+     "-Y7NlJMKoVE"
+    ],
+    [
+     "Automated Test Suites",
+     "1XsexSpmssw"
+    ],
+    [
+     "Katalon AI test generation",
+     "8neAUZMYwBQ"
+    ]
+   ],
+   "why": "Reusable tests the whole team can run."
+  },
+  {
+   "r": "Runners",
+   "use": "Start runs from True Platform",
+   "sug": [
+    [
+     "Automated Test Run orchestration",
+     "p6PMMh_ZFuo"
+    ],
+    [
+     "Scheduling automated runs",
+     "lOoggwtwmvs"
+    ],
+    [
+     "Run with AI",
+     "ijUVo-d7izI"
+    ]
+   ],
+   "why": "Results everyone sees, without local setup."
+  },
+  {
+   "r": "Reviewers",
+   "use": "Open Reports and Dashboards",
+   "sug": [
+    [
+     "Deep Reports & sharing",
+     "_vsxQJFKQn0"
+    ],
+    [
+     "Core Dashboards (Trends)",
+     "GeFKXGFRV0s"
+    ],
+    [
+     "Release Readiness",
+     "zvwPhwtVgTo"
+    ]
+   ],
+   "why": "Quality at a glance before each release."
+  },
+  {
+   "r": "Katalon AI",
+   "use": "Ask about failed results",
+   "sug": [
+    [
+     "Failure Triage with Katalon AI",
+     "uQbU_AX8muA"
+    ]
+   ],
+   "why": "Faster causes for failures. Needs AI on for the organization."
+  }
+ ]
+}
