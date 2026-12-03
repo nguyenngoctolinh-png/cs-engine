@@ -192,7 +192,7 @@ def main():
         "__W12_RANGE__": "%d %s to %d %s" % ((asof - datetime.timedelta(days=77)).day, MON[(asof - datetime.timedelta(days=77)).month - 1], (asof + datetime.timedelta(days=6)).day, MON[(asof + datetime.timedelta(days=6)).month - 1]),
     }
     blocks = ROOT / "data" / "board_blocks"
-    need = ["fd", "docs", "vl", "sd", "ld", "adopt12", "chg", "fa", "ns", "gp2", "scdata", "fresh", "profile", "msinfo"]
+    need = ["fd", "docs", "vl", "sd", "ld", "adopt12", "chg", "fa", "acts", "ns", "gp2", "scdata", "fresh", "profile", "msinfo"]
     for n in need:
         f = blocks / (n + ".json")
         if not f.exists():

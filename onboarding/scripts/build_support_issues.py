@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Open support issues per account (Linh, 3 Dec 2026). Read-only: reads a saved SFDC Case result, never calls SFDC itself.
 Input : a saved soqlQuery result (JSON {records:[...]}) with Status, CreatedDate, Jira__c, Type, IsEscalated, Account.Account_ID__c
-        for Case WHERE IsClosed = false. Rows come from the saved tool-result file, never typed.
+        for Case WHERE IsClosed = false (add CaseNumber). Rows come from the saved tool-result file, never typed.
 Output: out/latest/support_issues.json   per account in scope: status group, age, IsEscalated, KSR key, type (never case text)
         out/latest/support_issues_status_table.md   all statuses with case counts, and the cases that are not a topic by status name
 Scope (parameter): accounts counted in stage totals whose stage is in --stages (default NOT_STARTED,ONBOARDING = Onboarding and Re-onboarding list).
@@ -56,7 +56,7 @@ for r in recs:
     per[aid].append(dict(group=g, status=st, age_days=(today - created).days, escalated=bool(r.get('IsEscalated')), eta=eta, status_may_block=(g != 'skip' and st in MAY_BLOCK), may_block=(g != 'skip' and st in MAY_BLOCK and a.min_age_days <= (today - created).days <= a.max_age_days),
                          stale_review=(g != 'skip' and st in MAY_BLOCK and (today - created).days > a.max_age_days),
                          may_block_before_cap=(g != 'skip' and st in MAY_BLOCK and (today - created).days >= a.min_age_days),
-                         ksr=keys, type=r.get('Type') or 'unknown'))
+                         ksr=keys, num=r.get('CaseNumber') or '', type=r.get('Type') or 'unknown'))
     status_in_scope[st] += 1
     group_in_scope[g] += 1
 
@@ -87,12 +87,12 @@ acc_by_group = {g: sum(1 for v in accounts.values() if v['groups'].get(g)) for g
 meta = dict(
     date=a.date, scope=dict(stages=sorted(stages), accounts_in_scope=len(scope),
                             definition='data/accounts.json counted_in_stage_totals true and stage in --stages'),
-    source=dict(object='SFDC Case', filter='IsClosed = false, Account.Account_ID__c not null', fields='Status, CreatedDate, Jira__c, Type, IsEscalated, Account.Account_ID__c',
+    source=dict(object='SFDC Case', filter='IsClosed = false, Account.Account_ID__c not null', fields='CaseNumber, Status, CreatedDate, Jira__c, Type, IsEscalated, Account.Account_ID__c',
                 raw_file=a.raw, raw_sha256=hashlib.sha256(raw_bytes).hexdigest(), raw_rows=len(recs), totalSize=raw.get('totalSize')),
     groups=dict(pending='Pending', open='Open, New', eng='On-Hold Bug Report, On-Hold (Bug Report), On-Hold Collaboration, On-Hold (Dev is Verifying)',
                 planning='On-hold (Bug-fix-planning): engineering topic only with a KSR ETA, else other',
                 review='On-Hold (User Request): needs Linh review', skip='Pending Internal: no topic, no hint', other='any other open status: not a topic'),
-    stored_fields='status group, raw status label, age in days, IsEscalated, KSR key (regex KSR-<number> from Jira__c, notes dropped), Case Type, eta, may_block. No case text.',
+    stored_fields='case number (Katalon support case id, so Linh can open the case), status group, raw status label, age in days, IsEscalated, KSR key (regex KSR-<number> from Jira__c, notes dropped), Case Type, eta, may_block. No case text.',
     may_block_rule='definitions/issues.md: open case with status Open, New, Pending, On-Hold Bug Report or On-Hold (Bug Report) (both labels exist) that has been open from min_age_days (5) to max_age_days (180) days; older than 180 days is stale_review, needs Linh review, not may_block; an account is may_block_issue if any case qualifies; data/support_impact.json (Linh) beats it',
     hold='none: support status is an email topic for Linh, never a hold (Linh, 3 Dec 2026)',
     ksr_status='unknown: Jira is not connected here. ETA would be the KSR duedate or fixVersions field; not read, so eta is "none" and is never inferred from Jira__c notes.',

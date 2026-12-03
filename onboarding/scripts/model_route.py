@@ -154,11 +154,11 @@ def route(model, program, ss, sc, flags, jira=False):
     fx = []; fxs = []
     f0 = first[0].get("step") if first and isinstance(first[0], dict) else None
     if f0 in steps and not steps[f0].get("setup") and t <= 4 and steps[f0]["milestone"] != t:
-        fx.append("next.first step %s (%s) belongs to milestone %d but the proof says THIS WEEK is milestone %d" % (f0, steps[f0]["do"], steps[f0]["milestone"], t)); fxs.append(f0)
+        fx.append("the first step to ask for (%s) belongs to milestone %d but the proof says THIS WEEK is milestone %d" % (steps[f0]["do"], steps[f0]["milestone"], t)); fxs.append(f0)
     for k in range(1, c + 1):   # reached milestones are shown as ticked lines, so their steps must all be done (later reached milestones are shown as Later)
         if True:
             bad = [s for s, d in steps.items() if d["milestone"] == k and not d.get("setup") and st[s] == "m"]
-            if bad: fx.append("proof says milestone %d is reached but step %s (%s) is missing in step_check" % (k, "/".join(bad), "; ".join(steps[b_]["do"] for b_ in bad))); fxs.extend(bad)
+            if bad: fx.append("proof says milestone %d is reached but %s not done in the step check: %s" % (k, "this step is" if len(bad) == 1 else "these steps are", "; ".join(steps[b_]["do"] for b_ in bad))); fxs.extend(bad)
     if t <= 4 and cur_items and not empty and all(x["done"] for x in cur_items):
         mk = (((model.get("milestones") or {}).get(pk) or {}).get(str(t)) or {})
         mw = (model.get("windows") or {}).get("m3") or {}

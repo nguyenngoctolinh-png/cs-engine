@@ -160,7 +160,8 @@ for i, ac in accts.items():
     if sp and any((sp.get("groups") or {}).get(g) for g in ("pending", "open", "eng", "review")):   # email topic, never a hold (Linh, 3 Dec 2026); status group, age, IsEscalated, KSR keys only; never case text
         g = sp["groups"]
         c["sp"] = dict(p=g.get("pending", 0), o=g.get("open", 0), e=g.get("eng", 0), r=g.get("review", 0), age=sp["oldest_age_days"], esc=bool(sp["any_escalated"]), mb=bool(sp.get("may_block_issue")), sr=sum(1 for x in sp["cases"] if x.get("stale_review")), sa=max([x["age_days"] for x in sp["cases"] if x.get("stale_review")] or [0]),
-                       ksr=sorted({k for x in sp["cases"] if x["group"] in ("pending", "open", "eng", "review") for k in x["ksr"]}, key=lambda k: int(k.split("-")[1])))
+                       ksr=sorted({k for x in sp["cases"] if x["group"] in ("pending", "open", "eng", "review") for k in x["ksr"]}, key=lambda k: int(k.split("-")[1])),
+                       cn=[x["num"] for x in sp["cases"] if x["group"] in ("pending", "open", "eng", "review") and x.get("num")])
     if SCHED.get(i):
         c["si"] = [dict(c=x.get("cause"), l=x.get("label"), n=x.get("project_count"), lp=x.get("last_ping_date"), np=x.get("non_scheduled_runs_proxy")) for x in SCHED[i]]
     if series:
@@ -294,7 +295,7 @@ for _c in cohort:
                 _c["fxd"] = [{"s": x, "t": _stp[x]["do"], "ev": ((_st.get(x) or {}).get("evidence") or "")[:220], "inv": _stp[x].get("investigate", "")} for x in _r["fx_steps"]]
                 _ac = _ACC.get(str(_c["id"])) or {}
                 _sx = SUPPORT.get(str(_c["id"]))
-                if _sx: _c["spf"] = {"g": _sx.get("groups") or {}, "age": _sx.get("oldest_age_days"), "ksr": sorted({k for x in _sx["cases"] for k in x["ksr"]}, key=lambda k: int(k.split("-")[1]))}   # all open case groups (also 'other'), status group and age only
+                if _sx: _c["spf"] = {"g": _sx.get("groups") or {}, "age": _sx.get("oldest_age_days"), "ksr": sorted({k for x in _sx["cases"] for k in x["ksr"]}, key=lambda k: int(k.split("-")[1])), "cn": [x["num"] for x in _sx["cases"] if x.get("num")]}   # all open case groups (also 'other'), status group and age only
                 _c["sps"] = bool(_ac.get("counted_in_stage_totals") and _ac.get("stage") in ("NOT_STARTED", "ONBOARDING"))   # support cases were pulled for this account
 board = {"sources": SOURCES, "asof_week": str(asof), "activity_to": str(act_to), "cohort": cohort, "operating": sorted(operating, key=lambda r: (r[3], r[0]))}
 
@@ -400,6 +401,23 @@ no_need = [c["id"] for c in scope if not isinstance(c.get("uneed"), int)]
 wblk("gp2", gp2)
 fa = {c["id"]: c["first_action"] for c in scope if c.get("first_action")}
 wblk("fa", fa)
+# Email send log for the Milestone tracker (Linh, 3 Dec 2026): data/actions.json = {account_id: [{date, kind}]}, dates and kinds only, never email text or addresses.
+# kind: M1..M4 (milestone email), FU1..FU3 (follow-up), seat_plan (new person plan). Reply and support entries are not emails we sent and are left out of this block.
+# Without the file the board says "not connected" and shows no status (never "none sent"). Bad entries are dropped and counted in the assembly report.
+_AK = {"M1", "M2", "M3", "M4", "FU1", "FU2", "FU3", "seat_plan"}
+_ap = ROOT / "data" / "actions.json"
+_acts, _bad_acts = {}, 0
+if _ap.exists():
+    _raw = load(_ap, {}) or {}
+    for _id, _L in _raw.items():
+        if _id.startswith("_") or _id not in ids or not isinstance(_L, list): continue
+        for _e in _L:
+            if isinstance(_e, dict) and _e.get("kind") in _AK and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(_e.get("date", ""))):
+                _acts.setdefault(_id, []).append([_e["date"], _e["kind"]])
+            elif isinstance(_e, dict) and _e.get("kind") in ("reply", "support"): pass
+            else: _bad_acts += 1
+    for _L in _acts.values(): _L.sort()
+wblk("acts", {"connected": _ap.exists(), "by": _acts})
 ns = {c["id"]: c["new_seats"] for c in scope if isinstance(c.get("new_seats"), list)}
 wblk("ns", ns)
 if CH is not None: wblk("chg", CH)
@@ -511,7 +529,7 @@ report = {"date": a.date, "asof_week": str(asof), "cohort": len(cohort), "operat
           "studio_kre_m2_true": sum(1 for c in cohort if c.get("prog") == "studio_kre" and c["m"][1] is True),
           "unknown_fields_by_account_count": dict(unknown_counts), "adopting_accounts_not_in_scan_start_fields_unknown": len(not_in_scan_start),
           "section_freshness": secs, "section_status_counts": dict(collections.Counter(x["status"] for x in secs)), "stale_sections_plain": stale_plain, "need_unknown_accounts": no_need,
-          "provisional_adopting_picks": sorted(prov) if AD and AD.get("accounts") else [], "stale_inputs": stale,
+          "provisional_adopting_picks": sorted(prov) if AD and AD.get("accounts") else [], "stale_inputs": stale, "send_log": {"connected": _ap.exists(), "accounts_with_emails": len(_acts), "dropped_entries": _bad_acts},
           "blocks_written": sorted(p.stem for p in BL.glob("*.json"))}
 L.mkdir(parents=True, exist_ok=True)
 json.dump(report, open(L / "board_assembly_report.json", "w"), indent=1)

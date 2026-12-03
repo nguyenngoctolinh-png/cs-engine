@@ -64,7 +64,7 @@ p{margin:0}
 #tkt tbody tr{cursor:pointer}#tkt tbody tr:hover td{background:var(--muted)}#tkt td{white-space:nowrap;padding:5px 6px}#tkt td:last-child,#tkt th:last-child{min-width:150px}#tkt th.ctr,#tkt td.ctr{text-align:center}#tkt td.wc{padding:3px}
 .tkcell{display:flex;align-items:center;justify-content:center;gap:3px;height:34px;min-width:58px;border-radius:6px;font:700 12px var(--text);border:1px solid transparent}
 .tkcell.ok,.c.ok{background:var(--primary-tint);color:var(--primary-ink);border-color:var(--primary)}.tkcell.now,.c.now{background:var(--yellow-tint);color:var(--yellow-ink);border-color:var(--yellow-ink)}.tkcell.late,.c.late{background:var(--red-tint);color:var(--red-ink);border-color:var(--red-ink)}.tkcell.fut,.c.fut{background:var(--surface);color:var(--fg3);border:1px dashed var(--border)}.tkcell.hat{background:repeating-linear-gradient(135deg,var(--muted) 0 4px,var(--surface) 4px 8px);border-color:transparent}
-.tklg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--fg2);margin-bottom:8px}.tklg .c{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.tkcell.sent{position:relative}.tkcell.sent::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--fg2)}.eml{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.eml .pill b{font-weight:700}.tklg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--fg2);margin-bottom:8px}.tklg .c{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
 .cb{border-radius:10px;padding:12px 14px;border:1px solid transparent}.cb .note,.cb li{color:var(--fg)}.cb.in{background:var(--indigo-tint);border-color:var(--indigo-ink)}.cb.in>b{color:var(--indigo-ink)}.cb.ok{background:var(--primary-tint);border-color:var(--primary)}.cb.ok>b{color:var(--primary-ink)}.cb.no{background:var(--red-tint);border-color:var(--red-ink)}.cb.no>b{color:var(--red-ink)}.cb>b{font-size:14px}
 .kpi.ns .v{color:var(--red-ink)} .kpi.op .v{color:var(--primary-ink)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -238,11 +238,12 @@ thead th{background:var(--muted);color:var(--fg2);font:600 12px var(--text);whit
         <p class="note" id="tksum" style="margin:2px 0 8px"></p>
         <div class="tabs2" id="tkk" style="margin-bottom:8px" role="group" aria-label="Onboarding plan"></div>
         <div class="tabs2" id="tkg" style="margin-bottom:8px"></div>
-        <div class="tabs2" id="tkr" style="margin-bottom:10px"></div>
-        <div class="tklg"><span><i class="c ok"></i>Milestone done</span><span><i class="c now"></i>Due this week</span><span><i class="c late"></i>Missed its week</span><span><i class="c fut"></i>Later</span><span>⚑ Deadline</span></div>
+        <div class="tabs2" id="tkr" style="margin-bottom:8px"></div>
+        <div class="tabs2" id="tke" style="margin-bottom:10px"></div>
+        <div class="tklg"><span><i class="c ok"></i>Milestone done</span><span><i class="c now"></i>Due this week</span><span><i class="c late"></i>Missed its week</span><span><i class="c fut"></i>Later</span><span>⚑ Deadline</span><span><i class="c" style="border-radius:50%;width:7px;height:7px;background:var(--fg2)"></i>Email sent that week</span></div>
         <div class="scroll"><table id="tkt" class="gt"></table></div>
         <div class="pager2"><span class="note" id="tkinfo"></span><span><button class="btn2" id="tkp">Previous</button> <button class="btn2" id="tkn">Next</button></span></div>
-        <p class="note" style="margin-top:8px">Clock starts at our first action on the account, such as the first onboarding email. W1 to W4 are milestones 1 to 4. Deadline: 4 weeks for 1 to 5 licences, 5 weeks for 6 to 25, 6 weeks for 26 or more. Provisional, until we measure real time to finish.</p>
+        <p class="note" style="margin-top:8px">Clock starts at our first action on the account, such as the first onboarding email. W1 to W4 are milestones 1 to 4. Deadline: 4 weeks for 1 to 5 licences, 5 weeks for 6 to 25, 6 weeks for 26 or more. Provisional, until we measure real time to finish. Emails sent: the latest email (M = milestone email, FU = follow-up, Seat = new person plan), its date and how many were sent; hover for the full list. A dot in a week cell marks the week an email went out. Source: data/actions.json (dates and kinds only).</p>
       </div>
 
       <div class="card" style="display:none;margin-top:14px" id="pcc">
@@ -413,6 +414,7 @@ window.V=function(a,f){return a.unk&&a.unk.indexOf(f)>=0?'unknown':a[f]};
 <script type="application/json" id="fresh">__BLK_FRESH__</script>
 <script type="application/json" id="chg">__BLK_CHG__</script>
 <script type="application/json" id="fa">__BLK_FA__</script>
+<script type="application/json" id="acts">__BLK_ACTS__</script>
 <script type="application/json" id="ns">__BLK_NS__</script>
 <script type="application/json" id="gp2">__BLK_GP2__</script>
 <script>
@@ -512,11 +514,18 @@ window.OPT=function(o){if(!o||typeof o!=='object')return '';
       +sr('New Accounts',sub('New Accounts'),true,'Onboarding/New Accounts')+sr('New License Assignment',sub('New License Assignment'),true,'Onboarding/New License Assignment')+(D.every(function(a){return a.unk&&a.unk.indexOf('ra')>=0})?SRU('License Reassignment','signal not reliable'):sr('License Reassignment',sub('License Reassignment'),true,'Onboarding/License Reassignment'))+(D.every(function(a){return a.mg==='n/a'||(a.unk&&a.unk.indexOf('mg')>=0)})?SRU('Recent Migration (Gen 3)'):sr('Recent Migration (Gen 3)',sub('Recent Migration'),true,'Onboarding/Recent Migration'))+sr('Changed SKU',sub('Changed SKU'),true,'Onboarding/Changed SKU')
       +sr('Re-Onboarding (greater than 28 days)',Rn,false,'Re-onboarding')+'</div>';}
 
-  var TODAY=Date.UTC(__TODAY__),FA=JSON.parse(document.getElementById('fa').textContent),NS=JSON.parse(document.getElementById('ns').textContent),GP=JSON.parse(document.getElementById('gp2').textContent),tkg='',tkk='',tks='',tkt_=0,tkpg=0,MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var TODAY=Date.UTC(__TODAY__),FA=JSON.parse(document.getElementById('fa').textContent),AC=JSON.parse(document.getElementById('acts').textContent),tke='',NS=JSON.parse(document.getElementById('ns').textContent),GP=JSON.parse(document.getElementById('gp2').textContent),tkg='',tkk='',tks='',tkt_=0,tkpg=0,MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function fdt(ms){var d=new Date(ms);return d.getUTCDate()+' '+MO[d.getUTCMonth()]}
   function needA(a){return GP[a.id]?GP[a.id][0]:null}
   function needTxt(a){var n=needA(a);return n==null?'':n===0?'Bar met in the latest week':'Needs +'+n+' counted actions'}
   function dwk(a){return a.s<=5?4:a.s<=25?5:6}
+  function ems(a){return (AC.by&&AC.by[a.id])||[]}
+  function dparse(d){var p=d.split('-');return Date.UTC(+p[0],p[1]-1,+p[2])}
+  function emlast(a){var e=ems(a);return e.length?e[e.length-1]:null}
+  function emstate(a){if(!AC.connected)return '';var l=emlast(a);return !l?'none':(TODAY-dparse(l[0]))/864e5>=7?'old':'new'}
+  function emcell(a){if(!AC.connected)return '<span class="note">Log not connected</span>';var e=ems(a);if(!e.length)return '<span class="note">Not emailed yet</span>';
+    var l=e[e.length-1],ago=Math.floor((TODAY-dparse(l[0]))/864e5),tip=e.map(function(x){return (x[1]==='seat_plan'?'Seat plan':x[1])+' · '+fdt(dparse(x[0]))}).join('\n');
+    return '<div class="eml" title="'+esc(tip)+'"><span class="pill '+(l[1].charAt(0)==='M'?'g':'i')+'"><b>'+(l[1]==='seat_plan'?'Seat':l[1])+'</b> '+fdt(dparse(l[0]))+'</span><span class="note">'+(ago<=0?'today':ago+'d ago')+' · '+e.length+' sent</span></div>'}
   function trk(a){var d=mdone(a),dn=cur(a)===4,fa=FA[a.id];if(!fa)return {st:dn?'done':'none',d:d,dn:dn,dw:dwk(a)};
     var p=fa.split('-'),s=Date.UTC(+p[0],p[1]-1,+p[2]),cw=Math.floor((TODAY-s)/864e5/7)+1,dw=dwk(a),dl=s+dw*7*864e5,od=dn?0:Math.max(0,Math.ceil((TODAY-dl)/864e5/7));
     return {st:dn?'done':od>0?'over':'on',s:s,cw:cw,dw:dw,dl:dl,od:od,d:d,dn:dn}}
@@ -526,7 +535,8 @@ window.OPT=function(o){if(!o||typeof o!=='object')return '';
       var ms_=k<=4?t.d[k-1]:t.dn;l=k<=4?'M'+k:'+';
       if(ms_){c='ok';l=(k<=4?'✓ M'+k:'✓')}else if(t.dn){c='fut';l=''}else if(!t.s){c='fut'}else if(k<t.cw)c='late';else if(k===t.cw)c='now';else c='fut';
       if(k===t.dw)l+=' ⚑';
-      o+='<td class="wc"><div class="tkcell '+c+'" title="'+(t.s?'Week '+k+': '+fdt(t.s+(k-1)*7*864e5)+' to '+fdt(t.s+k*7*864e5-864e5):'No action date logged yet')+'">'+l+'</div></td>'}
+      var sw=t.s?ems(a).filter(function(x){var w=Math.floor((dparse(x[0])-t.s)/864e5/7)+1;return w===k}):[];
+      o+='<td class="wc"><div class="tkcell '+c+(sw.length?' sent':'')+'" title="'+(t.s?'Week '+k+': '+fdt(t.s+(k-1)*7*864e5)+' to '+fdt(t.s+k*7*864e5-864e5):'No action date logged yet')+(sw.length?' · Sent: '+sw.map(function(x){return x[1]==='seat_plan'?'Seat plan':x[1]}).join(', '):'')+'">'+l+'</div></td>'}
     return o}
   function tkst(t){return t.st==='none'?'<span class="pill">No action yet</span>':t.st==='done'?'<span class="pill g">All 4 done</span>':t.st==='over'?'<span class="pill r">Overdue '+t.od+(t.od===1?' week':' weeks')+'</span>':'<span class="pill i">Due '+fdt(t.dl)+'</span>'}
   function renderTk(){
@@ -540,16 +550,18 @@ window.OPT=function(o){if(!o||typeof o!=='object')return '';
      +'<details class="tkdd"><summary class="tkb" aria-pressed="'+onSel+'">'+(ONS.indexOf(tkg)>=0?'Onboarding: '+GL[tkg]:'Onboarding')+' <b>'+cG(tkg&&onSel&&tkg!=='ON'?tkg:'ON')+'</b> &#9662;</summary><div class="tkmenu"><button class="tkb" data-k="ON" aria-pressed="'+(tkg==='ON')+'">All onboarding <b>'+cG('ON')+'</b></button>'+ONS.map(function(k){return '<button class="tkb" data-k="'+k+'" aria-pressed="'+(tkg===k)+'">'+GL[k]+' <b>'+cG(k)+'</b></button>'}).join('')+'</div></details>'
      +'<button class="tkb" data-k="Re" aria-pressed="'+(tkg==='Re')+'">'+GL['Re']+' <b>'+cG('Re')+'</b></button>';
     document.getElementById('tkr').innerHTML='<span class="note" style="align-self:center;margin-right:4px">To reach Operating:</span><button class="tkb" data-r="0" aria-pressed="'+(!tkt_)+'">All <b>'+L.filter(function(x){return !tkg||x.a.sub===tkg}).length+'</b></button>'+[1,2,3].map(function(t){return '<button class="tkb" data-r="'+t+'" aria-pressed="'+(tkt_===t)+'"><span class="pr'+t+'"><span class="dot '+(t===1?'dG':t===2?'dY':'dR')+'"></span>'+TN[t]+'</span> <b>'+L.filter(function(x){return mt(x.a)&&tier(x.a)===t}).length+'</b></button>'}).join('');
-    var B=L.filter(function(x){return mt(x.a)&&(!tkt_||tier(x.a)===tkt_)}),SN=[['','All'],['over','Overdue'],['on','On track'],['done','Done'],['none','No action yet']];
+    var B0=L.filter(function(x){return mt(x.a)&&(!tkt_||tier(x.a)===tkt_)}),B=B0.filter(function(x){return !tke||emstate(x.a)===tke||(tke==='sent'&&emstate(x.a)&&emstate(x.a)!=='none')}),SN=[['','All'],['over','Overdue'],['on','On track'],['done','Done'],['none','No action yet']];
     if(document.getElementById('tks'))document.getElementById('tks').innerHTML=SN.map(function(s){var n=B.filter(function(x){return !s[0]||x.t.st===s[0]}).length;return '<button class="tkb" data-s="'+s[0]+'" aria-pressed="'+(tks===s[0])+'">'+s[1]+' <b>'+n+'</b></button>'}).join('');
     var R=B.filter(function(x){return !tks||x.t.st===tks}),ord={over:0,on:1,done:2,none:3};
     R.sort(function(x,y){return ord[x.t.st]-ord[y.t.st]||(x.t.st==='over'?y.t.od-x.t.od:x.t.st==='on'?x.t.dl-y.t.dl:y.a.s-x.a.s)});
+    var EB=document.getElementById('tke'),EN=[['','All'],['none','Not emailed yet'],['sent','Emailed'],['old','Last email 7+ days ago']];
+    EB.hidden=!AC.connected;if(AC.connected)EB.innerHTML='<span class="note" style="align-self:center;margin-right:4px">Emails:</span>'+EN.map(function(s){var n=B0.filter(function(x){return !s[0]||(s[0]==='sent'?(emstate(x.a)&&emstate(x.a)!=='none'):emstate(x.a)===s[0])}).length;return '<button class="tkb" data-e="'+s[0]+'" aria-pressed="'+(tke===s[0])+'">'+s[1]+' <b>'+n+'</b></button>'}).join('');
     var wi=L.filter(function(x){return x.t.s}),ov=L.filter(function(x){return x.t.st==='over'}).length,on=L.filter(function(x){return x.t.st==='on'}).length,dn=0;
     var nsT=0;L.forEach(function(x){if(x.a.sub==='New License Assignment'&&NS[x.a.id])nsT+=NS[x.a.id][0]});
     document.getElementById('tksum').textContent=(tkg==='New License Assignment'?'New License Assignment group: '+nsT+' users got a licence in '+L.length+' accounts. ':tkg==='License Reassignment'?'License Reassignment group: '+L.length+' accounts moved a seat to a new person in the last 28 days. ':'')+wi.length+' of '+L.length+' accounts have had a first action: '+ov+' overdue, '+on+' on track, '+L.filter(function(x){return x.t.st==='done'}).length+' done. '+(L.length-wi.length)+' have no logged action, so no clock yet ('+L.filter(function(x){return !x.t.s&&x.t.st==='done'}).length+' of them are already done).';
     (function(e){e.setAttribute('data-total',L.length);e.setAttribute('data-done',L.filter(function(x){return x.t.st==='done'}).length)})(document.getElementById('tksum'));
     var pages=Math.max(1,Math.ceil(R.length/10));if(tkpg>=pages)tkpg=pages-1;var S=R.slice(tkpg*10,tkpg*10+10);
-    document.getElementById('tkt').innerHTML='<thead><tr><th>Account</th><th>Group</th><th class="r">Licences</th><th>New seats added</th><th>Easy, Medium or Hard</th><th>First action</th><th>Deadline</th>'+[1,2,3,4,5,6].map(function(k){return '<th class="ctr">W'+k+'<div class="note">'+(k<=4?'M'+k:'buffer')+'</div></th>'}).join('')+'<th>Status</th><th>Email content</th></tr></thead><tbody>'+S.map(function(x,i){var a=x.a,t=x.t;return '<tr data-i="'+(tkpg*10+i)+'"><td class="wrap"><b>'+esc(a.n)+'</b>'+astar(a)+(a.hd?' <span class="pill y">Email on hold</span>':'')+'<div class="note">ID '+a.id+'</div></td><td>'+esc(GL[a.sub])+'</td><td class="r mono">'+a.s+'</td><td class="mono">'+(NS[a.id]&&a.sub==='New License Assignment'?'<b>+'+NS[a.id][0]+'</b> <span class="note">from '+fdt(Date.UTC.apply(null,[+NS[a.id][1].slice(0,4),+NS[a.id][1].slice(5,7)-1,+NS[a.id][1].slice(8)]))+'</span>':'–')+'</td><td class="wrap" style="min-width:150px">'+pri(a)+'<div class="note">'+esc(needTxt(a))+'</div></td><td class="mono">'+(t.s?fdt(t.s):'–')+'</td><td class="mono">'+(t.s?fdt(t.dl)+' <span class="note">'+t.dw+' wks</span>':t.dw+' wks')+'</td>'+tkcells(a,t)+'<td>'+tkst(t)+'</td><td class="wrap" style="min-width:300px">'+(window.TKEM?window.TKEM(a):'')+'</td></tr>'}).join('')+'</tbody>';
+    document.getElementById('tkt').innerHTML='<thead><tr><th>Account</th><th>Group</th><th class="r">Licences</th><th>New seats added</th><th>Easy, Medium or Hard</th><th>First action</th><th>Emails sent</th><th>Deadline</th>'+[1,2,3,4,5,6].map(function(k){return '<th class="ctr">W'+k+'<div class="note">'+(k<=4?'M'+k:'buffer')+'</div></th>'}).join('')+'<th>Status</th><th>Email content</th></tr></thead><tbody>'+S.map(function(x,i){var a=x.a,t=x.t;return '<tr data-i="'+(tkpg*10+i)+'"><td class="wrap"><b>'+esc(a.n)+'</b>'+astar(a)+(a.hd?' <span class="pill y">Email on hold</span>':'')+'<div class="note">ID '+a.id+'</div></td><td>'+esc(GL[a.sub])+'</td><td class="r mono">'+a.s+'</td><td class="mono">'+(NS[a.id]&&a.sub==='New License Assignment'?'<b>+'+NS[a.id][0]+'</b> <span class="note">from '+fdt(Date.UTC.apply(null,[+NS[a.id][1].slice(0,4),+NS[a.id][1].slice(5,7)-1,+NS[a.id][1].slice(8)]))+'</span>':'–')+'</td><td class="wrap" style="min-width:150px">'+pri(a)+'<div class="note">'+esc(needTxt(a))+'</div></td><td class="mono">'+(t.s?fdt(t.s):'–')+'</td><td class="wrap" style="min-width:150px">'+emcell(a)+'</td><td class="mono">'+(t.s?fdt(t.dl)+' <span class="note">'+t.dw+' wks</span>':t.dw+' wks')+'</td>'+tkcells(a,t)+'<td>'+tkst(t)+'</td><td class="wrap" style="min-width:300px">'+(window.TKEM?window.TKEM(a):'')+'</td></tr>'}).join('')+'</tbody>';
     document.getElementById('tkinfo').textContent='Rows '+(R.length?tkpg*10+1:0)+'–'+Math.min(R.length,tkpg*10+10)+' of '+R.length+(window.READYSUM?' · '+window.READYSUM(L.map(function(x){return x.a})):'');
     document.getElementById('tkp').disabled=tkpg===0;document.getElementById('tkn').disabled=tkpg>=pages-1;
     TKR=R}
@@ -617,6 +629,7 @@ window.OPT=function(o){if(!o||typeof o!=='object')return '';
   document.getElementById('ob').addEventListener('click',function(e){var tr=e.target.closest('tr');if(tr)open(rows()[+tr.getAttribute('data-i')])});
   document.getElementById('tkk').addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;tkk=b.getAttribute('data-p');tkg='';tkt_=0;tkpg=0;renderTk()});
   document.getElementById('tkg').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;tkg=b.getAttribute('data-k');tkpg=0;renderTk()});
+  document.getElementById('tke').addEventListener('click',function(e){var b=e.target.closest('[data-e]');if(!b)return;tke=b.getAttribute('data-e');tkpg=0;renderTk()});
   document.getElementById('tkr').addEventListener('click',function(e){var b=e.target.closest('[data-r]');if(!b)return;tkt_=+b.getAttribute('data-r');tkpg=0;renderTk()});
   if(document.getElementById('tks'))document.getElementById('tks').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;tks=b.getAttribute('data-s');tkpg=0;renderTk()});
   document.getElementById('tkp').onclick=function(){tkpg--;renderTk()};document.getElementById('tkn').onclick=function(){tkpg++;renderTk()};
@@ -720,10 +733,10 @@ window.THEN=function(a){var sx=window.SCDATA&&window.SCDATA[a.id];if(!sx||sx.unk
   function mtpl(t,o){return String(t==null?'':t).replace(/\{(\w+)\}/g,function(_,k){return o[k]==null?'':o[k]})}
   function qa(t){return String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
   function needFix(a){var E=MSI.email||{},F=E.fix_labels||{},p=a.spf,sup;
-    if(p){var g=p.g||{},L=[['pending','Pending'],['open','Open'],['eng','On-Hold waiting on engineering'],['review','On-Hold (User Request)'],['skip','Pending Internal'],['other','other status']],b=[];L.forEach(function(x){if(g[x[0]])b.push(g[x[0]]+' '+x[1])});sup=(b.join(', ')||'open case')+'; oldest '+p.age+' days'+(p.ksr&&p.ksr.length?'; '+p.ksr.join(', '):'')+'. '+F.support_note}
+    if(p){var g=p.g||{},L=[['pending','Pending'],['open','Open'],['eng','On-Hold waiting on engineering'],['review','On-Hold (User Request)'],['skip','Pending Internal'],['other','other status']],b=[];L.forEach(function(x){if(g[x[0]])b.push(g[x[0]]+' '+x[1])});sup=(b.join(', ')||'open case')+'; oldest '+p.age+' days'+(p.ksr&&p.ksr.length?'; '+p.ksr.join(', '):'')+(p.cn&&p.cn.length?'; case '+p.cn.join(', '):'')+'. '+F.support_note}
     else sup=a.sps?F.support_none:F.support_out;
     return {title:a.n+' · ID '+a.id,html:'<p><b>'+esc(E.needs_fix)+'</b></p><p class="note">'+esc(E.needs_fix_note)+'</p><ul>'+(a.fx||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'
-      +(a.fxd&&a.fxd.length?'<ul>'+a.fxd.map(function(d){return '<li><b>Step '+esc(d.s)+': '+esc(d.t)+'</b><br>'+esc(F.evidence)+': '+esc(d.ev||'none')+'<br>'+esc(F.investigate)+': '+esc(d.inv)+'</li>'}).join('')+'</ul>':'')
+      +(a.fxd&&a.fxd.length?'<ul>'+a.fxd.map(function(d){return '<li><b>'+esc(d.t)+'</b><br>'+esc(F.evidence)+': '+esc(d.ev||'none')+'<br>'+esc(F.investigate)+': '+esc(d.inv)+'</li>'}).join('')+'</ul>':'')
       +'<p>'+esc(F.support)+': '+esc(sup)+'</p>'}}
   function emHTML(a,J){
     var E=MSI.email||{},R=a.rt,pk=(R&&R.pk)||a.pk;
@@ -767,7 +780,7 @@ window.THEN=function(a){var sx=window.SCDATA&&window.SCDATA[a.id];if(!sx||sx.unk
     return t.join(' ')};
   window.SPNOTE=function(a){var p=a.sp,s=a.si;if(a.hd||(!p&&!(s&&s.length)))return '';var r='';
     if(p){var b=[];if(p.p)b.push(p.p+' Pending');if(p.o)b.push(p.o+' Open');if(p.e)b.push(p.e+' On-Hold waiting on engineering');if(p.r)b.push(p.r+' On-Hold (User Request), needs Linh review');
-      r+='<dt>Support case</dt><dd>'+b.join(', ')+'; <b>oldest '+p.age+' days</b>'+(p.sr?'; <b>'+p.sr+(p.sr===1?' case':' cases')+' open over 180 days (oldest '+p.sa+' days): needs Linh review, not marked may block</b>':'')+(p.esc?'; escalated':'')+(p.ksr&&p.ksr.length?'; '+esc(p.ksr.join(', ')):'')+(p.mb?'. May block the goal.':'.')+'</dd>'}
+      r+='<dt>Support case</dt><dd>'+b.join(', ')+'; <b>oldest '+p.age+' days</b>'+(p.sr?'; <b>'+p.sr+(p.sr===1?' case':' cases')+' open over 180 days (oldest '+p.sa+' days): needs Linh review, not marked may block</b>':'')+(p.esc?'; escalated':'')+(p.ksr&&p.ksr.length?'; '+esc(p.ksr.join(', ')):'')+(p.cn&&p.cn.length?'; case '+esc(p.cn.join(', ')):'')+(p.mb?'. May block the goal.':'.')+'</dd>'}
     if(s&&s.length)r+='<dt>Scheduled runs</dt><dd>'+s.map(function(x){return esc(x.c)+' ('+esc(x.l)+'), '+x.n+(x.n===1?' project':' projects')+(x.lp&&x.lp!=='not_applicable'?', last Local Agent ping '+esc(x.lp):'')+(typeof x.np==='number'?'; runs from True Platform without a schedule, last 30 days: '+x.np+' (also counts uploaded runs)':'')}).join('<br>')+'</dd>';
     return '<div style="grid-column:1/-1"><h3 style="font-size:14px;margin-bottom:6px">Open issues <span class="note">(email topic, not a hold)</span></h3><dl class="kv">'+r+'</dl><p class="note">Linh checks whether it blocks the milestone we ask for; if it does, tell product in the KSR and the customer (definitions/issues.md).</p></div>'};
   function emOpen(id,btn){var a=D.filter(function(x){return x.id===id})[0];if(!a)return;var r=a.hd?{title:a.n+' · ID '+a.id,html:'<p><b>Email on hold.</b> '+window.HOLDNOTE(a)+'</p>'}:emHTML(a);document.getElementById('emt').textContent='Email content · '+r.title;document.getElementById('emb').innerHTML=r.html;var o=document.getElementById('emo');o.hidden=false;o._f=btn;document.getElementById('emx').focus()}

@@ -15,7 +15,7 @@ Source 2 (system errors without a case) is not built; it waits for Linh's discov
 </context>
 
 <method>
-1. Run one SOQL query through `soqlQuery`: `SELECT Status, CreatedDate, Jira__c, Type, IsEscalated, Account.Account_ID__c FROM Case WHERE IsClosed = false AND Account.Account_ID__c != null ORDER BY CreatedDate DESC LIMIT 2000`. A result over the token limit is saved to a file by the tool: use that file. Never type, copy or retype rows.
+1. Run one SOQL query through `soqlQuery`: `SELECT CaseNumber, Status, CreatedDate, Jira__c, Type, IsEscalated, Account.Account_ID__c FROM Case WHERE IsClosed = false AND Account.Account_ID__c != null ORDER BY CreatedDate DESC LIMIT 2000`. A result over the token limit is saved to a file by the tool: use that file. Never type, copy or retype rows.
 2. Run from `onboarding/`: `python3 scripts/build_support_issues.py --raw <saved file> --date <today>`. Scope is a parameter, `--stages` (default `NOT_STARTED,ONBOARDING`, the Onboarding and Re-onboarding list).
 3. Status groups (the script holds the map; do not change it without Linh): pending = Pending; open = Open, New; eng = On-Hold Bug Report, On-Hold (Bug Report), On-Hold Collaboration, On-Hold (Dev is Verifying); review = On-Hold (User Request), needs Linh review; skip = Pending Internal; other = every other open status, listed for Linh, no hold.
 4. No account is held for a support issue (Linh, 3 Dec 2026). Support status is an email topic: the board shows a note. "On-hold (Bug-fix-planning)" is a topic only if the linked KSR shows an ETA (Jira duedate or fixVersions); Jira is not connected, so eta is `none` and it is not a topic. Never infer an ETA from `Jira__c` notes. "Pending Internal" is skipped. "On-Hold (User Request)" needs Linh review.
@@ -25,7 +25,7 @@ Source 2 (system errors without a case) is not built; it waits for Linh's discov
 </method>
 
 <constraints>
-- Store only: status group, raw status label, age in days, IsEscalated, KSR key (regex `KSR-<number>` on `Jira__c`; free-text notes dropped), Case Type, eta, may_block. Never case subject, description, comments, contact or email.
+- Store only: case number (CaseNumber, the case id Linh opens), status group, raw status label, age in days, IsEscalated, KSR key (regex `KSR-<number>` on `Jira__c`; free-text notes dropped), Case Type, eta, may_block. Never case subject, description, comments, contact or email.
 - KSR decision and ETA are `unknown` until Jira is connected; never guess them.
 - Support data is internal: never in the publish-safe board.
 - A new open status that the script lists as `other` is shown to Linh by name; never silently mapped.
