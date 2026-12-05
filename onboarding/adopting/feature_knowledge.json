@@ -1,0 +1,2307 @@
+{
+ "_meta": {
+  "title": "Feature knowledge linked to adopting/feature_catalog.json (key = product|name)",
+  "rule": "Holds only what the catalog lacks. Problem, workflows, additional needs, roles, outcome, entitlement, prerequisites, adoption evidence, do-not-recommend conditions, class. How-to, docs, video and the Operating relation stay in the catalog (counted_for_operating, counted_note). Only classes 'complete' and 'needs entitlement verification' can be candidates.",
+  "created": "2026-12-04",
+  "verified_on": null,
+  "status": "derived from existing Linh-approved sources plus a 4 Dec 2026 coverage pass; pending Linh confirmation; nothing here is customer-confirmed",
+  "sources": {
+   "sit": "data/board_blocks/sd.json (Situations tab)",
+   "roles": "data/board_blocks/msinfo.json roles; adopting/signals.md Send to",
+   "steps": "programs/step_actions.json and out/latest/step_check.json step ids",
+   "lib": "onboarding-video-library skill rules (ownership, admin-only)",
+   "cat": "adopting/feature_catalog.json counted_note"
+  },
+  "step_ids": "use_step = step_check step whose done status shows the feature is in use; requires = steps (or facts) that must be done first",
+  "facts": [
+   "results_in_tp: rm.up>0 or rm.a>0 or rm.m>0 (scan_adopting)"
+  ],
+  "improves_flags": [
+   "runs_auto",
+   "runs_manual",
+   "uploads",
+   "reviews",
+   "authoring",
+   "ai_used"
+  ],
+  "equivalent": "Rows that open the same True Platform page for another package. When one is not owned, the owned equivalent is evaluated instead.",
+  "classes": [
+   "Recommendation knowledge complete",
+   "Needs entitlement verification",
+   "Needs additional product knowledge",
+   "Not applicable to the current Adopting program"
+  ],
+  "candidate_classes": [
+   "Recommendation knowledge complete",
+   "Needs entitlement verification"
+  ]
+ },
+ "features": {
+  "ta|Upload automated test reports": {
+   "use_step": "f",
+   "requires": [
+    "a",
+    "c"
+   ],
+   "situations": [
+    1,
+    4
+   ],
+   "roles": [
+    "Studio user"
+   ],
+   "outcome": "Results land in True Platform, so reports and trends fill with the team's own runs.",
+   "entitlement": [],
+   "complements": [
+    "ta|Core Dashboards for automation health (Live Monitor, Analytics & Trends)"
+   ],
+   "adoption_evidence": "Execution rows with scheduler_id null in a real project (gold_stg.stg_testops__execution).",
+   "do_not_recommend_when": [
+    "step f done",
+    "no real project"
+   ],
+   "improves": "uploads",
+   "src": [
+    "sit 1,4",
+    "signals row 6",
+    "steps f"
+   ],
+   "problem": "Automated results stay in Studio, so the team cannot review them together.",
+   "workflows": [
+    "automated runs from Studio or KRE"
+   ],
+   "additional_needs": [
+    "shared review of results"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Existing entry: availability, prerequisites and evidence defined."
+  },
+  "ta|Core Dashboards for automation health (Live Monitor, Analytics & Trends)": {
+   "use_step": "i",
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    10
+   ],
+   "roles": [
+    "Lead",
+    "Reviewer"
+   ],
+   "outcome": "The team sees run status and quality trends without digging through results.",
+   "entitlement": [],
+   "complements": [
+    "ta|Deep Reports & sharing for automation",
+    "ta|Release Readiness dashboard & MCP entity management"
+   ],
+   "adoption_evidence": "view_dashboard events (fct_trueplatform_user_active_action) and Trends page views (definitions/signals.md).",
+   "do_not_recommend_when": [
+    "no results in True Platform"
+   ],
+   "improves": "reviews",
+   "src": [
+    "sit 1,2,7,8",
+    "signals row 9",
+    "steps i",
+    "same page and counted action in both rows (catalog counted_note, docs)"
+   ],
+   "equivalent": "tm|Core Dashboards for manual status (Live Monitor, Analytics & Trends)",
+   "problem": "Leads cannot see run status or quality trends without opening individual results.",
+   "workflows": [
+    "weekly results review"
+   ],
+   "additional_needs": [
+    "quality trend visibility"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Existing entry: availability, prerequisites and evidence defined."
+  },
+  "ta|Deep Reports & sharing for automation": {
+   "use_step": "g",
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    10
+   ],
+   "roles": [
+    "Executor",
+    "Lead"
+   ],
+   "outcome": "Failures are easier to investigate and results are easy to share with stakeholders.",
+   "entitlement": [],
+   "complements": [
+    "ta|Core Dashboards for automation health (Live Monitor, Analytics & Trends)"
+   ],
+   "adoption_evidence": "view_report events (fct_trueplatform_user_active_action).",
+   "do_not_recommend_when": [
+    "no results in True Platform"
+   ],
+   "improves": "reviews",
+   "src": [
+    "sit 1,2,7,8",
+    "signals row 4",
+    "steps g",
+    "same page and counted action in both rows (catalog counted_note, docs)"
+   ],
+   "equivalent": "tm|Deep Reports & sharing for manual coverage",
+   "problem": "Stakeholders ask for results that the team shares by hand.",
+   "workflows": [
+    "weekly results review"
+   ],
+   "additional_needs": [
+    "share results with stakeholders"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Existing entry: availability, prerequisites and evidence defined."
+  },
+  "ta|Failure Triage, Root Cause & Bug Reporter agents": {
+   "use_step": "h",
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [
+    2,
+    4,
+    6,
+    7
+   ],
+   "roles": [
+    "Executor"
+   ],
+   "outcome": "Likely causes of failed tests appear faster, so fixes start sooner.",
+   "entitlement": [
+    "AI on for the organization (admin page, not in the data)"
+   ],
+   "complements": [
+    "ta|Deep Reports & sharing for automation"
+   ],
+   "adoption_evidence": "interact_katalon_ai events (fct_trueplatform_user_active_action), test_analysis_agent rows.",
+   "do_not_recommend_when": [
+    "no failed results observed",
+    "AI off or unconfirmed (offer the without-AI option only)"
+   ],
+   "improves": "reviews",
+   "src": [
+    "sit 2,4,6,7",
+    "signals row 5",
+    "steps h"
+   ],
+   "problem": "Failed runs take long to diagnose and report.",
+   "workflows": [
+    "reviewing failed runs"
+   ],
+   "additional_needs": [
+    "faster failure diagnosis",
+    "bug reporting"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Needs entitlement that the data cannot show: AI on for the organization (admin page, not in the data)"
+  },
+  "ta|Release Readiness dashboard & MCP entity management": {
+   "use_step": "j",
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    10
+   ],
+   "roles": [
+    "Lead"
+   ],
+   "outcome": "Several projects share one go or no-go view before a release.",
+   "entitlement": [],
+   "complements": [
+    "ta|Core Dashboards for automation health (Live Monitor, Analytics & Trends)"
+   ],
+   "adoption_evidence": "Release health page views (view_dashboard).",
+   "do_not_recommend_when": [
+    "no results in True Platform"
+   ],
+   "improves": "reviews",
+   "src": [
+    "sit 2,4,7",
+    "signals row 9",
+    "steps j",
+    "same page and counted action in both rows (catalog counted_note, docs)"
+   ],
+   "equivalent": "tm|Release Readiness dashboard (manual sign-off view)",
+   "problem": "Release decisions rely on manual status gathering.",
+   "workflows": [
+    "release sign-off"
+   ],
+   "additional_needs": [
+    "release readiness view"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Existing entry: availability, prerequisites and evidence defined."
+  },
+  "ta|Automated Test Run orchestration": {
+   "use_step": "o",
+   "requires": [
+    "l",
+    "m|mt"
+   ],
+   "situations": [
+    5,
+    8
+   ],
+   "roles": [
+    "Executor"
+   ],
+   "outcome": "Runs start from True Platform and results are shared without local setup.",
+   "entitlement": [
+    "Local Agent with Runtime Engine, or the matching TestCloud type (admin page)"
+   ],
+   "complements": [
+    "ta|Scheduling automated test runs"
+   ],
+   "adoption_evidence": "Execution rows with a job (fct_execution TRUE_PLATFORM).",
+   "do_not_recommend_when": [
+    "no repository (step l missing)",
+    "no run location (steps m and mt missing)"
+   ],
+   "improves": "uploads",
+   "src": [
+    "sit 5,8",
+    "steps l,m,mt,o"
+   ],
+   "problem": "Runs start by hand from each machine.",
+   "workflows": [
+    "uploaded automated runs"
+   ],
+   "additional_needs": [
+    "runs started from True Platform"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Needs entitlement that the data cannot show: Local Agent with Runtime Engine, or the matching TestCloud type (admin page)"
+  },
+  "ta|Scheduling automated test runs": {
+   "use_step": "p",
+   "requires": [
+    "o"
+   ],
+   "situations": [
+    6
+   ],
+   "roles": [
+    "Executor"
+   ],
+   "outcome": "Suites start on their own, so results wait for the team each morning.",
+   "entitlement": [],
+   "complements": [
+    "ta|Core Dashboards for automation health (Live Monitor, Analytics & Trends)"
+   ],
+   "adoption_evidence": "Execution rows with scheduler_id not null (gold_stg.stg_testops__execution).",
+   "do_not_recommend_when": [
+    "no first run from True Platform",
+    "schedule already exists"
+   ],
+   "improves": "runs_auto",
+   "src": [
+    "sit 6",
+    "signals row 3",
+    "steps p"
+   ],
+   "problem": "Someone must start each regression run by hand.",
+   "workflows": [
+    "regular automated runs"
+   ],
+   "additional_needs": [
+    "unattended nightly runs"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Existing entry: availability, prerequisites and evidence defined."
+  },
+  "ta|Katalon AI Assistant: automation-ready Test Planning & Generation": {
+   "use_step": null,
+   "requires": [
+    "a",
+    "c"
+   ],
+   "situations": [
+    7
+   ],
+   "roles": [
+    "Author"
+   ],
+   "outcome": "New requirements get automated coverage faster.",
+   "entitlement": [
+    "AI on for the organization (admin page, not in the data)"
+   ],
+   "complements": [],
+   "adoption_evidence": "interact_katalon_ai events; created test cases (create_test_case).",
+   "do_not_recommend_when": [
+    "AI off or unconfirmed"
+   ],
+   "improves": "authoring",
+   "src": [
+    "sit 7"
+   ],
+   "problem": "Writing automation test cases takes long for the team.",
+   "workflows": [
+    "test authoring"
+   ],
+   "additional_needs": [
+    "faster test drafting"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Needs entitlement that the data cannot show: AI on for the organization (admin page, not in the data)"
+  },
+  "tm|Create & manage manual test cases": {
+   "use_step": "q",
+   "requires": [
+    "a",
+    "c"
+   ],
+   "situations": [
+    3,
+    10
+   ],
+   "roles": [
+    "Author"
+   ],
+   "outcome": "One shared home for manual tests that the whole team can run.",
+   "entitlement": [],
+   "complements": [
+    "tm|Manual Test Run execution"
+   ],
+   "adoption_evidence": "create_test_case events (fct_trueplatform_user_active_action).",
+   "do_not_recommend_when": [
+    "step q done"
+   ],
+   "improves": "authoring",
+   "src": [
+    "sit 3,10",
+    "steps q"
+   ],
+   "problem": "Manual tests live in spreadsheets, hard to reuse and track.",
+   "workflows": [
+    "manual test authoring"
+   ],
+   "additional_needs": [
+    "central test case library"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Existing entry: availability, prerequisites and evidence defined."
+  },
+  "tm|Manual Test Suites": {
+   "use_step": null,
+   "requires": [
+    "q"
+   ],
+   "situations": [
+    10
+   ],
+   "roles": [
+    "Author",
+    "Lead"
+   ],
+   "outcome": "Manual cases are grouped into a defined scope for each run.",
+   "entitlement": [],
+   "complements": [
+    "tm|Manual Test Run execution"
+   ],
+   "adoption_evidence": "create_test_suite events.",
+   "do_not_recommend_when": [
+    "fewer than a handful of manual cases (unknown from data)"
+   ],
+   "improves": "authoring",
+   "src": [
+    "sit 10"
+   ],
+   "problem": "Manual test cases are run one by one with no grouping.",
+   "workflows": [
+    "manual test runs"
+   ],
+   "additional_needs": [
+    "grouped manual execution"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Existing entry: availability, prerequisites and evidence defined."
+  },
+  "tm|Manual Test Run execution": {
+   "use_step": "t",
+   "requires": [
+    "q"
+   ],
+   "situations": [
+    10
+   ],
+   "roles": [
+    "Executor"
+   ],
+   "outcome": "Manual runs are recorded in True Platform with results everyone can see.",
+   "entitlement": [],
+   "complements": [
+    "tm|Deep Reports & sharing for manual coverage"
+   ],
+   "adoption_evidence": "Manual runs (rm.m) and execute_test_case events.",
+   "do_not_recommend_when": [
+    "step t done"
+   ],
+   "improves": "runs_manual",
+   "src": [
+    "sit 10",
+    "steps t"
+   ],
+   "problem": "Manual results are not recorded where the team can see them.",
+   "workflows": [
+    "manual test cases exist"
+   ],
+   "additional_needs": [
+    "recorded manual results"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Existing entry: availability, prerequisites and evidence defined."
+  },
+  "tm|Core Dashboards for manual status (Live Monitor, Analytics & Trends)": {
+   "use_step": "p4",
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    10
+   ],
+   "roles": [
+    "Lead",
+    "Reviewer"
+   ],
+   "outcome": "Manual testing status is visible without digging through runs.",
+   "entitlement": [],
+   "complements": [
+    "tm|Deep Reports & sharing for manual coverage"
+   ],
+   "adoption_evidence": "view_dashboard events.",
+   "do_not_recommend_when": [
+    "no manual run recorded"
+   ],
+   "improves": "reviews",
+   "src": [
+    "sit 10",
+    "steps p4",
+    "same page and counted action in both rows (catalog counted_note, docs)"
+   ],
+   "equivalent": "ta|Core Dashboards for automation health (Live Monitor, Analytics & Trends)",
+   "problem": "Leads cannot see manual testing progress without asking each tester.",
+   "workflows": [
+    "weekly manual review"
+   ],
+   "additional_needs": [
+    "progress visibility"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Existing entry: availability, prerequisites and evidence defined."
+  },
+  "tm|Deep Reports & sharing for manual coverage": {
+   "use_step": "u",
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    10
+   ],
+   "roles": [
+    "Lead",
+    "Reviewer"
+   ],
+   "outcome": "Manual gaps are easier to find and results are easy to share.",
+   "entitlement": [],
+   "complements": [
+    "tm|Core Dashboards for manual status (Live Monitor, Analytics & Trends)"
+   ],
+   "adoption_evidence": "view_report events.",
+   "do_not_recommend_when": [
+    "no manual run recorded"
+   ],
+   "improves": "reviews",
+   "src": [
+    "sit 10",
+    "steps u",
+    "same page and counted action in both rows (catalog counted_note, docs)"
+   ],
+   "equivalent": "ta|Deep Reports & sharing for automation",
+   "problem": "Coverage questions from stakeholders need manual compilation.",
+   "workflows": [
+    "weekly manual review"
+   ],
+   "additional_needs": [
+    "share coverage reports"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Existing entry: availability, prerequisites and evidence defined."
+  },
+  "tm|Release Readiness dashboard (manual sign-off view)": {
+   "use_step": "p5",
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    10
+   ],
+   "roles": [
+    "Lead"
+   ],
+   "outcome": "One shared go or no-go view before release sign-off.",
+   "entitlement": [],
+   "complements": [],
+   "adoption_evidence": "Release health page views (view_dashboard).",
+   "do_not_recommend_when": [
+    "no manual run recorded"
+   ],
+   "improves": "reviews",
+   "src": [
+    "sit 10",
+    "steps p5",
+    "same page and counted action in both rows (catalog counted_note, docs)"
+   ],
+   "equivalent": "ta|Release Readiness dashboard & MCP entity management",
+   "problem": "Manual sign-off status is gathered by hand before each release.",
+   "workflows": [
+    "release sign-off"
+   ],
+   "additional_needs": [
+    "release readiness view"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Existing entry: availability, prerequisites and evidence defined."
+  },
+  "tm|Run with AI: Autonomous Test Runner": {
+   "use_step": null,
+   "requires": [
+    "q"
+   ],
+   "situations": [
+    10
+   ],
+   "roles": [
+    "Executor"
+   ],
+   "outcome": "AI runs manual cases, cutting the manual execution backlog.",
+   "entitlement": [
+    "AI on for the organization (admin page, not in the data)"
+   ],
+   "complements": [
+    "tm|Manual Test Run execution"
+   ],
+   "adoption_evidence": "interact_katalon_ai events and runs started from True Platform.",
+   "do_not_recommend_when": [
+    "AI off or unconfirmed",
+    "no test case with steps"
+   ],
+   "improves": "runs_manual",
+   "src": [
+    "sit 10"
+   ],
+   "problem": "Executing manual cases step by step takes tester time.",
+   "workflows": [
+    "manual test runs"
+   ],
+   "additional_needs": [
+    "AI-assisted execution"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Needs entitlement that the data cannot show: AI on for the organization (admin page, not in the data)"
+  },
+  "tm|Katalon AI Assistant: manual Test Planning & Generation": {
+   "use_step": null,
+   "requires": [
+    "a",
+    "c"
+   ],
+   "situations": [
+    10
+   ],
+   "roles": [
+    "Author"
+   ],
+   "outcome": "New requirements get manual coverage faster.",
+   "entitlement": [
+    "AI on for the organization (admin page, not in the data)"
+   ],
+   "complements": [
+    "tm|Create & manage manual test cases"
+   ],
+   "adoption_evidence": "interact_katalon_ai events; created test cases.",
+   "do_not_recommend_when": [
+    "AI off or unconfirmed"
+   ],
+   "improves": "authoring",
+   "src": [
+    "sit 10"
+   ],
+   "problem": "Drafting manual test cases from requirements is slow.",
+   "workflows": [
+    "manual test authoring"
+   ],
+   "additional_needs": [
+    "faster test drafting"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Needs entitlement that the data cannot show: AI on for the organization (admin page, not in the data)"
+  },
+  "tm|Linkages: Requirements to Manual Test Cases": {
+   "use_step": "p6",
+   "requires": [
+    "s"
+   ],
+   "situations": [],
+   "roles": [
+    "Account Admin",
+    "Lead"
+   ],
+   "outcome": "The team sees which requirements have test coverage.",
+   "entitlement": [
+    "Jira connected (step s)"
+   ],
+   "complements": [],
+   "adoption_evidence": "Requirement coverage page views.",
+   "do_not_recommend_when": [
+    "Jira not connected"
+   ],
+   "improves": "reviews",
+   "src": [
+    "signals row 7",
+    "steps p6,s"
+   ],
+   "problem": "Nobody can tell which requirements have tests.",
+   "workflows": [
+    "manual tests and Jira requirements"
+   ],
+   "additional_needs": [
+    "requirement coverage"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Needs entitlement that the data cannot show: Jira connected (step s)"
+  },
+  "ta|Multi-project Release Health": {
+   "problem": "Teams with several projects review release health project by project.",
+   "workflows": [
+    "automated runs in several projects"
+   ],
+   "additional_needs": [
+    "one view across projects"
+   ],
+   "class": "Needs additional product knowledge",
+   "class_reason": "Needs the account's project count and release-health use; neither is in the scan.",
+   "roles": [
+    "Lead"
+   ]
+  },
+  "ta|Bulk configure selected suites in an automated run": {
+   "problem": "Configuring many suites in a run is repetitive.",
+   "workflows": [
+    "automated test runs"
+   ],
+   "additional_needs": [
+    "faster run setup"
+   ],
+   "class": "Needs additional product knowledge",
+   "class_reason": "No usage signal, and the only help link is internal and not approved for customers.",
+   "roles": [
+    "Executor"
+   ]
+  },
+  "ta|Automated Test Suites": {
+   "problem": "Automated test cases sit outside suites, so runs and counts stay small.",
+   "workflows": [
+    "automation authored in True Platform"
+   ],
+   "additional_needs": [
+    "grouped automated execution"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Availability, prerequisites and adoption evidence defined.",
+   "roles": [
+    "Author"
+   ],
+   "outcome": "Test cases are grouped and ready to run together.",
+   "use_step": null,
+   "requires": [
+    "a",
+    "c"
+   ],
+   "situations": [
+    5,
+    6,
+    7
+   ],
+   "entitlement": [],
+   "adoption_evidence": "Automated-type test suites created in True Platform (dim_test_suite).",
+   "do_not_recommend_when": [
+    "suites already created",
+    "no real project"
+   ],
+   "improves": "authoring",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "ta|Customizable Fields & Tags on automated entities": {
+   "problem": "Large test libraries are hard to filter and report on.",
+   "workflows": [
+    "growing automated library"
+   ],
+   "additional_needs": [
+    "organise and filter tests"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Prerequisites and evidence defined; low priority.",
+   "roles": [
+    "Lead"
+   ],
+   "outcome": "Tests can be filtered and reported by team, area or priority.",
+   "use_step": null,
+   "requires": [
+    "a",
+    "c"
+   ],
+   "situations": [
+    7
+   ],
+   "entitlement": [],
+   "adoption_evidence": "Custom-field or tag actions on automated entities.",
+   "do_not_recommend_when": [
+    "fewer than about 20 tests",
+    "tags already used"
+   ],
+   "improves": "authoring",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "ta|Linkages: Requirements to Automated Test Cases": {
+   "problem": "Requirements and automated tests are not connected, so coverage is unknown.",
+   "workflows": [
+    "automated tests plus a requirement source"
+   ],
+   "additional_needs": [
+    "requirement coverage"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "A requirement source connection cannot be observed here.",
+   "roles": [
+    "Lead"
+   ],
+   "outcome": "Each requirement shows its automated tests.",
+   "use_step": null,
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [
+    7,
+    8
+   ],
+   "entitlement": [
+    "Requirement source such as Jira connected (not observable in the scan)"
+   ],
+   "adoption_evidence": "Linkage records between automated test cases and requirements.",
+   "do_not_recommend_when": [
+    "linkages exist"
+   ],
+   "improves": "reviews",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "ta|Jira/ADO defect integration from automated failures": {
+   "problem": "Failed runs are reported by hand to the defect tracker.",
+   "workflows": [
+    "reviewing failed runs"
+   ],
+   "additional_needs": [
+    "defect reporting"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Integration usage is not observable; never assume it is absent.",
+   "roles": [
+    "Lead",
+    "Reviewer"
+   ],
+   "outcome": "A failure becomes a linked defect in one step.",
+   "use_step": null,
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [
+    6,
+    7,
+    8
+   ],
+   "entitlement": [
+    "Jira or ADO connected (not observable in the scan)"
+   ],
+   "adoption_evidence": "Defect-linking actions on automated results.",
+   "do_not_recommend_when": [
+    "defects already linked"
+   ],
+   "improves": "reviews",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "ta|Requirement Traceability Report (automation evidence, compliance)": {
+   "problem": "Compliance teams need evidence that requirements are tested.",
+   "workflows": [
+    "automated tests with requirements"
+   ],
+   "additional_needs": [
+    "traceability evidence"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Needs linked requirements that the scan cannot show.",
+   "roles": [
+    "Lead"
+   ],
+   "outcome": "A report shows requirement-to-test evidence.",
+   "use_step": null,
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [
+    8
+   ],
+   "entitlement": [
+    "Requirements linked to automated tests (not observable in the scan)"
+   ],
+   "adoption_evidence": "Traceability report views.",
+   "do_not_recommend_when": [
+    "no requirements linked"
+   ],
+   "improves": "reviews",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "ta|Test Execution Cloud at scale + Production Insights": {
+   "problem": "Cross-browser and device coverage needs local machines.",
+   "workflows": [
+    "large automated suites"
+   ],
+   "additional_needs": [
+    "cloud execution at scale"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "TestCloud ownership is verified on the admin page only.",
+   "roles": [
+    "Executor"
+   ],
+   "outcome": "Suites run across browsers and devices in the cloud.",
+   "use_step": null,
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [
+    6,
+    7
+   ],
+   "entitlement": [
+    "Matching TestCloud type (admin page)"
+   ],
+   "adoption_evidence": "Runs on a cloud environment.",
+   "do_not_recommend_when": [
+    "TestCloud not owned"
+   ],
+   "improves": "runs_auto",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Katalon AI reads the live Jira issue for synced records": {
+   "problem": "Imported Jira issues drift from the live issue text.",
+   "workflows": [
+    "AI with Jira-synced records"
+   ],
+   "additional_needs": [
+    "current requirement text in AI drafts"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Needs Katalon AI on and a Jira connection.",
+   "roles": [
+    "Author"
+   ],
+   "use_step": null,
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [
+    "AI on for the organization (admin page, not in the data)",
+    "Jira connected (not observable in the scan)"
+   ],
+   "adoption_evidence": "Katalon AI chats on Jira-synced records.",
+   "do_not_recommend_when": [
+    "Jira not connected"
+   ],
+   "improves": "authoring",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Custom Instructions are replaced by Agent Rules": {
+   "problem": "Teams repeat the same instructions to Katalon AI each time.",
+   "workflows": [
+    "AI chat users"
+   ],
+   "additional_needs": [
+    "reusable AI instructions"
+   ],
+   "class": "Needs additional product knowledge",
+   "class_reason": "Rollout is by account and per-user adoption of rules is not known.",
+   "roles": [
+    "Author"
+   ]
+  },
+  "tm|Choose context and knowledge sources per conversation": {
+   "problem": "AI answers use more context than the task needs.",
+   "workflows": [
+    "AI chat users"
+   ],
+   "additional_needs": [
+    "focused AI answers"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Needs Katalon AI on.",
+   "roles": [
+    "Author"
+   ],
+   "use_step": null,
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [
+    "AI on for the organization (admin page, not in the data)"
+   ],
+   "adoption_evidence": "Source toggles used in chat.",
+   "do_not_recommend_when": [
+    "AI not used yet"
+   ],
+   "improves": "ai_used",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Automatic tags for Agent Rules": {
+   "problem": "Agent Rules are not applied where they should be.",
+   "workflows": [
+    "AI chat users with Agent Rules"
+   ],
+   "additional_needs": [
+    "rules applied automatically"
+   ],
+   "class": "Needs additional product knowledge",
+   "class_reason": "Depends on Agent Rules adoption, not observable per account.",
+   "roles": [
+    "Author"
+   ]
+  },
+  "tm|Dismiss all suggested rules or memories": {
+   "problem": "Reviewing suggested rules one by one is slow.",
+   "workflows": [
+    "AI chat users"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Minor AI control; no customer problem tied to the Adopting program."
+  },
+  "tm|Run with AI on desktop browsers and mobile native apps": {
+   "problem": "Manual steps on desktop browsers or native apps need a person.",
+   "workflows": [
+    "manual runs"
+   ],
+   "additional_needs": [
+    "AI-assisted execution on more platforms"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Needs AI on and the matching TestCloud type.",
+   "roles": [
+    "Executor"
+   ],
+   "use_step": null,
+   "requires": [
+    "q"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [
+    "AI on for the organization (admin page, not in the data)",
+    "Matching TestCloud type (admin page)"
+   ],
+   "adoption_evidence": "Run with AI sessions.",
+   "do_not_recommend_when": [
+    "TestCloud type not owned"
+   ],
+   "improves": "runs_manual",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Ask Katalon AI product questions": {
+   "problem": "Team members search documentation for product answers.",
+   "workflows": [
+    "AI chat users"
+   ],
+   "additional_needs": [
+    "in-product answers"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Needs Katalon AI on.",
+   "roles": [
+    "Author",
+    "Lead"
+   ],
+   "use_step": null,
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [
+    9,
+    10
+   ],
+   "entitlement": [
+    "AI on for the organization (admin page, not in the data)"
+   ],
+   "adoption_evidence": "Katalon AI chat messages.",
+   "do_not_recommend_when": [
+    "AI already used"
+   ],
+   "improves": "ai_used",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Client certificates in Run with AI on Windows Chrome 145": {
+   "problem": "Run with AI cannot pass a client certificate on some sites.",
+   "workflows": [
+    "Run with AI on protected sites"
+   ],
+   "additional_needs": [
+    "testing sites that need client certificates"
+   ],
+   "class": "Needs additional product knowledge",
+   "class_reason": "Account-enabled and limited to one browser build; no usage signal.",
+   "roles": [
+    "Executor"
+   ]
+  },
+  "tm|Enhanced Test Cases list view": {
+   "problem": "The test case list is hard to scan.",
+   "workflows": [
+    "test case list"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Automatic interface change; nothing for the team to adopt."
+  },
+  "tm|Map Azure DevOps fields to requirements": {
+   "problem": "Azure DevOps fields do not map to requirements.",
+   "workflows": [
+    "manual tests with Azure DevOps"
+   ],
+   "additional_needs": [
+    "accurate requirement links"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Integration usage is not observable.",
+   "roles": [
+    "Lead"
+   ],
+   "use_step": null,
+   "requires": [
+    "q"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [
+    "Azure DevOps connected (not observable in the scan)"
+   ],
+   "adoption_evidence": "Integration settings opened.",
+   "do_not_recommend_when": [
+    "ADO not used"
+   ],
+   "improves": "authoring",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Keep requirement links on Azure DevOps test case import": {
+   "problem": "Requirement links are lost when test cases come from Azure DevOps.",
+   "workflows": [
+    "Azure DevOps test case import"
+   ],
+   "additional_needs": [
+    "kept requirement links"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Integration usage is not observable.",
+   "roles": [
+    "Lead"
+   ],
+   "use_step": null,
+   "requires": [
+    "q"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [
+    "Azure DevOps connected (not observable in the scan)"
+   ],
+   "adoption_evidence": "Linkages page opened after import.",
+   "do_not_recommend_when": [
+    "ADO not used"
+   ],
+   "improves": "authoring",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Optional Jira defect fields": {
+   "problem": "Defect forms ask for fields the team does not use.",
+   "workflows": [
+    "Jira defect linking"
+   ],
+   "additional_needs": [
+    "simpler defect reporting"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Integration usage is not observable.",
+   "roles": [
+    "Executor"
+   ],
+   "use_step": null,
+   "requires": [
+    "t"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [
+    "Jira connected (not observable in the scan)"
+   ],
+   "adoption_evidence": "Link-defect clicks.",
+   "do_not_recommend_when": [
+    "Jira not used"
+   ],
+   "improves": "runs_manual",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Run manual test cases once per dataset row": {
+   "problem": "One manual case needs many data variations, each run by hand.",
+   "workflows": [
+    "manual runs with datasets"
+   ],
+   "additional_needs": [
+    "runs per data row"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Prerequisites and evidence defined.",
+   "roles": [
+    "Executor"
+   ],
+   "outcome": "Each dataset row becomes its own recorded result.",
+   "use_step": null,
+   "requires": [
+    "q"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [],
+   "adoption_evidence": "Dataset pages opened; runs per dataset row.",
+   "do_not_recommend_when": [
+    "no datasets",
+    "dataset runs in use"
+   ],
+   "improves": "runs_manual",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Generated test cases call a shared test case": {
+   "problem": "Generated cases repeat the same steps instead of reusing shared ones.",
+   "workflows": [
+    "AI generated cases"
+   ],
+   "additional_needs": [
+    "reuse of shared cases"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Needs Katalon AI on.",
+   "roles": [
+    "Author"
+   ],
+   "use_step": null,
+   "requires": [
+    "q"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [
+    "AI on for the organization (admin page, not in the data)"
+   ],
+   "adoption_evidence": "Generation messages in chat.",
+   "do_not_recommend_when": [
+    "AI not used"
+   ],
+   "improves": "authoring",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Create and update test cases with every field through MCP": {
+   "problem": "Test cases created through MCP miss fields.",
+   "workflows": [
+    "MCP clients"
+   ],
+   "additional_needs": [
+    "complete test cases from MCP"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "MCP use is not observable per account.",
+   "roles": [
+    "Author"
+   ],
+   "use_step": null,
+   "requires": [
+    "q"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [
+    "AI on for the organization (admin page, not in the data)",
+    "MCP use (not observable in the scan)"
+   ],
+   "adoption_evidence": "MCP-created test cases.",
+   "do_not_recommend_when": [
+    "MCP not used"
+   ],
+   "improves": "authoring",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Account-level AI feature settings": {
+   "problem": "AI features cannot be limited per account.",
+   "workflows": [
+    "account administration"
+   ],
+   "additional_needs": [
+    "control of AI features"
+   ],
+   "class": "Needs additional product knowledge",
+   "class_reason": "Admin-only page rolling out by account; not a team workflow.",
+   "roles": [
+    "Account Admin"
+   ]
+  },
+  "tm|Push test cases to Azure DevOps": {
+   "problem": "Test cases written in True Platform do not reach Azure DevOps.",
+   "workflows": [
+    "manual tests with Azure DevOps"
+   ],
+   "additional_needs": [
+    "one place for test cases"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Integration usage is not observable.",
+   "roles": [
+    "Lead"
+   ],
+   "use_step": null,
+   "requires": [
+    "q"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [
+    "Azure DevOps connected (not observable in the scan)"
+   ],
+   "adoption_evidence": "Push events.",
+   "do_not_recommend_when": [
+    "ADO not used"
+   ],
+   "improves": "authoring",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Memory suggestions from your edits and discards (early access)": {
+   "problem": "AI repeats rejected suggestions.",
+   "workflows": [
+    "AI generated cases"
+   ],
+   "additional_needs": [
+    "AI learns from edits"
+   ],
+   "class": "Needs additional product knowledge",
+   "class_reason": "Early access; eligibility rules are not published.",
+   "roles": [
+    "Author"
+   ]
+  },
+  "tm|Tell Katalon AI why you discard a generated test case": {
+   "problem": "Reviewers discard generated cases without teaching the AI.",
+   "workflows": [
+    "AI generated cases"
+   ],
+   "additional_needs": [
+    "better future drafts"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Needs Katalon AI on.",
+   "roles": [
+    "Reviewer"
+   ],
+   "use_step": null,
+   "requires": [
+    "q"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [
+    "AI on for the organization (admin page, not in the data)"
+   ],
+   "adoption_evidence": "Discard reasons recorded.",
+   "do_not_recommend_when": [
+    "AI not used"
+   ],
+   "improves": "reviews",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Charts and dashboards in Katalon AI chat (early access)": {
+   "problem": "Metrics from chats are copied into slides by hand.",
+   "workflows": [
+    "AI chat users"
+   ],
+   "additional_needs": [
+    "charts from chat"
+   ],
+   "class": "Needs additional product knowledge",
+   "class_reason": "Early access; eligibility rules are not published.",
+   "roles": [
+    "Lead"
+   ]
+  },
+  "tm|Personalize what Katalon AI learns from conversations": {
+   "problem": "AI forgets team conventions between chats.",
+   "workflows": [
+    "AI chat users"
+   ],
+   "additional_needs": [
+    "project memory"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Needs Katalon AI on.",
+   "roles": [
+    "Author"
+   ],
+   "use_step": null,
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [
+    "AI on for the organization (admin page, not in the data)"
+   ],
+   "adoption_evidence": "Project memory pages opened.",
+   "do_not_recommend_when": [
+    "AI not used"
+   ],
+   "improves": "ai_used",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Edit AI-generated test cases during review": {
+   "problem": "Generated cases need edits before they are usable.",
+   "workflows": [
+    "AI generated cases"
+   ],
+   "additional_needs": [
+    "faster review of drafts"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Needs Katalon AI on; counted effect unknown.",
+   "roles": [
+    "Reviewer"
+   ],
+   "use_step": null,
+   "requires": [
+    "q"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [
+    "AI on for the organization (admin page, not in the data)"
+   ],
+   "adoption_evidence": "Review edits.",
+   "do_not_recommend_when": [
+    "AI not used"
+   ],
+   "improves": "reviews",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Track TestPak execution progress": {
+   "problem": "Test run progress is tracked outside True Platform.",
+   "workflows": [
+    "manual runs in TestPaks"
+   ],
+   "additional_needs": [
+    "progress visibility"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Prerequisites and evidence defined.",
+   "roles": [
+    "Lead"
+   ],
+   "outcome": "Leads see run progress without asking testers.",
+   "use_step": null,
+   "requires": [
+    "q"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [],
+   "adoption_evidence": "TestPak pages opened.",
+   "do_not_recommend_when": [
+    "no TestPak runs"
+   ],
+   "improves": "reviews",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Update a test case during a manual execution": {
+   "problem": "A wrong step found during a run needs a separate update later.",
+   "workflows": [
+    "manual runs"
+   ],
+   "additional_needs": [
+    "fix cases during execution"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Prerequisites and evidence defined.",
+   "roles": [
+    "Executor"
+   ],
+   "outcome": "The case is corrected during the run and versioned.",
+   "use_step": null,
+   "requires": [
+    "t"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [],
+   "adoption_evidence": "Version pages opened.",
+   "do_not_recommend_when": [
+    "no manual runs"
+   ],
+   "improves": "runs_manual",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Compare test case versions": {
+   "problem": "Nobody can see what changed between test case versions.",
+   "workflows": [
+    "manual test authoring"
+   ],
+   "additional_needs": [
+    "review of changes"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Prerequisites and evidence defined.",
+   "roles": [
+    "Reviewer"
+   ],
+   "outcome": "Differences between versions are visible.",
+   "use_step": null,
+   "requires": [
+    "q"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [],
+   "adoption_evidence": "Compare events.",
+   "do_not_recommend_when": [
+    "no versions yet"
+   ],
+   "improves": "reviews",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Project context settings for Katalon AI": {
+   "problem": "AI drafts miss project context.",
+   "workflows": [
+    "AI chat users"
+   ],
+   "additional_needs": [
+    "project aware drafts"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Needs Katalon AI on.",
+   "roles": [
+    "Lead"
+   ],
+   "use_step": null,
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [
+    "AI on for the organization (admin page, not in the data)"
+   ],
+   "adoption_evidence": "AI settings pages viewed.",
+   "do_not_recommend_when": [
+    "AI not used"
+   ],
+   "improves": "ai_used",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Customizable Fields & Tags on manual test cases": {
+   "problem": "Manual libraries are hard to filter.",
+   "workflows": [
+    "growing manual library"
+   ],
+   "additional_needs": [
+    "organise and filter tests"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Prerequisites and evidence defined; low priority.",
+   "roles": [
+    "Lead"
+   ],
+   "outcome": "Cases can be filtered by team or priority.",
+   "use_step": null,
+   "requires": [
+    "q"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [],
+   "adoption_evidence": "Custom-field or tag actions.",
+   "do_not_recommend_when": [
+    "tags already used",
+    "small library"
+   ],
+   "improves": "authoring",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Scheduling manual test runs": {
+   "problem": "Recurring manual cycles are planned by hand.",
+   "workflows": [
+    "repeated manual cycles"
+   ],
+   "additional_needs": [
+    "planned recurring runs"
+   ],
+   "class": "Recommendation knowledge complete",
+   "class_reason": "Prerequisites and evidence defined.",
+   "roles": [
+    "Lead"
+   ],
+   "outcome": "Recurring manual runs are created on a schedule.",
+   "use_step": null,
+   "requires": [
+    "t"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [],
+   "adoption_evidence": "Schedule actions on manual runs.",
+   "do_not_recommend_when": [
+    "no repeated cycles"
+   ],
+   "improves": "runs_manual",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Jira/ADO defect integration from manual runs": {
+   "problem": "Defects found in manual runs are logged by hand.",
+   "workflows": [
+    "manual runs"
+   ],
+   "additional_needs": [
+    "defect reporting"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Integration usage is not observable.",
+   "roles": [
+    "Executor"
+   ],
+   "use_step": null,
+   "requires": [
+    "t"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [
+    "Jira or ADO connected (not observable in the scan)"
+   ],
+   "adoption_evidence": "Defect-linking actions.",
+   "do_not_recommend_when": [
+    "defects already linked"
+   ],
+   "improves": "runs_manual",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tm|Requirement Traceability Report (manual evidence, compliance)": {
+   "problem": "Audit asks for evidence that requirements were tested manually.",
+   "workflows": [
+    "manual tests with requirements"
+   ],
+   "additional_needs": [
+    "traceability evidence"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Needs linked requirements that the scan cannot show.",
+   "roles": [
+    "Lead"
+   ],
+   "use_step": null,
+   "requires": [
+    "s"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [
+    "Requirements linked to manual tests (not observable in the scan)"
+   ],
+   "adoption_evidence": "Traceability report views.",
+   "do_not_recommend_when": [
+    "no requirements linked"
+   ],
+   "improves": "reviews",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "st|Hybrid mobile app testing": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|BDD authoring through the Studio MCP Server": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Postman environment import": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Studio follows administrator AI controls": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|New Mobile element check keywords": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Pause and resume Test Suite executions": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|AND/OR query search in Dynamic Test Suite": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Data binding through the MCP Server": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Editable XPath locator properties": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Selenium Manager by default": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Job Progress sidebar beside Katalon AI Assistant": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Web/Mobile/Desktop Recorder & Object Spy": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Manual / Script Editor toggle": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Run a Test Case / Test Suite locally": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Built-in keywords & basic verifications": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Detailed per-test-case HTML reports": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Data-Driven Testing (DDT)": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Test Suites & Test Suite Collections": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Custom Keywords (Groovy)": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|API / Web Service testing": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Self-healing, Smart Wait & Time Capsule": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Intention Groups for generated test steps": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Test-case-level parallel execution": {
+   "problem": "Studio authoring or execution detail on the desktop.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only capability: it produces no True Platform action or workflow in this program."
+  },
+  "st|Katalon AI Assistant (StudioAssist)": {
+   "problem": "Test authoring in Studio takes long.",
+   "workflows": [
+    "Studio test authoring"
+   ],
+   "additional_needs": [],
+   "class": "Not applicable to the current Adopting program",
+   "class_reason": "Studio-only; True Platform AI is a separate row."
+  },
+  "st|Katalon Runtime Engine (KRE) + CI/CD pipelines": {
+   "problem": "CI runs do not show in True Platform.",
+   "workflows": [
+    "pipelines with Runtime Engine"
+   ],
+   "additional_needs": [
+    "pipeline results in True Platform"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Runtime Engine ownership is verified on the admin page only.",
+   "roles": [
+    "Executor"
+   ],
+   "outcome": "Pipeline results appear in True Platform reports.",
+   "use_step": null,
+   "requires": [
+    "a",
+    "c"
+   ],
+   "situations": [
+    1,
+    2,
+    4
+   ],
+   "entitlement": [
+    "Runtime Engine ownership (admin page)"
+   ],
+   "adoption_evidence": "Uploads from Runtime Engine runs.",
+   "do_not_recommend_when": [
+    "step f done",
+    "Runtime Engine not owned"
+   ],
+   "improves": "uploads",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "st|Test Execution Cloud (cross-browser/device grid)": {
+   "problem": "Browser and device coverage needs local machines.",
+   "workflows": [
+    "Studio runs"
+   ],
+   "additional_needs": [
+    "cloud execution"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "TestCloud ownership is verified on the admin page only.",
+   "roles": [
+    "Executor"
+   ],
+   "use_step": null,
+   "requires": [
+    "a",
+    "c"
+   ],
+   "situations": [
+    6,
+    7
+   ],
+   "entitlement": [
+    "Matching TestCloud type (admin page)"
+   ],
+   "adoption_evidence": "Cloud execution rows.",
+   "do_not_recommend_when": [
+    "TestCloud type not owned"
+   ],
+   "improves": "runs_auto",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "st|Multi-app-type flows + True Platform orchestration": {
+   "problem": "Mixed app types are orchestrated by hand.",
+   "workflows": [
+    "multiple app types"
+   ],
+   "additional_needs": [
+    "one orchestrated run"
+   ],
+   "class": "Needs additional product knowledge",
+   "class_reason": "Combination of several capabilities; no per-account signal defined.",
+   "roles": [
+    "Lead"
+   ]
+  },
+  "tc|New Live Testing interface by default": {
+   "problem": "Live sessions use an older interface.",
+   "workflows": [
+    "Live Testing"
+   ],
+   "additional_needs": [
+    "new Live Testing interface"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Licence verified on the admin page only.",
+   "roles": [
+    "Executor"
+   ],
+   "use_step": null,
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [],
+   "entitlement": [
+    "Live Testing licence (admin page)"
+   ],
+   "adoption_evidence": "TestCloud or Live Testing sessions.",
+   "do_not_recommend_when": [
+    "licence not owned"
+   ],
+   "improves": "runs_manual",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tc|Run with AI on a TestCloud browser": {
+   "problem": "Manual cases are run on a local browser.",
+   "workflows": [
+    "Run with AI"
+   ],
+   "additional_needs": [
+    "runs on a TestCloud browser"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Licence verified on the admin page only.",
+   "roles": [
+    "Executor"
+   ],
+   "use_step": null,
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [
+    "AI on for the organization (admin page, not in the data)",
+    "Matching TestCloud type (admin page)"
+   ],
+   "adoption_evidence": "TestCloud or Live Testing sessions.",
+   "do_not_recommend_when": [
+    "licence not owned"
+   ],
+   "improves": "runs_manual",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tc|Choose a Tunnel when starting Run with AI": {
+   "problem": "Run with AI cannot reach apps behind a firewall.",
+   "workflows": [
+    "Run with AI"
+   ],
+   "additional_needs": [
+    "tunnel to internal apps"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Licence verified on the admin page only.",
+   "roles": [
+    "Executor"
+   ],
+   "use_step": null,
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [
+    10
+   ],
+   "entitlement": [
+    "AI on for the organization (admin page, not in the data)",
+    "TestCloud Tunnel (admin page)"
+   ],
+   "adoption_evidence": "TestCloud or Live Testing sessions.",
+   "do_not_recommend_when": [
+    "licence not owned"
+   ],
+   "improves": "runs_manual",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tc|Monitor TestCloud capacity and agent availability": {
+   "problem": "Teams do not know when cloud capacity is free.",
+   "workflows": [
+    "TestCloud users"
+   ],
+   "additional_needs": [
+    "capacity visibility"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Licence verified on the admin page only.",
+   "roles": [
+    "Executor"
+   ],
+   "use_step": null,
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [],
+   "entitlement": [
+    "TestCloud ownership (admin page)"
+   ],
+   "adoption_evidence": "TestCloud or Live Testing sessions.",
+   "do_not_recommend_when": [
+    "licence not owned"
+   ],
+   "improves": "runs_manual",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tc|Live Testing desktop browser picker": {
+   "problem": "Starting a live session needs a manual browser choice.",
+   "workflows": [
+    "Live Testing"
+   ],
+   "additional_needs": [
+    "quicker browser picker"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Licence verified on the admin page only.",
+   "roles": [
+    "Executor"
+   ],
+   "use_step": null,
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [],
+   "entitlement": [
+    "Live Testing licence (admin page)"
+   ],
+   "adoption_evidence": "TestCloud or Live Testing sessions.",
+   "do_not_recommend_when": [
+    "licence not owned"
+   ],
+   "improves": "runs_manual",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  },
+  "tc|Private Devices filter in Live Testing": {
+   "problem": "Real devices are hard to find in Live Testing.",
+   "workflows": [
+    "Live Testing"
+   ],
+   "additional_needs": [
+    "private device filter"
+   ],
+   "class": "Needs entitlement verification",
+   "class_reason": "Licence verified on the admin page only.",
+   "roles": [
+    "Executor"
+   ],
+   "use_step": null,
+   "requires": [
+    "fact:results_in_tp"
+   ],
+   "situations": [],
+   "entitlement": [
+    "Private Device licence (admin page)"
+   ],
+   "adoption_evidence": "TestCloud or Live Testing sessions.",
+   "do_not_recommend_when": [
+    "licence not owned"
+   ],
+   "improves": "runs_manual",
+   "complements": [],
+   "src": [
+    "feature_catalog row",
+    "Linh 4 Dec 2026 coverage pass"
+   ]
+  }
+ }
+}

@@ -29,7 +29,33 @@ if "--hook" in sys.argv:
         sys.exit(2)
     sys.exit(0)
 rc_all = 0
-for n in ("check_model.py", "check_invariants.py", "check_golden.py", "check_email_content.py", "check_journey.py", "build_journey_board.py", "check_email_previews.py --health-only", "check_email_previews.py --health-only " + os.path.join(ROOT, "onboarding", "out", "latest", "board_standalone_safe.html"), "check_lessons.py", "check_private_strings.py", "check_safe_board.py", "check_no_support_hold.py", "check_golden_support.py", "check_needs_fix_card.py", "check_hook_declared.py", "check_accounts_meta.py", "check_scan_start_meta.py", "check_recipients.py"):
+# stale-artifact guard (Linh, 4 Dec 2026): a board or board block built before the model or template changed makes the page checks test an old revision
+_o = os.path.join(ROOT, "onboarding"); _mt = lambda *p: os.path.getmtime(os.path.join(_o, *p)) if os.path.exists(os.path.join(_o, *p)) else None
+for _art, _src, _fix in ((("data", "board_blocks", "msinfo.json"), ("programs", "model.json"), "python3 onboarding/scripts/assemble_board_data.py"),
+                         (("out", "latest", "board_standalone.html"), ("board", "board_template.html"), "python3 onboarding/scripts/build_board.py"),
+                         (("out", "latest", "board_standalone.html"), ("data", "board_blocks", "msinfo.json"), "python3 onboarding/scripts/build_board.py"),
+                         (("out", "latest", "board_standalone.html"), ("data", "board_data.json"), "python3 onboarding/scripts/build_board.py"),
+                         (("out", "latest", "board_standalone_safe.html"), ("board", "board_template.html"), "python3 onboarding/scripts/build_board.py --publish-safe"),
+                         (("out", "latest", "board_standalone_safe.html"), ("data", "board_data.json"), "python3 onboarding/scripts/build_board.py --publish-safe")):
+    a_, s_ = _mt(*_art), _mt(*_src)
+    if a_ is not None and s_ is not None and a_ < s_ - 1: print("stale artifact: %s is older than %s. Run: %s" % ("/".join(_art), "/".join(_src), _fix), file=sys.stderr); rc_all = 1
+# content guard (Linh, 4 Dec 2026): file times are not proof after a sync, so each generated page must carry the CURRENT follow-up wording of the model
+try:
+    import json as _j
+    _fu = _j.load(open(os.path.join(_o, "programs", "model.json")))["email"]["journey"]["fu"]
+    _need = [_fu["fu2_question"], _fu["fu3_question"].split("{capability}")[1].strip(), _fu["fu1_question"].split("{action}")[0].strip()]
+    _old = ["a question about creating", "what creating a", "You will see:"]
+    for _art in (("out", "latest", "board_standalone.html"), ("out", "latest", "site", "index.html"), ("out", "latest", "journey_board.html")):
+        _p = os.path.join(_o, *_art)
+        if not os.path.exists(_p): continue
+        _t = open(_p, encoding="utf-8").read()
+        _miss = [x for x in _need if x not in _t]
+        _bad = [x for x in _old[:2] if x in _t]
+        if _art[-1] == "journey_board.html":   # the journey board must carry the language layer (Linh, 4 Dec 2026)
+            _miss += [x for x in ('id="lsel"', "Localization validation", '"email_l"') if x not in _t]
+        if _miss or _bad: print("stale content: %s lacks %s / still has %s. Rebuild with build_board.py and build_journey_board.py, then copy to the device" % ("/".join(_art), _miss, _bad), file=sys.stderr); rc_all = 1
+except Exception as _e: print("content guard could not run: %s" % _e, file=sys.stderr); rc_all = 1
+for n in ("check_model.py", "check_invariants.py", "check_golden.py", "check_email_content.py", "check_journey.py", "adopting_advisor.py", "feature_coverage.py", "operating_actions_update.py", "check_adopting_advisor.py", "check_operating_actions.py", "adopting_email.py", "check_adopting_emails.py", "adopting_acceptance.py", "check_adopting_acceptance.py", "ops_scenarios.py", "ops_foundation.py", "ops_history.py", "ops_prepilot.py", "check_operations.py", "strategy_build_libraries.py", "strategy_validate.py", "strategy_reconcile.py", "strategy_backtest.py", "strategy_scenarios.py", "strategy_portfolio.py", "strategy_audit.py", "strategy_content_previews.py", "strategy_review.py", "strategy_review_v2.py", "strategy_review_v3.py", "strategy_v2_library.py", "strategy_v2_portfolio.py", "strategy_v2_journeys.py", "strategy_v2_scenarios.py", "strategy_v2_reports.py", "strategy_review_v4.py", "check_strategy_v2.py", "strategy_catalog_diff.py", "build_journey_board.py", "check_strategy.py", "check_localization.py", "check_email_previews.py --health-only", "check_email_previews.py --health-only " + os.path.join(ROOT, "onboarding", "out", "latest", "board_standalone_safe.html"), "check_lessons.py", "check_private_strings.py", "check_safe_board.py", "check_no_support_hold.py", "check_golden_support.py", "check_needs_fix_card.py", "check_hook_declared.py", "check_accounts_meta.py", "check_scan_start_meta.py", "check_recipients.py"):
     rc, out = run(n); print(out.splitlines()[-1] if n.endswith("--health-only") and out else (out.splitlines()[0] if out else n))
     if rc != 0: print(out, file=sys.stderr); rc_all = 1
 sys.exit(rc_all)

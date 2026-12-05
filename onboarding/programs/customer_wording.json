@@ -1,0 +1,326 @@
+{
+ "_meta": {
+  "policy": "Customer objectives and practical actions, never raw catalog names. Each capability is validated independently against the Katalon docs (checked 2026-12-05). Entitlement is never inferred from historical use.",
+  "approved_by": "Linh, 5 Dec 2026 (wording policy; Analytics & Trends and shared reporting wording)",
+  "not_offered": {
+   "Live Monitor": {
+    "name": "Live Monitor",
+    "ready": false,
+    "hold_reason": "the docs give no click path for opening Live Monitor, and its content is automation progress (coverage, pending automation) as well as runs in progress: not offered until product confirms the path",
+    "validation": {
+     "docs": "https://docs.katalon.com/katalon-platform/analyze/live-monitor-dashboard",
+     "last_updated": "November 2026",
+     "verified": [
+      "purpose: automation coverage, pending automation, runs in progress, unresolved defects",
+      "requirement: Jira/ADO only for defects"
+     ],
+     "unresolved": [
+      "navigation path not stated"
+     ]
+    }
+   }
+  }
+ },
+ "features": {
+  "ta|Core Dashboards for automation health (Live Monitor, Analytics & Trends)": {
+   "name": "Analytics & Trends",
+   "headline": "Understand your team's testing outcomes",
+   "outcome": "The team can see overall testing progress and the areas that may need a closer look.",
+   "opportunity": "Use Analytics & Trends to review your team's test execution results, understand overall testing progress, and identify areas that may need further investigation.",
+   "action": "Open Analytics & Trends in True Platform, select the relevant project and review your team's recent test results.",
+   "video": "GeFKXGFRV0s",
+   "navigation": "Home > Analytics & Trends (left sidebar); default range is the past 4 weeks, grouped weekly, adjustable",
+   "fu": {
+    "fu1": {
+     "lead": "Following my last email about Analytics & Trends, here is some extra help to get started.",
+     "question": "Is anything making it harder to try, such as access, time, or where to look?"
+    },
+    "fu2": {
+     "lead": "Here is how Analytics & Trends can work in practice.",
+     "example": "For example, a teammate opens Analytics & Trends, widens the date range and sees how results changed over the last few weeks.",
+     "question": "What would you want Analytics & Trends to show your team?",
+     "outcome": "Why it matters: it helps the team see where testing stands without searching through individual results."
+    },
+    "fu3": {
+     "lead": "One last question about Analytics & Trends.",
+     "question": "Would you like to try it with your team now, later, or not at all?"
+    }
+   },
+   "ready": true,
+   "validation": {
+    "docs": "https://docs.katalon.com/katalon-platform/analyze/about-the-analytics-and-trends-dashboard",
+    "last_updated": "November 2026",
+    "verified": [
+     "navigation: Home > Analytics & Trends",
+     "scope: project, default past 4 weeks, weekly",
+     "widgets: Test Execution Results Distribution and Trend, Test Runs Summary by Type (manual and automated)",
+     "filters: date range and interval; customizable-field filters",
+     "shared by manual and automated results: yes",
+     "plan or licence restriction stated: none",
+     "prerequisite: Jira or ADO only for the defect widgets, not used in this wording"
+    ],
+    "entitlement": "documented as part of True Platform with no restriction; no account-level admin check performed; historical use is not used as entitlement evidence"
+   }
+  },
+  "tm|Core Dashboards for manual status (Live Monitor, Analytics & Trends)": {
+   "name": "Analytics & Trends",
+   "headline": "Understand your team's testing outcomes",
+   "outcome": "The team can see overall testing progress and the areas that may need a closer look.",
+   "opportunity": "Use Analytics & Trends to review your team's test execution results, understand overall testing progress, and identify areas that may need further investigation.",
+   "action": "Open Analytics & Trends in True Platform, select the relevant project and review your team's recent test results.",
+   "video": "GeFKXGFRV0s",
+   "navigation": "Home > Analytics & Trends (left sidebar); default range is the past 4 weeks, grouped weekly, adjustable",
+   "fu": {
+    "fu1": {
+     "lead": "Following my last email about Analytics & Trends, here is some extra help to get started.",
+     "question": "Is anything making it harder to try, such as access, time, or where to look?"
+    },
+    "fu2": {
+     "lead": "Here is how Analytics & Trends can work in practice.",
+     "example": "For example, a teammate opens Analytics & Trends, widens the date range and sees how results changed over the last few weeks.",
+     "question": "What would you want Analytics & Trends to show your team?",
+     "outcome": "Why it matters: it helps the team see where testing stands without searching through individual results."
+    },
+    "fu3": {
+     "lead": "One last question about Analytics & Trends.",
+     "question": "Would you like to try it with your team now, later, or not at all?"
+    }
+   },
+   "ready": true,
+   "validation": {
+    "docs": "https://docs.katalon.com/katalon-platform/analyze/about-the-analytics-and-trends-dashboard",
+    "last_updated": "November 2026",
+    "verified": [
+     "navigation: Home > Analytics & Trends",
+     "scope: project, default past 4 weeks, weekly",
+     "widgets: Test Execution Results Distribution and Trend, Test Runs Summary by Type (manual and automated)",
+     "filters: date range and interval; customizable-field filters",
+     "shared by manual and automated results: yes",
+     "plan or licence restriction stated: none",
+     "prerequisite: Jira or ADO only for the defect widgets, not used in this wording"
+    ],
+    "entitlement": "documented as part of True Platform with no restriction; no account-level admin check performed; historical use is not used as entitlement evidence"
+   }
+  },
+  "ta|Deep Reports & sharing for automation": {
+   "name": "Test results reports",
+   "headline": "Get more insights from your existing test results",
+   "outcome": "The team can review outcomes, see what needs attention and share insights.",
+   "opportunity": "Your team can use the test results already available in True Platform to review testing outcomes, identify areas that need attention, and share relevant insights with team members.",
+   "action": "Open the Test Results Analysis report (Analytics > Reports) in True Platform and review the available execution results for your project.",
+   "video": "_vsxQJFKQn0",
+   "navigation": "Analytics > Reports > Test Results Analysis, in the project",
+   "fu": {
+    "fu1": {
+     "lead": "Following my last email about your test results reports, here is some extra help to get started.",
+     "question": "Is anything making it harder to try, such as access, time, or where to look?"
+    },
+    "fu2": {
+     "lead": "Here is how your test results reports can work in practice.",
+     "example": "For example, a teammate filters the report by status or execution type and opens one result that needs attention.",
+     "question": "Which results would you want to look at first?",
+     "outcome": "Why it matters: it helps the team see where testing stands without searching through individual results."
+    },
+    "fu3": {
+     "lead": "One last question about your test results reports.",
+     "question": "Would you like to try it with your team now, later, or not at all?"
+    }
+   },
+   "ready": true,
+   "validation": {
+    "docs": "https://docs.katalon.com/katalon-platform/analyze/reports/test-results-analysis-report",
+    "last_updated": "November 2026",
+    "verified": [
+     "navigation: Analytics > Reports > Test Results Analysis",
+     "filters: date range, interval, Source, Profile, Status, Execution type, Tester",
+     "Test Executions Summary by Type shows manual and automated counts: wording is execution-type-neutral",
+     "export for presentations is stated in best practices; sharing is validated for the dashboard, not for this report",
+     "plan or licence restriction stated: none"
+    ],
+    "entitlement": "documented with no restriction; no account-level admin check performed"
+   }
+  },
+  "tm|Deep Reports & sharing for manual coverage": {
+   "name": "Test results reports",
+   "headline": "Get more insights from your existing test results",
+   "outcome": "The team can review outcomes, see what needs attention and share insights.",
+   "opportunity": "Your team can use the test results already available in True Platform to review testing outcomes, identify areas that need attention, and share relevant insights with team members.",
+   "action": "Open the Test Results Analysis report (Analytics > Reports) in True Platform and review the available execution results for your project.",
+   "video": "_vsxQJFKQn0",
+   "navigation": "Analytics > Reports > Test Results Analysis, in the project",
+   "fu": {
+    "fu1": {
+     "lead": "Following my last email about your test results reports, here is some extra help to get started.",
+     "question": "Is anything making it harder to try, such as access, time, or where to look?"
+    },
+    "fu2": {
+     "lead": "Here is how your test results reports can work in practice.",
+     "example": "For example, a teammate filters the report by status or execution type and opens one result that needs attention.",
+     "question": "Which results would you want to look at first?",
+     "outcome": "Why it matters: it helps the team see where testing stands without searching through individual results."
+    },
+    "fu3": {
+     "lead": "One last question about your test results reports.",
+     "question": "Would you like to try it with your team now, later, or not at all?"
+    }
+   },
+   "ready": true,
+   "validation": {
+    "docs": "https://docs.katalon.com/katalon-platform/analyze/reports/test-results-analysis-report",
+    "last_updated": "November 2026",
+    "verified": [
+     "navigation: Analytics > Reports > Test Results Analysis",
+     "filters: date range, interval, Source, Profile, Status, Execution type, Tester",
+     "Test Executions Summary by Type shows manual and automated counts: wording is execution-type-neutral",
+     "export for presentations is stated in best practices; sharing is validated for the dashboard, not for this report",
+     "plan or licence restriction stated: none"
+    ],
+    "entitlement": "documented with no restriction; no account-level admin check performed"
+   }
+  },
+  "ta|Release Readiness dashboard & MCP entity management": {
+   "name": "Release Health",
+   "headline": "See how a release is shaping up",
+   "outcome": "The team can see readiness of a release or sprint in one place.",
+   "opportunity": "Release Health shows how a release or sprint is shaping up from your team's results.",
+   "action": "Open Release Health (Home > Release Health), select the release or sprint and review its readiness.",
+   "video": "zvwPhwtVgTo",
+   "navigation": "Home > Release Health",
+   "fu": {
+    "fu1": {
+     "lead": "Following my last email about Release Health, here is some extra help to get started.",
+     "question": "Is anything making it harder to try, such as access, time, or where to look?"
+    },
+    "fu2": {
+     "lead": "Here is how Release Health can work in practice.",
+     "example": "For example, a lead selects the current sprint and reviews its pass rate.",
+     "question": "What would you want Release Health to show?",
+     "outcome": "Why it matters: it helps the team see where testing stands without searching through individual results."
+    },
+    "fu3": {
+     "lead": "One last question about Release Health.",
+     "question": "Would you like to try it with your team now, later, or not at all?"
+    }
+   },
+   "ready": false,
+   "hold_reason": "Release Health needs a release or sprint defined in Plan (and linkages for coverage); that precondition is not observable in any authorized source",
+   "validation": {
+    "docs": "https://docs.katalon.com/katalon-platform/analyze/about-the-release-quality-dashboard",
+    "last_updated": "November 2026",
+    "verified": [
+     "navigation: Home > Release Health; select Release or Sprint",
+     "name in the product is Release Health, not Release Readiness",
+     "requirements: Jira/ADO for defects; requirement-test linkages for coverage"
+    ],
+    "entitlement": "no restriction stated"
+   }
+  },
+  "tm|Release Readiness dashboard (manual sign-off view)": {
+   "name": "Release Health",
+   "headline": "See how a release is shaping up",
+   "outcome": "The team can see readiness of a release or sprint in one place.",
+   "opportunity": "Release Health shows how a release or sprint is shaping up from your team's results.",
+   "action": "Open Release Health (Home > Release Health), select the release or sprint and review its readiness.",
+   "video": "zvwPhwtVgTo",
+   "navigation": "Home > Release Health",
+   "fu": {
+    "fu1": {
+     "lead": "Following my last email about Release Health, here is some extra help to get started.",
+     "question": "Is anything making it harder to try, such as access, time, or where to look?"
+    },
+    "fu2": {
+     "lead": "Here is how Release Health can work in practice.",
+     "example": "For example, a lead selects the current sprint and reviews its pass rate.",
+     "question": "What would you want Release Health to show?",
+     "outcome": "Why it matters: it helps the team see where testing stands without searching through individual results."
+    },
+    "fu3": {
+     "lead": "One last question about Release Health.",
+     "question": "Would you like to try it with your team now, later, or not at all?"
+    }
+   },
+   "ready": false,
+   "hold_reason": "Release Health needs a release or sprint defined in Plan (and linkages for coverage); that precondition is not observable in any authorized source",
+   "validation": {
+    "docs": "https://docs.katalon.com/katalon-platform/analyze/about-the-release-quality-dashboard",
+    "last_updated": "November 2026",
+    "verified": [
+     "navigation: Home > Release Health; select Release or Sprint",
+     "name in the product is Release Health, not Release Readiness",
+     "requirements: Jira/ADO for defects; requirement-test linkages for coverage"
+    ],
+    "entitlement": "no restriction stated"
+   }
+  },
+  "ta|Scheduling automated test runs": {
+   "name": "Scheduled automated runs",
+   "headline": "Run your tests on a schedule",
+   "outcome": "Suites start on their own, so results are waiting for the team.",
+   "opportunity": "Scheduled runs start your suites on their own, so results are waiting when the team needs them.",
+   "action": "Create an automated test run from one of your test suites and choose Schedule.",
+   "video": "lOoggwtwmvs",
+   "navigation": "Automated Test Run > Schedule (one-time or recurring); Manage Automated Schedule",
+   "fu": {
+    "fu1": {
+     "lead": "Following my last email about scheduled runs, here is some extra help to get started.",
+     "question": "Is anything making it harder to try, such as access, time, or where to look?"
+    },
+    "fu2": {
+     "lead": "Here is how scheduled runs can work in practice.",
+     "example": "For example, a nightly regression suite runs while the team is away.",
+     "question": "Which suite would you want to run on a schedule first?",
+     "outcome": "Why it matters: it helps the team see where testing stands without searching through individual results."
+    },
+    "fu3": {
+     "lead": "One last question about scheduled runs.",
+     "question": "Would you like to try it with your team now, later, or not at all?"
+    }
+   },
+   "ready": true,
+   "validation": {
+    "docs": "https://docs.katalon.com/katalon-platform/execute/automated-executions/create-an-automated-test-run",
+    "verified": [
+     "Run Now vs Schedule",
+     "one-time or recurring (day, week, custom cron)",
+     "Manage Automated Schedule: activate, deactivate, delete, edit"
+    ],
+    "prerequisite": "tests must be inside True Platform and somewhere to run: checked by the engine's technical prerequisite gate",
+    "entitlement": "no restriction stated"
+   }
+  },
+  "tm|Create & manage manual test cases": {
+   "name": "Manual test cases",
+   "headline": "Keep manual checks in one place",
+   "outcome": "Manual tests live in one shared place the whole team can open and run.",
+   "opportunity": "True Platform can hold your team's manual tests in one shared place, ready for anyone to run.",
+   "action": "Create one short test case in your project, for something your team checks often.",
+   "video": "-Y7NlJMKoVE",
+   "navigation": "+ Create > Test Case; + New Step to add steps",
+   "fu": {
+    "fu1": {
+     "lead": "Following my last email about manual test cases, here is some extra help to get started.",
+     "question": "Is anything making it harder to try, such as access, time, or where to look?"
+    },
+    "fu2": {
+     "lead": "Here is how manual test cases can work in practice.",
+     "example": "For example, a check your team repeats is written once, so any teammate can run it.",
+     "question": "Which check would you want to see in True Platform first?",
+     "outcome": "Why it matters: it helps the team see where testing stands without searching through individual results."
+    },
+    "fu3": {
+     "lead": "One last question about manual test cases.",
+     "question": "Would you like to try it with your team now, later, or not at all?"
+    }
+   },
+   "ready": true,
+   "validation": {
+    "docs": "https://docs.katalon.com/katalon-platform/create-tests/create-new-test-cases",
+    "verified": [
+     "test steps: + New Step, description, expected result, test data",
+     "steps save automatically"
+    ],
+    "entitlement": "no restriction stated"
+   }
+  }
+ }
+}

@@ -1,0 +1,3 @@
+{"_note": "EXAMPLE SHAPE ONLY, not business-approved. Copy to operating_action_list.json when the business supplies the weekly list.",
+ "list_version": "2.0.0", "supplied_by": "name of the business owner", "received_date": "YYYY-MM-DD", "source": "where the list came from",
+ "activities": [{"activity": "Use Katalon AI", "actions": ["interact_katalon_ai"]}, {"activity": "Create/edit test cases", "actions": ["create_test_case", "edit_test_case"]}]}

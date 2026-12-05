@@ -1,0 +1,611 @@
+{
+ "_meta": {
+  "title": "Bundle library B01-B24 and feature relationships",
+  "version": "1.0.0",
+  "effective_date": "2026-12-04",
+  "status": "proposed (Playbook section 4); not verified compatibility claims until strategy_validate.py marks a relation verified",
+  "source": "spec/adoption_operating_playbook_v1.md",
+  "relation_types": {
+   "PRE": "verified technical prerequisite",
+   "COM": "complementary",
+   "PRO": "logical value progression (never a prerequisite)",
+   "ALT": "alternative",
+   "CON": "conditional extension"
+  }
+ },
+ "bundles": {
+  "B01": {
+   "id": "B01",
+   "name": "Reusable repository",
+   "customer_objective": "Keep manual test assets organized and findable",
+   "primary": "CASES",
+   "supporting": [
+    "LIST",
+    "TAGS"
+   ],
+   "conditional": [],
+   "products": [
+    "tm"
+   ],
+   "playbook_text": "Manual cases / enhanced list / fields and tags",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B02": {
+   "id": "B02",
+   "name": "Shared steps",
+   "customer_objective": "Stop repeating the same setup steps",
+   "primary": "SHARED_CASES",
+   "supporting": [],
+   "conditional": [
+    "AGENT_RULES"
+   ],
+   "products": [
+    "tm"
+   ],
+   "playbook_text": "Shared test cases / Agent Rules (AI gate)",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B03": {
+   "id": "B03",
+   "name": "Data coverage",
+   "customer_objective": "Cover several data sets with one test case",
+   "primary": "DATASETS",
+   "supporting": [],
+   "conditional": [
+    "RUN_WITH_AI"
+   ],
+   "products": [
+    "tm"
+   ],
+   "playbook_text": "Dataset execution / Run with AI (conditional)",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B04": {
+   "id": "B04",
+   "name": "Manual execution",
+   "customer_objective": "Run a defined scope of manual tests",
+   "primary": "SUITES",
+   "supporting": [
+    "MANUAL_RUN"
+   ],
+   "conditional": [],
+   "products": [
+    "tm"
+   ],
+   "playbook_text": "Manual suites / manual runs",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B05": {
+   "id": "B05",
+   "name": "Recurring manual testing",
+   "customer_objective": "Plan manual testing on a calendar",
+   "primary": "SCHED",
+   "supporting": [
+    "SUITES"
+   ],
+   "conditional": [],
+   "products": [
+    "tm"
+   ],
+   "playbook_text": "Manual scheduling / manual suites",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B06": {
+   "id": "B06",
+   "name": "Automation execution",
+   "customer_objective": "Run a defined automated scope from True Platform",
+   "primary": "SUITES",
+   "supporting": [
+    "ORCH"
+   ],
+   "conditional": [],
+   "products": [
+    "ta"
+   ],
+   "playbook_text": "Automated suites / orchestration",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B07": {
+   "id": "B07",
+   "name": "Execution setup",
+   "customer_objective": "Prepare many suites with one setup",
+   "primary": "ORCH",
+   "supporting": [
+    "BULK"
+   ],
+   "conditional": [],
+   "products": [
+    "ta"
+   ],
+   "playbook_text": "Orchestration / bulk configure",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B08": {
+   "id": "B08",
+   "name": "Recurring automation",
+   "customer_objective": "Run automation on a schedule and watch it",
+   "primary": "SCHED",
+   "supporting": [
+    "LIVE_MONITOR"
+   ],
+   "conditional": [],
+   "products": [
+    "ta"
+   ],
+   "playbook_text": "Scheduling / Live Monitor",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B09": {
+   "id": "B09",
+   "name": "Maintenance",
+   "customer_objective": "Keep manual tests current while runs are in progress",
+   "primary": "VERSION_COMPARE",
+   "supporting": [
+    "UPDATE_EXEC"
+   ],
+   "conditional": [],
+   "products": [
+    "tm"
+   ],
+   "playbook_text": "Version comparison / update during execution",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B10": {
+   "id": "B10",
+   "name": "Centralized results",
+   "customer_objective": "See uploaded automated results in one place",
+   "primary": "UPLOAD",
+   "supporting": [
+    "CORE_DASH"
+   ],
+   "conditional": [],
+   "products": [
+    "ta"
+   ],
+   "playbook_text": "Upload reports / core dashboards",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B11": {
+   "id": "B11",
+   "name": "Detailed review",
+   "customer_objective": "Review individual results and share them",
+   "primary": "DEEP",
+   "supporting": [],
+   "conditional": [],
+   "products": [
+    "ta",
+    "tm"
+   ],
+   "playbook_text": "Deep Reports and sharing",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B12": {
+   "id": "B12",
+   "name": "Quality trends",
+   "customer_objective": "Understand how quality changes by scope",
+   "primary": "ANALYTICS_TRENDS",
+   "supporting": [
+    "TAGS"
+   ],
+   "conditional": [],
+   "products": [
+    "ta",
+    "tm"
+   ],
+   "playbook_text": "Analytics / Trends / fields and tags",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B13": {
+   "id": "B13",
+   "name": "Manual visibility",
+   "customer_objective": "See manual progress while a run is open",
+   "primary": "TESTPAK",
+   "supporting": [
+    "LIVE_MONITOR"
+   ],
+   "conditional": [],
+   "products": [
+    "tm"
+   ],
+   "playbook_text": "TestPak progress / Live Monitor",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B14": {
+   "id": "B14",
+   "name": "Defect workflow",
+   "customer_objective": "Carry findings into the team's defect tracker",
+   "primary": "JIRA_ADO",
+   "supporting": [
+    "JIRA_FIELDS"
+   ],
+   "conditional": [],
+   "products": [
+    "ta",
+    "tm"
+   ],
+   "playbook_text": "Jira or ADO integration / optional Jira fields",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B15": {
+   "id": "B15",
+   "name": "Coverage",
+   "customer_objective": "Show which requirements have tests",
+   "primary": "REQ_LINKS",
+   "supporting": [
+    "TRACE"
+   ],
+   "conditional": [],
+   "products": [
+    "ta",
+    "tm"
+   ],
+   "playbook_text": "Requirement links / traceability report",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B16": {
+   "id": "B16",
+   "name": "Release review",
+   "customer_objective": "Review release evidence before a release",
+   "primary": "RELEASE_READINESS",
+   "supporting": [
+    "DEEP"
+   ],
+   "conditional": [],
+   "products": [
+    "ta",
+    "tm"
+   ],
+   "playbook_text": "Release Readiness / Deep Reports",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B17": {
+   "id": "B17",
+   "name": "Cross-project quality",
+   "customer_objective": "Review one release across several projects",
+   "primary": "RELEASE_HEALTH_MULTI",
+   "supporting": [
+    "RELEASE_READINESS"
+   ],
+   "conditional": [],
+   "products": [
+    "ta"
+   ],
+   "playbook_text": "Multi-project Release Health / Release Readiness",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B18": {
+   "id": "B18",
+   "name": "AI design",
+   "customer_objective": "Draft test cases faster and review them",
+   "primary": "AI_PLAN",
+   "supporting": [
+    "AI_REVIEW_EDIT"
+   ],
+   "conditional": [],
+   "products": [
+    "ta",
+    "tm"
+   ],
+   "playbook_text": "AI planning / review or edit generated cases",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B19": {
+   "id": "B19",
+   "name": "AI feedback",
+   "customer_objective": "Teach Katalon AI what the team rejects",
+   "primary": "DISCARD_FEEDBACK",
+   "supporting": [
+    "MEMORY"
+   ],
+   "conditional": [],
+   "products": [
+    "tm"
+   ],
+   "playbook_text": "Discard feedback / memory suggestions / personalization",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B20": {
+   "id": "B20",
+   "name": "AI governance",
+   "customer_objective": "Set the rules Katalon AI follows for the project",
+   "primary": "ACCOUNT_AI_SETTINGS",
+   "supporting": [
+    "PROJECT_CONTEXT",
+    "AGENT_RULES"
+   ],
+   "conditional": [],
+   "products": [
+    "tm"
+   ],
+   "playbook_text": "Account settings / project context / Agent Rules",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B21": {
+   "id": "B21",
+   "name": "AI context",
+   "customer_objective": "Let Katalon AI answer from the project's own context",
+   "primary": "CONTEXT_SOURCES",
+   "supporting": [],
+   "conditional": [
+    "LIVE_JIRA"
+   ],
+   "products": [
+    "tm"
+   ],
+   "playbook_text": "Knowledge sources / live Jira context / conversation context",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B22": {
+   "id": "B22",
+   "name": "Environment coverage",
+   "customer_objective": "Run on the browsers the team needs",
+   "primary": "RUN_WITH_AI",
+   "supporting": [
+    "TC_BROWSER"
+   ],
+   "conditional": [],
+   "products": [
+    "tm",
+    "tc"
+   ],
+   "playbook_text": "Run with AI / TestCloud browser selection",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B23": {
+   "id": "B23",
+   "name": "Environment investigation",
+   "customer_objective": "Reproduce a failure in a specific environment",
+   "primary": "DEEP",
+   "supporting": [
+    "LIVE_TESTING"
+   ],
+   "conditional": [],
+   "products": [
+    "tc"
+   ],
+   "playbook_text": "Deep Reports / Live Testing / browser picker",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  },
+  "B24": {
+   "id": "B24",
+   "name": "Private execution",
+   "customer_objective": "Test apps on a private network",
+   "primary": "TUNNEL",
+   "supporting": [
+    "RUN_WITH_AI"
+   ],
+   "conditional": [],
+   "products": [
+    "tc"
+   ],
+   "playbook_text": "Tunnel selection / Run with AI on TestCloud",
+   "status": "proposed (Playbook section 4); relationships validated by scripts/strategy_validate.py"
+  }
+ },
+ "relationships": [
+  {
+   "from": "TA-04",
+   "to": "TA-06",
+   "type": "PRO",
+   "quote": "Add Automated Test Run orchestration once a repo is ready to sync.",
+   "file": "adopting/feature_catalog.json",
+   "note": ""
+  },
+  {
+   "from": "TA-06",
+   "to": "TA-07",
+   "type": "PRO",
+   "quote": "Add scheduling next so runs trigger without manual initiation.",
+   "file": "adopting/feature_catalog.json",
+   "note": ""
+  },
+  {
+   "from": "TA-07",
+   "to": "TA-10",
+   "type": "PRO",
+   "quote": "Pair with Jira/ADO integration to auto-file defects from scheduled failures.",
+   "file": "adopting/feature_catalog.json",
+   "note": ""
+  },
+  {
+   "from": "TA-05",
+   "to": "TA-11",
+   "type": "PRO",
+   "quote": "Graduate to Deep Reports (Defect Trends, Coverage) for root-cause work.",
+   "file": "adopting/feature_catalog.json",
+   "note": ""
+  },
+  {
+   "from": "TA-11",
+   "to": "TA-16",
+   "type": "PRO",
+   "quote": "Move to the Release Readiness dashboard for release-gate decisions.",
+   "file": "adopting/feature_catalog.json",
+   "note": ""
+  },
+  {
+   "from": "TA-09",
+   "to": "TA-14",
+   "type": "PRO",
+   "quote": "Layer on the Requirement Traceability Report once linkages are populated.",
+   "file": "adopting/feature_catalog.json",
+   "note": ""
+  },
+  {
+   "from": "TA-10",
+   "to": "TA-13",
+   "type": "PRO",
+   "quote": "Add the Bug Reporter AI agent to draft tickets automatically from failures.",
+   "file": "adopting/feature_catalog.json",
+   "note": ""
+  },
+  {
+   "from": "TA-03",
+   "to": "TA-09",
+   "type": "PRO",
+   "quote": "Add linkages and custom fields once reporting needs deepen.",
+   "file": "adopting/feature_catalog.json",
+   "note": ""
+  },
+  {
+   "from": "TM-27",
+   "to": "TM-29",
+   "type": "PRO",
+   "quote": "Organize into Manual Test Suites once case count grows past a handful.",
+   "file": "adopting/feature_catalog.json",
+   "note": ""
+  },
+  {
+   "from": "TM-29",
+   "to": "TM-31",
+   "type": "PRO",
+   "quote": "Add Customizable Fields & Tags once suites need finer slicing.",
+   "file": "adopting/feature_catalog.json",
+   "note": ""
+  },
+  {
+   "from": "TM-28",
+   "to": "TM-37",
+   "type": "PRO",
+   "quote": "Try Run with AI once manual steps are written clearly enough for AI.",
+   "file": "adopting/feature_catalog.json",
+   "note": ""
+  },
+  {
+   "from": "TM-30",
+   "to": "TM-35",
+   "type": "PRO",
+   "quote": "Graduate to Deep Reports (Defect Trends, Coverage) for root-cause work.",
+   "file": "adopting/feature_catalog.json",
+   "note": ""
+  },
+  {
+   "from": "TM-35",
+   "to": "TM-39",
+   "type": "PRO",
+   "quote": "Move to the Release Readiness dashboard for release-gate decisions.",
+   "file": "adopting/feature_catalog.json",
+   "note": ""
+  },
+  {
+   "from": "TM-32",
+   "to": "TM-38",
+   "type": "PRO",
+   "quote": "Layer on the Requirement Traceability Report once linkages are populated.",
+   "file": "adopting/feature_catalog.json",
+   "note": ""
+  },
+  {
+   "from": "TM-33",
+   "to": "TM-34",
+   "type": "PRO",
+   "quote": "Pair with Jira/ADO integration to auto-file defects from scheduled failures.",
+   "file": "adopting/feature_catalog.json",
+   "note": ""
+  },
+  {
+   "from": "TM-27",
+   "to": "TM-13",
+   "type": "PRE",
+   "quote": "Link a CSV dataset to a manual test case.",
+   "file": "adopting/feature_catalog.json",
+   "note": "A dataset is linked to a manual test case, so the case must exist."
+  },
+  {
+   "from": "TM-28",
+   "to": "TM-24",
+   "type": "PRE",
+   "quote": "A test case is fixed while a manual run is in progress.",
+   "file": "adopting/feature_catalog.json",
+   "note": "Update during execution needs an active TestPak run."
+  },
+  {
+   "from": "TM-28",
+   "to": "TM-23",
+   "type": "PRE",
+   "quote": "Team runs manual TestPak executions.",
+   "file": "adopting/feature_catalog.json",
+   "note": "The live summary belongs to a manual execution."
+  },
+  {
+   "from": "TC-03",
+   "to": "TC-02",
+   "type": "PRE",
+   "quote": "Pick a Tunnel or IP whitelisting from the Run with AI dialog",
+   "file": "adopting/feature_catalog.json",
+   "note": "The Tunnel is chosen inside Run with AI."
+  },
+  {
+   "from": "TM-06",
+   "to": "TC-02",
+   "type": "PRE",
+   "quote": "depend on your TestCloud license",
+   "file": "adopting/feature_catalog.json",
+   "note": "Desktop and mobile Run with AI depends on the TestCloud licence."
+  },
+  {
+   "from": "TM-01",
+   "to": "TM-37",
+   "type": "COM",
+   "quote": "Needs Katalon AI on and a Jira connection.",
+   "file": "adopting/feature_catalog.json",
+   "note": "Both need the organization AI setting; no technical dependency between them is documented."
+  },
+  {
+   "from": "TM-02",
+   "to": "TM-14",
+   "type": "COM",
+   "quote": "Add an Agent Rule naming the shared login case.",
+   "file": "adopting/feature_catalog.json",
+   "note": "Agent Rule steers generated cases to call the shared case."
+  },
+  {
+   "from": "TM-02",
+   "to": "TM-26",
+   "type": "COM",
+   "quote": "Project Settings > AI gathers Knowledge Base, Agent Rules, Project Memory, and MCP & Skills.",
+   "file": "adopting/feature_catalog.json",
+   "note": "Same settings page."
+  },
+  {
+   "from": "TM-18",
+   "to": "TM-21",
+   "type": "COM",
+   "quote": "Accepting a suggestion has no counted event.",
+   "file": "adopting/feature_catalog.json",
+   "note": "Both are suggestion-review features; no dependency documented."
+  },
+  {
+   "from": "TM-19",
+   "to": "TM-18",
+   "type": "COM",
+   "quote": "Edits and reasoned discards become suggestions Katalon AI can learn from after you accept them.",
+   "file": "adopting/feature_catalog.json",
+   "note": "Discard reasons feed memory suggestions."
+  },
+  {
+   "from": "TM-28",
+   "to": "TM-37",
+   "type": "ALT",
+   "quote": "Executes manual test steps autonomously, asking a human only when it needs input.",
+   "file": "adopting/feature_catalog.json",
+   "note": "Manual run versus Run with AI for the same steps: alternative ways to execute, not both required."
+  },
+  {
+   "from": "TA-15",
+   "to": "TC-02",
+   "type": "CON",
+   "quote": "Cloud-scale cross-browser/device execution",
+   "file": "adopting/feature_catalog.json",
+   "note": "Needs the matching TestCloud type; conditional extension of execution."
+  },
+  {
+   "from": "TA-13",
+   "to": "TA-10",
+   "type": "CON",
+   "quote": "Roll out once basic Jira/ADO linking is already routine.",
+   "file": "adopting/feature_catalog.json",
+   "note": "Triage agents extend Jira/ADO linking and need AI on."
+  }
+ ]
+}

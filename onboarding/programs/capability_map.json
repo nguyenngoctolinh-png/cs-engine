@@ -1,0 +1,338 @@
+{
+ "_meta": {
+  "title": "Capability map (versioned separately from adopting/feature_catalog.json)",
+  "version": "1.0.0",
+  "effective_date": "2026-12-04",
+  "status": "proposed mapping; canonical IDs are the catalog keys (product|name). Appendix IDs TA-nn/TM-nn/TC-nn are positions in the catalog list, never replacements.",
+  "source": "spec/adoption_operating_playbook_v1.md"
+ },
+ "capabilities": {
+  "SUITES": {
+   "label": "Test suites",
+   "ta": [
+    "TA-04"
+   ],
+   "tm": [
+    "TM-29"
+   ]
+  },
+  "CASES": {
+   "label": "Manual test cases",
+   "tm": [
+    "TM-27"
+   ]
+  },
+  "LIST": {
+   "label": "Enhanced test case list",
+   "tm": [
+    "TM-09"
+   ]
+  },
+  "TAGS": {
+   "label": "Fields and tags",
+   "ta": [
+    "TA-08"
+   ],
+   "tm": [
+    "TM-31"
+   ]
+  },
+  "REUSE_SUITES": {
+   "label": "Reusable automated suites",
+   "note": "No catalog entry. Playbook step AS01 S3 (TA) cannot be mapped."
+  },
+  "REUSE_MANUAL_SUITES": {
+   "label": "Reusable manual suites",
+   "note": "No catalog entry beyond Manual Test Suites (TM-29). Playbook step AS02 S2 (TM) cannot be mapped."
+  },
+  "SHARED_CASES": {
+   "label": "Shared test cases (call a test case)",
+   "tm": [
+    "TM-14"
+   ],
+   "ai_gate": true,
+   "note": "Catalog TM-14 documents only the AI-generated variant (Katalon AI starts generated cases with a Call Test Case step). Manual Call Test Case is in the docs link of TM-14 but is not its own entry."
+  },
+  "DATASETS": {
+   "label": "Dataset-driven manual runs",
+   "tm": [
+    "TM-13"
+   ]
+  },
+  "ORCH": {
+   "label": "Automated test run orchestration",
+   "ta": [
+    "TA-06"
+   ]
+  },
+  "BULK": {
+   "label": "Bulk configure suites in a run",
+   "ta": [
+    "TA-02"
+   ]
+  },
+  "SCHED": {
+   "label": "Scheduling runs",
+   "ta": [
+    "TA-07"
+   ],
+   "tm": [
+    "TM-33"
+   ]
+  },
+  "MANUAL_RUN": {
+   "label": "Manual test run",
+   "tm": [
+    "TM-28"
+   ]
+  },
+  "TESTPAK": {
+   "label": "TestPak execution progress",
+   "tm": [
+    "TM-23"
+   ]
+  },
+  "UPDATE_EXEC": {
+   "label": "Update a test case during execution",
+   "tm": [
+    "TM-24"
+   ]
+  },
+  "VERSION_COMPARE": {
+   "label": "Compare test case versions",
+   "tm": [
+    "TM-25"
+   ]
+  },
+  "UPLOAD": {
+   "label": "Upload automated reports",
+   "ta": [
+    "TA-03"
+   ]
+  },
+  "LIVE_MONITOR": {
+   "label": "Live Monitor",
+   "ta": [
+    "TA-05"
+   ],
+   "tm": [
+    "TM-30"
+   ],
+   "split_of": "Compound entry 'Core Dashboards (Live Monitor, Analytics & Trends)'"
+  },
+  "ANALYTICS_TRENDS": {
+   "label": "Analytics and Trends",
+   "ta": [
+    "TA-05"
+   ],
+   "tm": [
+    "TM-30"
+   ],
+   "split_of": "Compound entry 'Core Dashboards (Live Monitor, Analytics & Trends)'"
+  },
+  "CORE_DASH": {
+   "label": "Core dashboards",
+   "ta": [
+    "TA-05"
+   ],
+   "tm": [
+    "TM-30"
+   ]
+  },
+  "DEEP": {
+   "label": "Deep Reports and sharing",
+   "ta": [
+    "TA-11"
+   ],
+   "tm": [
+    "TM-35"
+   ]
+  },
+  "JIRA_ADO": {
+   "label": "Jira or Azure DevOps defect link",
+   "ta": [
+    "TA-10"
+   ],
+   "tm": [
+    "TM-34"
+   ],
+   "integration_gate": true
+  },
+  "JIRA_FIELDS": {
+   "label": "Optional Jira defect fields",
+   "tm": [
+    "TM-12"
+   ],
+   "integration_gate": true
+  },
+  "REQ_LINKS": {
+   "label": "Requirement links",
+   "ta": [
+    "TA-09"
+   ],
+   "tm": [
+    "TM-32"
+   ],
+   "integration_gate": true
+  },
+  "TRACE": {
+   "label": "Requirement traceability report",
+   "ta": [
+    "TA-14"
+   ],
+   "tm": [
+    "TM-38"
+   ]
+  },
+  "RELEASE_READINESS": {
+   "label": "Release Readiness dashboard",
+   "ta": [
+    "TA-16"
+   ],
+   "tm": [
+    "TM-39"
+   ],
+   "split_of": "TA-16 is compound: 'Release Readiness dashboard & MCP entity management'"
+  },
+  "RELEASE_HEALTH_MULTI": {
+   "label": "Multi-project Release Health",
+   "ta": [
+    "TA-01"
+   ]
+  },
+  "AI_PLAN": {
+   "label": "AI test planning and generation",
+   "ta": [
+    "TA-12"
+   ],
+   "tm": [
+    "TM-36"
+   ],
+   "ai_gate": true
+  },
+  "AI_REVIEW_EDIT": {
+   "label": "Review or edit AI-generated test cases",
+   "tm": [
+    "TM-22"
+   ],
+   "ai_gate": true
+  },
+  "AGENT_RULES": {
+   "label": "Agent Rules",
+   "tm": [
+    "TM-02",
+    "TM-04"
+   ],
+   "ai_gate": true
+  },
+  "DISCARD_FEEDBACK": {
+   "label": "Discard feedback to Katalon AI",
+   "tm": [
+    "TM-19"
+   ],
+   "ai_gate": true
+  },
+  "MEMORY": {
+   "label": "Memory suggestions and personalization",
+   "tm": [
+    "TM-18",
+    "TM-21",
+    "TM-05"
+   ],
+   "ai_gate": true
+  },
+  "ACCOUNT_AI_SETTINGS": {
+   "label": "Account-level AI settings",
+   "tm": [
+    "TM-16"
+   ],
+   "admin_only": true
+  },
+  "PROJECT_CONTEXT": {
+   "label": "Project context settings",
+   "tm": [
+    "TM-26"
+   ],
+   "ai_gate": true
+  },
+  "CONTEXT_SOURCES": {
+   "label": "Knowledge sources and conversation context",
+   "tm": [
+    "TM-03"
+   ],
+   "ai_gate": true,
+   "note": "Playbook B21 and AS09 list 'knowledge sources' and 'conversation context' separately; the catalog has one entry (TM-03) for both."
+  },
+  "LIVE_JIRA": {
+   "label": "Katalon AI reads the live Jira issue",
+   "tm": [
+    "TM-01"
+   ],
+   "ai_gate": true,
+   "integration_gate": true
+  },
+  "RUN_WITH_AI": {
+   "label": "Run with AI",
+   "tm": [
+    "TM-37",
+    "TM-06"
+   ],
+   "tc": [
+    "TC-02"
+   ],
+   "ai_gate": true
+  },
+  "TC_BROWSER": {
+   "label": "TestCloud browser selection",
+   "tc": [
+    "TC-02"
+   ],
+   "entitlement": "TestCloud type"
+  },
+  "TUNNEL": {
+   "label": "TestCloud Tunnel",
+   "tc": [
+    "TC-03"
+   ],
+   "ai_gate": true,
+   "entitlement": "TestCloud Tunnel"
+  },
+  "CLOUD_EXEC": {
+   "label": "TestCloud execution",
+   "ta": [
+    "TA-15"
+   ],
+   "entitlement": "TestCloud type",
+   "split_of": "TA-15 is compound: 'Test Execution Cloud at scale + Production Insights'"
+  },
+  "LIVE_TESTING": {
+   "label": "Live Testing",
+   "tc": [
+    "TC-01",
+    "TC-05"
+   ],
+   "entitlement": "Live Testing licence"
+  },
+  "PRIVATE_DEVICES": {
+   "label": "Private Devices",
+   "tc": [
+    "TC-06"
+   ],
+   "entitlement": "Private Device licence"
+  },
+  "CAPACITY": {
+   "label": "TestCloud capacity view",
+   "tc": [
+    "TC-04"
+   ],
+   "entitlement": "TestCloud ownership"
+  },
+  "TRIAGE_AGENTS": {
+   "label": "Failure triage and bug reporter agents",
+   "ta": [
+    "TA-13"
+   ],
+   "ai_gate": true
+  }
+ }
+}

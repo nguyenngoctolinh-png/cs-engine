@@ -51,9 +51,15 @@ def content_checks(sid, ctx, d, a, prev):
     check(set(p["acknowledged_progress"]) <= set(pr) and all(r["counts_as_progress"] for r in a["rows"] if r["step"] in p["acknowledged_progress"]), "%s: acknowledges progress that is not reliable" % sid)
     check(not (set(p["open_steps_communicated"]) & set(p["dropped_done_steps"])), "%s: an instruction for a step that is already done" % sid)
     check(bool(p["new_keys"]), "%s: the email adds no new value" % sid)
-    if typ == "FU1": check(len(p["open_steps_communicated"]) <= 1 and any(k.startswith("enable:") for k in p["new_keys"]), "%s: FU1 must carry one action and an enablement item" % sid)
-    if typ == "FU2": check(("question:expectation" in p["content_keys"] or "question:expectation_individual" in p["content_keys"]) and len(p["open_steps_communicated"]) <= 1, "%s: FU2 must ask the expectation question" % sid)
-    if typ == "FU3": check(p["content_keys"] == ["question:intent"] and not p["open_steps_communicated"], "%s: FU3 must only ask the intent question" % sid)
+    pk_ = mr.PROG[ctx["program"]]; K = p["content_keys"]
+    if typ == "FU1": check(len(p["open_steps_communicated"]) <= 1 and any(k.startswith("enable:barrier:") for k in K) and ctx.get("barrier", "").split(":")[0] in ("confirmed", "observed_incomplete", "none_established"), "%s: FU1 must carry one action and a barrier item (confirmed, observed incomplete or none established)" % sid)
+    if typ == "FU2":
+        vs = [k.split(":")[1] for k in K if k.startswith("value:")]
+        check(("question:expectation" in K or "question:expectation_individual" in K) and len(p["open_steps_communicated"]) <= 1, "%s: FU2 must ask the expectation question" % sid)
+        check(len(vs) == 1 and (model[pk_].get(vs[0], {}).get("milestone") or 9) <= p["target_milestone"], "%s: FU2 must select the value of the current situation, not the next milestone" % sid)
+    if typ == "FU3":
+        tp = [k for k in K if k.startswith("topic:")]
+        check("question:intent" in K and len(tp) == 1 and len(K) == 2 and not p["open_steps_communicated"], "%s: FU3 must name one capability and ask only the intent question" % sid)
     if typ == "milestone_guidance": check(set(p["open_steps_communicated"]) <= allowed and bool(p["acknowledged_progress"]), "%s: guidance must acknowledge progress and keep only open steps" % sid)
     if typ == "milestone": check(p["target_milestone"] == prev["target_milestone"] + 1, "%s: milestone email must target the next milestone" % sid)
     if typ.startswith("FU"): check(p["personalisation"] in ("initial_adoption_failure", "milestone_progression_failure"), "%s: follow-up is not personalised by situation" % sid)
@@ -146,7 +152,7 @@ c, _ = start(SYN_M4); step("S17 all four milestones achieved closes", c, SYN_M4,
 c, _ = start(CV); c["family"] = "renewal"; step("S18 an unsupported family is out of scope", c, CV, 7, expect=dict(rule="T01", decision="Hold")); stores.append(c)
 c, _ = start(CV); c["closed"] = True; step("S19 a closed journey never restarts", c, CV, 7, expect=dict(rule="T05", decision="Close")); stores.append(c)
 c, _ = start(CV); step("S20 FU1", c, CV, 7, expect=dict(email="FU1")); step("S20 FU2", c, CV, 14, expect=dict(email="FU2"))
-c["emails"][0]["content_keys"] = sorted(set(c["emails"][0]["content_keys"]) | {"question:intent"})
+c["emails"][0]["content_keys"] = sorted(set(c["emails"][0]["content_keys"]) | {"question:intent"} | {"topic:%s" % x for x in je.anchor(c)["recommended_steps"]})   # FU3 content is the intent question plus the capability it names
 step("S20 no new value holds", c, CV, 21, expect=dict(rule="T17", decision="Hold")); stores.append(c)
 c, _ = start(SYN_TM_C, ind=IND_C); step("S21 measurable partial progress", c, SYN_TM_C, 8, ind={"c": {"v": 1, "t": 2}}, expect=dict(assessment="Progressing", rule="T12", acknowledged=["c"])); stores.append(c)
 c, _ = start(SYN_TM_C, ind=IND_C); step("S21b indicator unchanged is not progress", c, SYN_TM_C, 7, ind={"c": {"v": 0, "t": 2}}, expect=dict(assessment="Not Engaged", rule="T14", email="FU1")); stores.append(c)
@@ -179,6 +185,13 @@ for bad in ("@", "subject", "body"): check(bad not in raw.lower().replace("subje
 for c_ in stores: check(not je.shadow_invariants(c_), "shadow invariants fail for %s: %s" % (c_["journey_id"], je.shadow_invariants(c_)[:2]))
 check(all(e["ts_kind"] == "simulated" for c_ in stores for e in c_["emails"] if e["status"] == "sent"), "a sent email is not simulated")
 check(je.lint({"emails": [{"to": "x"}]}) and je.lint({"a": "someone@example.com"}), "privacy lint must reject recipient keys and addresses")
+# FU1 distinguishes an observed incomplete action from a confirmed barrier (Linh, 4 Dec 2026)
+_it = [{"s": "a", "w": "Account Admin"}]; _pk = "true_manual"
+_row = lambda n_: {"rows": [{"step": "a", "now": n_}]}
+check(je.barrier_code(_it, _row("m"), _pk, model) == "observed_incomplete", "a missing step without evidence must be an observed incomplete action, not a barrier")
+check(je.barrier_code(_it, _row("u"), _pk, model) == "none_established", "an unknown status must establish nothing")
+check(je.barrier_code(_it, _row("m"), _pk, model, {"a": True}) == "confirmed:a", "explicit evidence must confirm the barrier")
+check(je.barrier_code([{"s": "q"}], {"rows": [{"step": "q", "now": "m"}]}, _pk, model, {"q": True}) == "observed_incomplete", "a confirmation without a barrier question in the model must not confirm")
 import subprocess
 gi = subprocess.run(["git", "check-ignore", "-q", "onboarding/out/shadow/journeys.json"], cwd=os.path.dirname(R)); check(gi.returncode == 0, "the shadow store is not git-ignored")
 tracked = subprocess.run(["git", "ls-files", "onboarding/out/shadow"], cwd=os.path.dirname(R), capture_output=True, text=True).stdout.strip(); check(not tracked, "shadow files are tracked by git")

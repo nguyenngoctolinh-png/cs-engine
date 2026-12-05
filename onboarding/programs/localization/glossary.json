@@ -1,0 +1,280 @@
+{
+ "version": "1.0.0",
+ "note": "Controlled terminology for the localization layer. Names and UI labels never change. Concept terms are the only approved wording per locale; check_localization.py enforces them against the English source text.",
+ "invariant_names": [
+  "Katalon",
+  "Katalon Studio",
+  "Katalon True Platform",
+  "True Platform",
+  "Studio",
+  "Katalon Runtime Engine",
+  "Runtime Engine",
+  "Local Agent",
+  "Katalon TestCloud",
+  "TestCloud",
+  "TestCloud Tunnel",
+  "StudioAssist",
+  "Katalon AI",
+  "Jira",
+  "Git",
+  "Azure Repos",
+  "ZIP",
+  "Excel",
+  "Live Testing",
+  "Account Admin"
+ ],
+ "ui_labels": [
+  "Reports",
+  "Trends",
+  "Release health",
+  "Live monitor",
+  "Run now",
+  "Draft",
+  "Published",
+  "Project > Settings > Katalon TestOps",
+  "Project Admin",
+  "Test Lead",
+  "Tester",
+  "Release Readiness"
+ ],
+ "invariant_strings": [
+  "Account Admin",
+  "True Automation",
+  "True Manual",
+  "authoring",
+  "Amelia",
+  "t",
+  "Katalon Onboarding & Adoption",
+  "LATER",
+  "H7107k05Ea0",
+  "UnKOkh1iTR8",
+  "QRmMfa_nhTk",
+  "vUTmi4wOYg4",
+  "nuURva_pTqc",
+  "GeFKXGFRV0s",
+  "zvwPhwtVgTo",
+  "lOoggwtwmvs",
+  "-Y7NlJMKoVE",
+  "_vsxQJFKQn0"
+ ],
+ "invariant_patterns": [
+  "^https?://",
+  "^[A-Za-z0-9_-]{11}$"
+ ],
+ "explain_ui_label_rule": "Technical terms are explained in the customer's language in the sentence; the original English label stays in the text so the customer can find it in the product.",
+ "concepts": {
+  "milestone": {
+   "en": "milestone",
+   "fr-FR": [
+    "jalon"
+   ],
+   "es-ES": [
+    "hito"
+   ],
+   "de-DE": [
+    "Meilenstein"
+   ],
+   "nl-NL": [
+    "mijlpa"
+   ],
+   "zh-Hans": [
+    "里程碑"
+   ],
+   "zh-Hant": [
+    "里程碑"
+   ]
+  },
+  "test case": {
+   "en": "test case",
+   "fr-FR": [
+    "cas de test"
+   ],
+   "es-ES": [
+    "caso de prueba",
+    "casos de prueba"
+   ],
+   "de-DE": [
+    "Testfall",
+    "Testfälle"
+   ],
+   "nl-NL": [
+    "testcase"
+   ],
+   "zh-Hans": [
+    "测试用例"
+   ],
+   "zh-Hant": [
+    "測試案例"
+   ]
+  },
+  "test suite": {
+   "en": "\\btest suites?\\b",
+   "fr-FR": [
+    "suite de tests"
+   ],
+   "es-ES": [
+    "suite de pruebas"
+   ],
+   "de-DE": [
+    "Testsuite"
+   ],
+   "nl-NL": [
+    "testsuite"
+   ],
+   "zh-Hans": [
+    "测试套件"
+   ],
+   "zh-Hant": [
+    "測試套件"
+   ]
+  },
+  "licence": {
+   "en": "licen",
+   "fr-FR": [
+    "licence"
+   ],
+   "es-ES": [
+    "licencia"
+   ],
+   "de-DE": [
+    "Lizenz",
+    "lizenz"
+   ],
+   "nl-NL": [
+    "licentie"
+   ],
+   "zh-Hans": [
+    "许可证"
+   ],
+   "zh-Hant": [
+    "授權"
+   ]
+  },
+  "result": {
+   "en": "result",
+   "fr-FR": [
+    "résultat"
+   ],
+   "es-ES": [
+    "resultado"
+   ],
+   "de-DE": [
+    "Ergebnis"
+   ],
+   "nl-NL": [
+    "resultaat",
+    "resultaten"
+   ],
+   "zh-Hans": [
+    "结果",
+    "成果"
+   ],
+   "zh-Hant": [
+    "結果",
+    "成果"
+   ]
+  }
+ },
+ "forbidden": {
+  "fr-FR": [
+   "milestone",
+   "Étape 1",
+   "Étape 2",
+   "Étape 3",
+   "Étape 4",
+   "étape 1",
+   "étape 2",
+   "étape 3",
+   "étape 4"
+  ],
+  "es-ES": [
+   "milestone"
+  ],
+  "de-DE": [
+   "Milestone",
+   "Etappe"
+  ],
+  "nl-NL": [
+   "milestone"
+  ],
+  "zh-Hans": [
+   "milestone"
+  ],
+  "zh-Hant": [
+   "milestone",
+   "测",
+   "试",
+   "软",
+   "质量",
+   "稽核"
+  ]
+ },
+ "pressure_terms": {
+  "fr-FR": [
+   "retard",
+   "négligé",
+   "vous auriez dû",
+   "enfin"
+  ],
+  "es-ES": [
+   "retraso",
+   "incumpl",
+   "debieron",
+   "debían haber"
+  ],
+  "de-DE": [
+   "versäumt",
+   "Rückstand",
+   "Sie hätten",
+   "endlich"
+  ],
+  "nl-NL": [
+   "verzuimd",
+   "achterstand",
+   "u had moeten",
+   "eindelijk"
+  ],
+  "zh-Hans": [
+   "落后",
+   "你们应该",
+   "终于",
+   "怠慢"
+  ],
+  "zh-Hant": [
+   "落後",
+   "你們應該",
+   "終於",
+   "怠慢"
+  ]
+ },
+ "english_markers": [
+  "the",
+  "your",
+  "with",
+  "from",
+  "this",
+  "that",
+  "have",
+  "reply",
+  "gladly",
+  "into",
+  "their",
+  "after",
+  "before",
+  "when",
+  "what",
+  "which",
+  "once",
+  "only",
+  "next",
+  "done",
+  "tile"
+ ],
+ "non_ui_terms": {
+  "Authors": {
+   "status": "not an official Katalon UI label",
+   "evidence": "docs.katalon.com/katalon-platform/administer/administration-and-licensing-alternate/about-administration lists the project roles Project Admin, Test Lead, Tester and Member (checked 5 Dec 2026); no role or label named Authors",
+   "rule": "English wording only describes who creates test cases. Localized emails explain it in words (fr auteurs, es autores, de Autoren, nl auteurs, zh-Hans 测试编写者, zh-Hant 測試撰寫者). Official roles (Project Admin, Test Lead, Tester, Member, Account Admin) stay in English."
+  }
+ }
+}

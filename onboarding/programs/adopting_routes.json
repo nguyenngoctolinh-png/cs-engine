@@ -1,0 +1,38 @@
+{
+ "_meta": {
+  "title": "Adopting-to-Operating routes (shadow)",
+  "rule": "Limits are read at run time from programs/journey_transitions.json (consecutive_followups, recipient_gap_days, total_proactive); nothing is copied here. 1 initial + 3 follow-ups fits the shared caps.",
+  "validated_against": "journey_transitions.json limits 2026-12-04",
+  "updated": "2026-12-04 route objectives aligned to Linh's definitions; wording in programs/model.json email.adopting; builder scripts/adopting_email.py"
+ },
+ "forbidden_terms": [
+  "Adopting",
+  "Operating",
+  "Member Gap",
+  "Activity Gap",
+  "threshold",
+  "qualifying action",
+  "adoption KPI",
+  "do more actions"
+ ],
+ "routes": {
+  "member_gap": {
+   "Initial": "Broaden Team Adoption: participation intervention first (licence, access, activation, dormant users, users close to the weekly mark), with the feature as what members start with.",
+   "FU1": "Participation Barrier Discovery and Enablement: access, licensing, permissions, usage barriers.",
+   "FU2": "Collaborative Value and Expectation Discovery.",
+   "FU3": "Team Adoption Intent Clarification."
+  },
+  "activity_gap": {
+   "Initial": "Personalized Feature Recommendation, or deeper usage of a feature the team already uses.",
+   "FU1": "Feature Barrier Discovery and Enablement for the same capability.",
+   "FU2": "Product Value and Expectation Discovery for the same capability.",
+   "FU3": "Further Adoption Intent Clarification: relevant now or later."
+  }
+ },
+ "progress": {
+  "member_gap": "meaningful = users touching True (at_15 + near) increased vs baseline, or zero-action users fell",
+  "activity_gap": "meaningful = users at 15 increased vs baseline, or near users moved up; no claim of causation",
+  "recommendation_adoption": "tracked separately: expected_behavior observed after send date"
+ },
+ "limits_source": "programs/journey_transitions.json"
+}

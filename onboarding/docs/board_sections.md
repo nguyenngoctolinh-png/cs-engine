@@ -33,6 +33,7 @@ Rules:
 | lc-lifecycle | Lifecycle | Testing Lifecycle | Feature by phase and role, Required or Optional | adopting/lifecycle_map.json | none (reference map kept by Linh) | - | static |
 | ma-current | Materials | Current milestone by package | Accounts per package and milestone | out/latest/scan_start.json; out/latest/scan_studio_kre.json; out/latest/scan_weeks.json | start-scan-signals; studiokre-scan-milestones; all-scan-weeks-moves | 1 | live-daily |
 | ma-four-weeks | Materials | Four weeks, four milestones | Program steps and videos per package | programs/true_automation_videos.md; programs/true_manual_videos.md; programs/studio_kre_videos.md | none (template text from programs/ and the video library) | - | static |
+| ma-email-templates | Materials | Email Template | The four emails of an Account journey (initial, FU1, FU2, FU3) on a sample company | journey engine (scripts/journey_sim.py), email.journey slots in programs/model.json | none (sample company and sample numbers, no customer data; empty in the publish-safe board) | - | static |
 | re-renewal | Renewal | Renewal tracker (Q2 and Q3) | Copy of the renewal trackers, "Data as of 15 Nov 2026" | board/renewal/renewal-q2.html; board/renewal/renewal-q3.html | none (renewal project) | - | static |
 
 ## Weekly and static sections: what it takes to refresh daily

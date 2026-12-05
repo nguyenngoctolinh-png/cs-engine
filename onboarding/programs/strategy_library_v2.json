@@ -1,0 +1,2372 @@
+{
+ "_meta": {
+  "title": "Customer Strategy Library v2 (workflow variants; steps are not email numbers)",
+  "version": "2.0.0",
+  "effective_date": "2026-12-05",
+  "status": "proposed business design; shadow only; not approved for production",
+  "source": "Customer_Strategy_Library_v2.md section 4",
+  "depends_on": {
+   "capability_map": "1.0.0",
+   "feature_catalog_sha256": "f78f4bf5f2cb3363",
+   "operating_action_catalog": "1.0.0",
+   "strategy_library_v1": "1.0.0"
+  },
+  "independence": "Feature Catalog, Operating Action Catalog, v1 Strategy Library and this library are versioned separately; this file never edits the others",
+  "sha256": "72c5ba3cd2db78ce"
+ },
+ "model": {
+  "dimensions": [
+   "lifecycle_stage",
+   "current_health",
+   "intervention_objective",
+   "participation_development",
+   "capability_development",
+   "strategy_decision",
+   "release_eligibility"
+  ],
+  "objectives": [
+   "establish_develop",
+   "recover",
+   "advance",
+   "sustain",
+   "optimize",
+   "deepen",
+   "expand"
+  ],
+  "decisions": {
+   "Develop": "a verified candidate passed the selection gates; open verifications are listed; never send eligibility",
+   "Investigate": "a hypothesis or opportunity needs discriminating evidence from an authorized source",
+   "Verify": "a selection gate is Unknown: only the dependent candidate or step waits",
+   "Monitor": "no actionable opportunity and no unresolved recovery signal: no proactive message",
+   "Hold": "a restriction, case, reply or owner decision blocks outreach"
+  },
+  "participation_codes": {
+   "P01": "License allocation",
+   "P02": "Access enablement",
+   "P03": "First value",
+   "P04": "Re-engagement",
+   "P05": "Usage development",
+   "P06": "Team workflow"
+  },
+  "operating_modes": {
+   "O01": "Sustain",
+   "O02": "Optimize",
+   "O03": "Deepen",
+   "O04": "Expand",
+   "O05": "Recover"
+  },
+  "gate_states": [
+   "Pass",
+   "Fail",
+   "Unknown",
+   "N/A"
+  ],
+  "gates": [
+   "product_applicability",
+   "customer_relevance",
+   "availability",
+   "account_entitlement",
+   "user_entitlement_permission",
+   "technical_readiness",
+   "evidence_integrity",
+   "restrictions"
+  ],
+  "relation_types": {
+   "PRE": "verified technical prerequisite",
+   "COM": "complementary",
+   "PRO": "logical progression (never a prerequisite)",
+   "ALT": "alternative",
+   "CON": "conditional extension"
+  },
+  "evidence_levels": [
+   "Unknown",
+   "Previously Observed",
+   "Recently Used",
+   "Established",
+   "Sustained"
+  ],
+  "workflow_maturity": [
+   "W0 unknown",
+   "W1 established",
+   "W2 repeated",
+   "W3 integrated",
+   "W4 optimized (needs measured improvement)"
+  ],
+  "communication": {
+   "adopting": "read at run time from programs/ops_guards.json (28 days, max four proactive, rolling seven days, max three consecutive follow-ups, no automatic reopen)",
+   "operating_proposed_not_approved": {
+    "days": 42,
+    "max_proactive": 4,
+    "max_consecutive_followups": 2,
+    "recipient_interval_days": 7,
+    "cooldown_days": 30,
+    "reassessment": "after cooldown"
+   }
+  },
+  "ranking": "experimental weights are read from programs/strategy_config.json (not approved); a score never overrides a gate"
+ },
+ "variants": {
+  "AS01-TM": {
+   "id": "AS01-TM",
+   "strategy": "AS01",
+   "name": "Test Asset Organization (manual)",
+   "scope": [
+    "tm"
+   ],
+   "customer_objective": "Keep manual test assets usable and easy to find",
+   "entry_evidence": [
+    "manual test cases exist",
+    "authoring or readiness need evidenced"
+   ],
+   "selection_evidence": [
+    "existing assets",
+    "readiness or reuse opportunity"
+   ],
+   "purchased_capabilities": [
+    "True Manual (True Platform)"
+   ],
+   "target_participants": [
+    "authors",
+    "reviewers",
+    "testers"
+   ],
+   "intervention_owner": "Linh sends every message; account admin or participant acts",
+   "steps": [
+    {
+     "id": "V1",
+     "objective": "Review and publish relevant drafts",
+     "primary": "CASES",
+     "supporting": [
+      "LIST"
+     ],
+     "relation_to_previous": null,
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "relevant drafts reviewed and published",
+     "skip_if": "no drafts, or drafts already published",
+     "catalog_refs": {
+      "CASES": [
+       "TM-27"
+      ],
+      "LIST": [
+       "TM-09"
+      ]
+     }
+    },
+    {
+     "id": "V2",
+     "objective": "Find tests with list, fields and tags",
+     "primary": "LIST",
+     "supporting": [
+      "TAGS"
+     ],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "list or tag use by target participants",
+     "skip_if": "",
+     "catalog_refs": {
+      "LIST": [
+       "TM-09"
+      ],
+      "TAGS": [
+       "TM-31"
+      ]
+     }
+    },
+    {
+     "id": "V3",
+     "objective": "Reuse shared cases or datasets",
+     "primary": "SHARED_CASES",
+     "supporting": [
+      "DATASETS"
+     ],
+     "relation_to_previous": "PRO",
+     "role": "conditional",
+     "condition": "a reuse need is evidenced",
+     "alternative_group": null,
+     "completion": "shared case or dataset used",
+     "skip_if": "",
+     "catalog_refs": {
+      "SHARED_CASES": [
+       "TM-14"
+      ],
+      "DATASETS": [
+       "TM-13"
+      ]
+     }
+    },
+    {
+     "id": "V4",
+     "objective": "Group cases into suites",
+     "primary": "SUITES",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "suite created from organized cases",
+     "skip_if": "",
+     "catalog_refs": {
+      "SUITES": [
+       "TM-29"
+      ]
+     }
+    }
+   ],
+   "technical_prerequisites": [
+    "a True Manual project",
+    "published cases to run (only Published cases count toward coverage)"
+   ],
+   "expected_behavior": "organized assets",
+   "completion_evidence": "usable organized assets; actual reuse where relevant",
+   "skip_conditions": [
+    "a step with Established completion evidence for the target participants is skipped",
+    "a step that is irrelevant to the verified workflow is skipped"
+   ],
+   "hold_conditions": [
+    "authors cannot be identified",
+    "owner decision pending"
+   ],
+   "reassessment_conditions": [
+    "different workflow discovered",
+    "entitlement or restriction change invalidates a dependent step",
+    "new catalog version changes a relationship or availability"
+   ],
+   "exit_conditions": [
+    "objective evidenced for the target participants",
+    "Operating reached (Adopting closes)",
+    "cap or deadline reached",
+    "explicit deferral"
+   ],
+   "intended_customer_outcome": "Assets the team trusts and can find",
+   "catalog_refs": {}
+  },
+  "AS01-TA": {
+   "id": "AS01-TA",
+   "strategy": "AS01",
+   "name": "Test Asset Organization (automation)",
+   "scope": [
+    "ta"
+   ],
+   "customer_objective": "Keep automated assets organized for execution",
+   "entry_evidence": [
+    "automated assets uploaded or created"
+   ],
+   "selection_evidence": [
+    "organization opportunity evidenced"
+   ],
+   "purchased_capabilities": [
+    "True Automation (Studio + True Platform)"
+   ],
+   "target_participants": [
+    "automation engineers",
+    "leads"
+   ],
+   "intervention_owner": "Linh sends every message; account admin or participant acts",
+   "steps": [
+    {
+     "id": "V1",
+     "objective": "Group tests into suites",
+     "primary": "SUITES",
+     "supporting": [],
+     "relation_to_previous": null,
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "suites exist in True Platform",
+     "skip_if": "",
+     "catalog_refs": {
+      "SUITES": [
+       "TA-04"
+      ]
+     }
+    },
+    {
+     "id": "V2",
+     "objective": "Add fields and tags",
+     "primary": "TAGS",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "tags or fields used",
+     "skip_if": "",
+     "catalog_refs": {
+      "TAGS": [
+       "TA-08"
+      ]
+     }
+    },
+    {
+     "id": "V3",
+     "objective": "Reusable execution groups",
+     "primary": "REUSE_SUITES",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "conditional",
+     "condition": "reuse need evidenced; no catalog entry exists",
+     "alternative_group": null,
+     "completion": "not observable",
+     "skip_if": "",
+     "catalog_refs": {
+      "REUSE_SUITES": []
+     }
+    },
+    {
+     "id": "V4",
+     "objective": "Orchestrate runs if needed",
+     "primary": "ORCH",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "conditional",
+     "condition": "runs need coordination",
+     "alternative_group": null,
+     "completion": "run configuration created",
+     "skip_if": "",
+     "catalog_refs": {
+      "ORCH": [
+       "TA-06"
+      ]
+     }
+    }
+   ],
+   "technical_prerequisites": [
+    "a repository synced to True Platform for orchestration"
+   ],
+   "expected_behavior": "organized assets used in execution",
+   "completion_evidence": "organized assets used in execution",
+   "skip_conditions": [
+    "a step with Established completion evidence for the target participants is skipped",
+    "a step that is irrelevant to the verified workflow is skipped"
+   ],
+   "hold_conditions": [
+    "no suites or repository evidence"
+   ],
+   "reassessment_conditions": [
+    "different workflow discovered",
+    "entitlement or restriction change invalidates a dependent step",
+    "new catalog version changes a relationship or availability"
+   ],
+   "exit_conditions": [
+    "objective evidenced for the target participants",
+    "Operating reached (Adopting closes)",
+    "cap or deadline reached",
+    "explicit deferral"
+   ],
+   "intended_customer_outcome": "Organized automated assets used in execution",
+   "catalog_refs": {}
+  },
+  "AS02-TM": {
+   "id": "AS02-TM",
+   "strategy": "AS02",
+   "name": "Repeatable Execution (manual)",
+   "scope": [
+    "tm"
+   ],
+   "customer_objective": "Run ready manual tests the same way each cycle",
+   "entry_evidence": [
+    "published cases or suites exist",
+    "execution need evidenced"
+   ],
+   "selection_evidence": [
+    "ready assets",
+    "execution need"
+   ],
+   "purchased_capabilities": [
+    "True Manual (True Platform)"
+   ],
+   "target_participants": [
+    "testers",
+    "test lead"
+   ],
+   "intervention_owner": "Linh sends every message; account admin or participant acts",
+   "steps": [
+    {
+     "id": "V1",
+     "objective": "Group ready cases into suites",
+     "primary": "SUITES",
+     "supporting": [],
+     "relation_to_previous": null,
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "suite used for a run",
+     "skip_if": "",
+     "catalog_refs": {
+      "SUITES": [
+       "TM-29"
+      ]
+     }
+    },
+    {
+     "id": "V2",
+     "objective": "Run the suite manually",
+     "primary": "MANUAL_RUN",
+     "supporting": [
+      "TESTPAK"
+     ],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "manual runs started in True Platform",
+     "skip_if": "",
+     "catalog_refs": {
+      "MANUAL_RUN": [
+       "TM-28"
+      ],
+      "TESTPAK": [
+       "TM-23"
+      ]
+     }
+    },
+    {
+     "id": "V3",
+     "objective": "Make the run recurring",
+     "primary": "SCHED",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "conditional",
+     "condition": "a recurring cycle is evidenced",
+     "alternative_group": null,
+     "completion": "repeated manual runs of the same scope",
+     "skip_if": "",
+     "catalog_refs": {
+      "SCHED": [
+       "TM-33"
+      ]
+     }
+    },
+    {
+     "id": "V4",
+     "objective": "Follow progress and reports",
+     "primary": "TESTPAK",
+     "supporting": [
+      "DEEP"
+     ],
+     "relation_to_previous": "COM",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "progress or report viewed by testers",
+     "skip_if": "",
+     "catalog_refs": {
+      "TESTPAK": [
+       "TM-23"
+      ],
+      "DEEP": [
+       "TM-35"
+      ]
+     }
+    }
+   ],
+   "technical_prerequisites": [
+    "a manual run must be active before TestPak progress exists"
+   ],
+   "expected_behavior": "relevant execution and repeatability",
+   "completion_evidence": "relevant execution and repeatability",
+   "skip_conditions": [
+    "a step with Established completion evidence for the target participants is skipped",
+    "a step that is irrelevant to the verified workflow is skipped"
+   ],
+   "hold_conditions": [
+    "no ready assets"
+   ],
+   "reassessment_conditions": [
+    "different workflow discovered",
+    "entitlement or restriction change invalidates a dependent step",
+    "new catalog version changes a relationship or availability"
+   ],
+   "exit_conditions": [
+    "objective evidenced for the target participants",
+    "Operating reached (Adopting closes)",
+    "cap or deadline reached",
+    "explicit deferral"
+   ],
+   "intended_customer_outcome": "Consistent manual execution with results in one place",
+   "catalog_refs": {}
+  },
+  "AS02-TA": {
+   "id": "AS02-TA",
+   "strategy": "AS02",
+   "name": "Repeatable Execution (automation)",
+   "scope": [
+    "ta"
+   ],
+   "customer_objective": "Reduce effort to run the same automation each cycle",
+   "entry_evidence": [
+    "automated assets and executions exist",
+    "repeatability or efficiency need evidenced"
+   ],
+   "selection_evidence": [
+    "evidenced need; zero schedules is not a need; efficient external CI is not a need"
+   ],
+   "purchased_capabilities": [
+    "True Automation (Studio + True Platform)"
+   ],
+   "target_participants": [
+    "automation engineers"
+   ],
+   "intervention_owner": "Linh sends every message; account admin or participant acts",
+   "steps": [
+    {
+     "id": "V1",
+     "objective": "Coordinate suites with run orchestration",
+     "primary": "ORCH",
+     "supporting": [
+      "SUITES"
+     ],
+     "relation_to_previous": null,
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "run configuration in True Platform",
+     "skip_if": "",
+     "catalog_refs": {
+      "ORCH": [
+       "TA-06"
+      ],
+      "SUITES": [
+       "TA-04"
+      ]
+     }
+    },
+    {
+     "id": "V2",
+     "objective": "Bulk configure or schedule if relevant",
+     "primary": "BULK",
+     "supporting": [
+      "SCHED"
+     ],
+     "relation_to_previous": "PRO",
+     "role": "conditional",
+     "condition": "manual configuration or manual starts are the evidenced effort",
+     "alternative_group": "cfg",
+     "completion": "schedule or bulk configuration used",
+     "skip_if": "",
+     "catalog_refs": {
+      "BULK": [
+       "TA-02"
+      ],
+      "SCHED": [
+       "TA-07"
+      ]
+     }
+    },
+    {
+     "id": "V3",
+     "objective": "Watch executions in Live Monitor",
+     "primary": "LIVE_MONITOR",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "Live Monitor viewed",
+     "skip_if": "",
+     "catalog_refs": {
+      "LIVE_MONITOR": [
+       "TA-05"
+      ]
+     }
+    },
+    {
+     "id": "V4",
+     "objective": "Review reports",
+     "primary": "DEEP",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "reports viewed after runs",
+     "skip_if": "",
+     "catalog_refs": {
+      "DEEP": [
+       "TA-11"
+      ]
+     }
+    }
+   ],
+   "technical_prerequisites": [
+    "a repository synced to True Platform for scheduling",
+    "somewhere to run (agent or cloud environment)"
+   ],
+   "expected_behavior": "execution continuity; measured improvement only for optimization",
+   "completion_evidence": "execution continuity and measured improvement for optimization",
+   "skip_conditions": [
+    "a step with Established completion evidence for the target participants is skipped",
+    "a step that is irrelevant to the verified workflow is skipped"
+   ],
+   "hold_conditions": [
+    "CI/CD cadence unknown",
+    "manual effort unknown"
+   ],
+   "reassessment_conditions": [
+    "different workflow discovered",
+    "entitlement or restriction change invalidates a dependent step",
+    "new catalog version changes a relationship or availability"
+   ],
+   "exit_conditions": [
+    "objective evidenced for the target participants",
+    "Operating reached (Adopting closes)",
+    "cap or deadline reached",
+    "explicit deferral"
+   ],
+   "intended_customer_outcome": "Less manual effort per cycle, measured separately",
+   "catalog_refs": {}
+  },
+  "AS03-TM": {
+   "id": "AS03-TM",
+   "strategy": "AS03",
+   "name": "Test Maintenance Efficiency",
+   "scope": [
+    "tm"
+   ],
+   "customer_objective": "Reduce repeated work when tests change",
+   "entry_evidence": [
+    "actual maintenance need or repeated work evidenced (limited evidence: no updated_at)"
+   ],
+   "selection_evidence": [
+    "maintenance need"
+   ],
+   "purchased_capabilities": [
+    "True Manual (True Platform)"
+   ],
+   "target_participants": [
+    "authors",
+    "test owners"
+   ],
+   "intervention_owner": "Linh sends every message; account admin or participant acts",
+   "steps": [
+    {
+     "id": "V1",
+     "objective": "Find affected tests",
+     "primary": "LIST",
+     "supporting": [
+      "TAGS"
+     ],
+     "relation_to_previous": null,
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "list or tag use",
+     "skip_if": "",
+     "catalog_refs": {
+      "LIST": [
+       "TM-09"
+      ],
+      "TAGS": [
+       "TM-31"
+      ]
+     }
+    },
+    {
+     "id": "V2",
+     "objective": "Share repeated steps",
+     "primary": "SHARED_CASES",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "conditional",
+     "condition": "repeated steps evidenced",
+     "alternative_group": null,
+     "completion": "shared case used",
+     "skip_if": "",
+     "catalog_refs": {
+      "SHARED_CASES": [
+       "TM-14"
+      ]
+     }
+    },
+    {
+     "id": "V3",
+     "objective": "Compare versions",
+     "primary": "VERSION_COMPARE",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "version comparison opened",
+     "skip_if": "",
+     "catalog_refs": {
+      "VERSION_COMPARE": [
+       "TM-25"
+      ]
+     }
+    },
+    {
+     "id": "V4",
+     "objective": "Update during execution",
+     "primary": "UPDATE_EXEC",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "conditional",
+     "condition": "an active manual run exists",
+     "alternative_group": null,
+     "completion": "updated case used in a run",
+     "skip_if": "",
+     "catalog_refs": {
+      "UPDATE_EXEC": [
+       "TM-24"
+      ]
+     }
+    }
+   ],
+   "technical_prerequisites": [
+    "an active manual execution for step 4"
+   ],
+   "expected_behavior": "relevant changes reviewed and used; effort improvement measured separately",
+   "completion_evidence": "relevant changes reviewed and used",
+   "skip_conditions": [
+    "a step with Established completion evidence for the target participants is skipped",
+    "a step that is irrelevant to the verified workflow is skipped"
+   ],
+   "hold_conditions": [
+    "maintenance not observable (B10)"
+   ],
+   "reassessment_conditions": [
+    "different workflow discovered",
+    "entitlement or restriction change invalidates a dependent step",
+    "new catalog version changes a relationship or availability"
+   ],
+   "exit_conditions": [
+    "objective evidenced for the target participants",
+    "Operating reached (Adopting closes)",
+    "cap or deadline reached",
+    "explicit deferral"
+   ],
+   "intended_customer_outcome": "Fewer repeated edits",
+   "catalog_refs": {}
+  },
+  "AS04-SRR": {
+   "id": "AS04-SRR",
+   "strategy": "AS04",
+   "name": "Shared Results Review",
+   "scope": [
+    "ta",
+    "tm"
+   ],
+   "customer_objective": "Everyone who needs results can open and review them",
+   "entry_evidence": [
+    "results available",
+    "relevant review participation gap"
+   ],
+   "selection_evidence": [
+    "results exist",
+    "target participants do not review"
+   ],
+   "purchased_capabilities": [
+    "True Automation or True Manual"
+   ],
+   "target_participants": [
+    "testers",
+    "leads"
+   ],
+   "intervention_owner": "Linh sends every message; account admin or participant acts",
+   "steps": [
+    {
+     "id": "V1",
+     "objective": "Confirm access to relevant results",
+     "primary": null,
+     "supporting": [],
+     "relation_to_previous": null,
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "target participants can open the project",
+     "skip_if": "access verified",
+     "catalog_refs": {}
+    },
+    {
+     "id": "V2",
+     "objective": "Open detailed reports",
+     "primary": "DEEP",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "report views by target participants",
+     "skip_if": "",
+     "catalog_refs": {
+      "DEEP": [
+       "TA-11",
+       "TM-35"
+      ]
+     }
+    },
+    {
+     "id": "V3",
+     "objective": "Share a report",
+     "primary": "DEEP",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "conditional",
+     "condition": "others need the results",
+     "alternative_group": null,
+     "completion": "shared report (merged views cannot prove it)",
+     "skip_if": "",
+     "catalog_refs": {
+      "DEEP": [
+       "TA-11",
+       "TM-35"
+      ]
+     }
+    },
+    {
+     "id": "V4",
+     "objective": "Review on a rhythm",
+     "primary": null,
+     "supporting": [
+      "CORE_DASH"
+     ],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "review in repeated weeks",
+     "skip_if": "",
+     "catalog_refs": {
+      "CORE_DASH": [
+       "TA-05",
+       "TM-30"
+      ]
+     }
+    }
+   ],
+   "technical_prerequisites": [
+    "target participants hold licence, role and effective access"
+   ],
+   "expected_behavior": "target participants review relevant results",
+   "completion_evidence": "target participants review relevant results",
+   "skip_conditions": [
+    "a step with Established completion evidence for the target participants is skipped",
+    "a step that is irrelevant to the verified workflow is skipped"
+   ],
+   "hold_conditions": [
+    "access unknown for target participants"
+   ],
+   "reassessment_conditions": [
+    "different workflow discovered",
+    "entitlement or restriction change invalidates a dependent step",
+    "new catalog version changes a relationship or availability"
+   ],
+   "exit_conditions": [
+    "objective evidenced for the target participants",
+    "Operating reached (Adopting closes)",
+    "cap or deadline reached",
+    "explicit deferral"
+   ],
+   "intended_customer_outcome": "Shared view of quality",
+   "catalog_refs": {}
+  },
+  "AS04-QTA": {
+   "id": "AS04-QTA",
+   "strategy": "AS04",
+   "name": "Quality Trend Analysis",
+   "scope": [
+    "ta",
+    "tm"
+   ],
+   "customer_objective": "See quality change over time",
+   "entry_evidence": [
+    "review already exists",
+    "deeper analysis opportunity"
+   ],
+   "selection_evidence": [
+    "review established",
+    "trend question evidenced"
+   ],
+   "purchased_capabilities": [
+    "True Automation or True Manual"
+   ],
+   "target_participants": [
+    "leads",
+    "quality owners"
+   ],
+   "intervention_owner": "Linh sends every message; account admin or participant acts",
+   "steps": [
+    {
+     "id": "V1",
+     "objective": "Open Analytics and Trends",
+     "primary": "ANALYTICS_TRENDS",
+     "supporting": [],
+     "relation_to_previous": null,
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "Trends viewed (merged views: family level)",
+     "skip_if": "",
+     "catalog_refs": {
+      "ANALYTICS_TRENDS": [
+       "TA-05",
+       "TM-30"
+      ]
+     }
+    },
+    {
+     "id": "V2",
+     "objective": "Slice by fields and tags",
+     "primary": "TAGS",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "tag or field filter used",
+     "skip_if": "",
+     "catalog_refs": {
+      "TAGS": [
+       "TA-08",
+       "TM-31"
+      ]
+     }
+    },
+    {
+     "id": "V3",
+     "objective": "Open detailed reports",
+     "primary": "DEEP",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "detailed report viewed",
+     "skip_if": "",
+     "catalog_refs": {
+      "DEEP": [
+       "TA-11",
+       "TM-35"
+      ]
+     }
+    },
+    {
+     "id": "V4",
+     "objective": "Hold a quality review routine",
+     "primary": null,
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "review in repeated weeks",
+     "skip_if": "",
+     "catalog_refs": {}
+    }
+   ],
+   "technical_prerequisites": [
+    "results over several weeks"
+   ],
+   "expected_behavior": "meaningful trend analysis; decision impact separate",
+   "completion_evidence": "meaningful trend analysis",
+   "skip_conditions": [
+    "a step with Established completion evidence for the target participants is skipped",
+    "a step that is irrelevant to the verified workflow is skipped"
+   ],
+   "hold_conditions": [
+    "no results history"
+   ],
+   "reassessment_conditions": [
+    "different workflow discovered",
+    "entitlement or restriction change invalidates a dependent step",
+    "new catalog version changes a relationship or availability"
+   ],
+   "exit_conditions": [
+    "objective evidenced for the target participants",
+    "Operating reached (Adopting closes)",
+    "cap or deadline reached",
+    "explicit deferral"
+   ],
+   "intended_customer_outcome": "Earlier sight of quality change",
+   "catalog_refs": {}
+  },
+  "AS04-EV": {
+   "id": "AS04-EV",
+   "strategy": "AS04",
+   "name": "Execution Visibility",
+   "scope": [
+    "ta",
+    "tm"
+   ],
+   "customer_objective": "Know what is running and how it ends",
+   "entry_evidence": [
+    "need to monitor execution evidenced"
+   ],
+   "selection_evidence": [
+    "execution owners exist"
+   ],
+   "purchased_capabilities": [
+    "True Automation or True Manual"
+   ],
+   "target_participants": [
+    "execution owners"
+   ],
+   "intervention_owner": "Linh sends every message; account admin or participant acts",
+   "steps": [
+    {
+     "id": "V1",
+     "objective": "Monitor with Live Monitor or TestPak",
+     "primary": "LIVE_MONITOR",
+     "supporting": [
+      "TESTPAK"
+     ],
+     "relation_to_previous": null,
+     "role": "core",
+     "condition": null,
+     "alternative_group": "mon",
+     "completion": "monitor viewed during runs",
+     "skip_if": "",
+     "catalog_refs": {
+      "LIVE_MONITOR": [
+       "TA-05",
+       "TM-30"
+      ],
+      "TESTPAK": [
+       "TM-23"
+      ]
+     }
+    },
+    {
+     "id": "V2",
+     "objective": "Read results reports",
+     "primary": "DEEP",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "reports viewed",
+     "skip_if": "",
+     "catalog_refs": {
+      "DEEP": [
+       "TA-11",
+       "TM-35"
+      ]
+     }
+    },
+    {
+     "id": "V3",
+     "objective": "Check trends",
+     "primary": "ANALYTICS_TRENDS",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "Trends viewed",
+     "skip_if": "",
+     "catalog_refs": {
+      "ANALYTICS_TRENDS": [
+       "TA-05",
+       "TM-30"
+      ]
+     }
+    }
+   ],
+   "technical_prerequisites": [
+    "runs happen in True Platform"
+   ],
+   "expected_behavior": "monitoring and review observed",
+   "completion_evidence": "monitoring and review observed",
+   "skip_conditions": [
+    "a step with Established completion evidence for the target participants is skipped",
+    "a step that is irrelevant to the verified workflow is skipped"
+   ],
+   "hold_conditions": [
+    "runs happen only outside True Platform"
+   ],
+   "reassessment_conditions": [
+    "different workflow discovered",
+    "entitlement or restriction change invalidates a dependent step",
+    "new catalog version changes a relationship or availability"
+   ],
+   "exit_conditions": [
+    "objective evidenced for the target participants",
+    "Operating reached (Adopting closes)",
+    "cap or deadline reached",
+    "explicit deferral"
+   ],
+   "intended_customer_outcome": "Live sight of execution",
+   "catalog_refs": {}
+  },
+  "AS05": {
+   "id": "AS05",
+   "strategy": "AS05",
+   "name": "Failure Investigation and Resolution",
+   "scope": [
+    "ta",
+    "tm",
+    "tc"
+   ],
+   "customer_objective": "Understand and resolve repeated failures",
+   "entry_evidence": [
+    "failure pattern",
+    "investigation improvement opportunity"
+   ],
+   "selection_evidence": [
+    "descriptive repeated failures, persistence, trend, interruptions, resolution evidence"
+   ],
+   "purchased_capabilities": [
+    "True Automation, True Manual or TestCloud"
+   ],
+   "target_participants": [
+    "testers",
+    "engineers"
+   ],
+   "intervention_owner": "Linh sends every message; account admin or participant acts",
+   "steps": [
+    {
+     "id": "V1",
+     "objective": "Open detailed reports for failed results",
+     "primary": "DEEP",
+     "supporting": [],
+     "relation_to_previous": null,
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "failed results reviewed",
+     "skip_if": "",
+     "catalog_refs": {
+      "DEEP": [
+       "TA-11",
+       "TM-35"
+      ]
+     }
+    },
+    {
+     "id": "V2",
+     "objective": "Analyse the test pattern",
+     "primary": "ANALYTICS_TRENDS",
+     "supporting": [
+      "TAGS"
+     ],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": "inv",
+     "completion": "pattern analysis",
+     "skip_if": "",
+     "catalog_refs": {
+      "ANALYTICS_TRENDS": [
+       "TA-05",
+       "TM-30"
+      ],
+      "TAGS": [
+       "TA-08",
+       "TM-31"
+      ]
+     }
+    },
+    {
+     "id": "V2",
+     "objective": "Reproduce in the environment",
+     "primary": "LIVE_TESTING",
+     "supporting": [],
+     "relation_to_previous": "ALT",
+     "role": "conditional",
+     "condition": "failure is environment-related and Live Testing is owned",
+     "alternative_group": "inv",
+     "completion": "reproduction",
+     "skip_if": "",
+     "catalog_refs": {
+      "LIVE_TESTING": [
+       "TC-01",
+       "TC-05"
+      ]
+     }
+    },
+    {
+     "id": "V3",
+     "objective": "Link a defect",
+     "primary": "JIRA_ADO",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "conditional",
+     "condition": "a defect tool is connected and relevant",
+     "alternative_group": null,
+     "completion": "linked defect (configuration is not usage)",
+     "skip_if": "",
+     "catalog_refs": {
+      "JIRA_ADO": [
+       "TA-10",
+       "TM-34"
+      ]
+     }
+    },
+    {
+     "id": "V4",
+     "objective": "Verify resolution or use authorized AI assistance",
+     "primary": "TRIAGE_AGENTS",
+     "supporting": [],
+     "relation_to_previous": "CON",
+     "role": "conditional",
+     "condition": "AI verified on",
+     "alternative_group": null,
+     "completion": "verified resolution; pass-after-fail alone is insufficient",
+     "skip_if": "",
+     "catalog_refs": {
+      "TRIAGE_AGENTS": [
+       "TA-13"
+      ]
+     }
+    }
+   ],
+   "technical_prerequisites": [
+    "no universal failure threshold: investigate before recommending"
+   ],
+   "expected_behavior": "investigation and verification evidence",
+   "completion_evidence": "investigation and verification evidence",
+   "skip_conditions": [
+    "a step with Established completion evidence for the target participants is skipped",
+    "a step that is irrelevant to the verified workflow is skipped"
+   ],
+   "hold_conditions": [
+    "failure type unknown (B6)"
+   ],
+   "reassessment_conditions": [
+    "different workflow discovered",
+    "entitlement or restriction change invalidates a dependent step",
+    "new catalog version changes a relationship or availability"
+   ],
+   "exit_conditions": [
+    "objective evidenced for the target participants",
+    "Operating reached (Adopting closes)",
+    "cap or deadline reached",
+    "explicit deferral"
+   ],
+   "intended_customer_outcome": "Failures understood and closed out",
+   "catalog_refs": {}
+  },
+  "AS06": {
+   "id": "AS06",
+   "strategy": "AS06",
+   "name": "Coverage and Traceability",
+   "scope": [
+    "ta",
+    "tm"
+   ],
+   "customer_objective": "Show which requirements the tests cover",
+   "entry_evidence": [
+    "requirement workflow",
+    "coverage need evidenced"
+   ],
+   "selection_evidence": [
+    "requirement links in use or a stated coverage need"
+   ],
+   "purchased_capabilities": [
+    "True Automation or True Manual"
+   ],
+   "target_participants": [
+    "BAs",
+    "designers",
+    "leads"
+   ],
+   "intervention_owner": "Linh sends every message; account admin or participant acts",
+   "steps": [
+    {
+     "id": "V1",
+     "objective": "Link requirements to tests",
+     "primary": "REQ_LINKS",
+     "supporting": [],
+     "relation_to_previous": null,
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "links created",
+     "skip_if": "",
+     "catalog_refs": {
+      "REQ_LINKS": [
+       "TA-09",
+       "TM-32"
+      ]
+     }
+    },
+    {
+     "id": "V2",
+     "objective": "Define scope with fields, tags and suites",
+     "primary": "TAGS",
+     "supporting": [
+      "SUITES"
+     ],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "scope defined",
+     "skip_if": "",
+     "catalog_refs": {
+      "TAGS": [
+       "TA-08",
+       "TM-31"
+      ],
+      "SUITES": [
+       "TA-04",
+       "TM-29"
+      ]
+     }
+    },
+    {
+     "id": "V3",
+     "objective": "Review the traceability report",
+     "primary": "TRACE",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "traceability report viewed",
+     "skip_if": "",
+     "catalog_refs": {
+      "TRACE": [
+       "TA-14",
+       "TM-38"
+      ]
+     }
+    },
+    {
+     "id": "V4",
+     "objective": "Address gaps",
+     "primary": "CASES",
+     "supporting": [
+      "AI_PLAN"
+     ],
+     "relation_to_previous": "PRO",
+     "role": "conditional",
+     "condition": "gaps found; AI only if verified",
+     "alternative_group": null,
+     "completion": "gaps addressed",
+     "skip_if": "",
+     "catalog_refs": {
+      "CASES": [
+       "TM-27"
+      ],
+      "AI_PLAN": [
+       "TA-12",
+       "TM-36"
+      ]
+     }
+    }
+   ],
+   "technical_prerequisites": [
+    "linked requirements before the report has content"
+   ],
+   "expected_behavior": "relevant coverage assessed and gaps addressed",
+   "completion_evidence": "relevant coverage assessed and gaps addressed",
+   "skip_conditions": [
+    "a step with Established completion evidence for the target participants is skipped",
+    "a step that is irrelevant to the verified workflow is skipped"
+   ],
+   "hold_conditions": [
+    "requirement source unknown"
+   ],
+   "reassessment_conditions": [
+    "different workflow discovered",
+    "entitlement or restriction change invalidates a dependent step",
+    "new catalog version changes a relationship or availability"
+   ],
+   "exit_conditions": [
+    "objective evidenced for the target participants",
+    "Operating reached (Adopting closes)",
+    "cap or deadline reached",
+    "explicit deferral"
+   ],
+   "intended_customer_outcome": "Known coverage",
+   "catalog_refs": {}
+  },
+  "AS07": {
+   "id": "AS07",
+   "strategy": "AS07",
+   "name": "Release Quality",
+   "scope": [
+    "ta",
+    "tm"
+   ],
+   "customer_objective": "Judge release quality from results",
+   "entry_evidence": [
+    "release scope",
+    "release assessment need"
+   ],
+   "selection_evidence": [
+    "scoped release evidence; project count is not shared release scope"
+   ],
+   "purchased_capabilities": [
+    "True Automation or True Manual"
+   ],
+   "target_participants": [
+    "release owners",
+    "QA managers"
+   ],
+   "intervention_owner": "Linh sends every message; account admin or participant acts",
+   "steps": [
+    {
+     "id": "V1",
+     "objective": "Review reports and analytics",
+     "primary": "DEEP",
+     "supporting": [
+      "CORE_DASH"
+     ],
+     "relation_to_previous": null,
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "reports and dashboards viewed",
+     "skip_if": "",
+     "catalog_refs": {
+      "DEEP": [
+       "TA-11",
+       "TM-35"
+      ],
+      "CORE_DASH": [
+       "TA-05",
+       "TM-30"
+      ]
+     }
+    },
+    {
+     "id": "V2",
+     "objective": "Define the release scope",
+     "primary": "TAGS",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "scope defined",
+     "skip_if": "",
+     "catalog_refs": {
+      "TAGS": [
+       "TA-08",
+       "TM-31"
+      ]
+     }
+    },
+    {
+     "id": "V3",
+     "objective": "Open Release Readiness",
+     "primary": "RELEASE_READINESS",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "Release Readiness viewed",
+     "skip_if": "",
+     "catalog_refs": {
+      "RELEASE_READINESS": [
+       "TA-16",
+       "TM-39"
+      ]
+     }
+    },
+    {
+     "id": "V4",
+     "objective": "Cross-project view or sharing",
+     "primary": "RELEASE_HEALTH_MULTI",
+     "supporting": [
+      "DEEP"
+     ],
+     "relation_to_previous": "PRO",
+     "role": "conditional",
+     "condition": "a shared release across projects is verified (TA)",
+     "alternative_group": "ext",
+     "completion": "multi-project view or shared report",
+     "skip_if": "",
+     "catalog_refs": {
+      "RELEASE_HEALTH_MULTI": [
+       "TA-01"
+      ],
+      "DEEP": [
+       "TA-11",
+       "TM-35"
+      ]
+     }
+    }
+   ],
+   "technical_prerequisites": [
+    "a verified shared release scope for the multi-project step"
+   ],
+   "expected_behavior": "scoped assessment evidence",
+   "completion_evidence": "scoped assessment evidence",
+   "skip_conditions": [
+    "a step with Established completion evidence for the target participants is skipped",
+    "a step that is irrelevant to the verified workflow is skipped"
+   ],
+   "hold_conditions": [
+    "release scope unknown"
+   ],
+   "reassessment_conditions": [
+    "different workflow discovered",
+    "entitlement or restriction change invalidates a dependent step",
+    "new catalog version changes a relationship or availability"
+   ],
+   "exit_conditions": [
+    "objective evidenced for the target participants",
+    "Operating reached (Adopting closes)",
+    "cap or deadline reached",
+    "explicit deferral"
+   ],
+   "intended_customer_outcome": "Release decisions backed by results",
+   "catalog_refs": {}
+  },
+  "AS08-PLAN": {
+   "id": "AS08-PLAN",
+   "strategy": "AS08",
+   "name": "AI-assisted authoring (planning and review)",
+   "scope": [
+    "ta",
+    "tm"
+   ],
+   "customer_objective": "Draft useful test cases faster and review them",
+   "entry_evidence": [
+    "task-specific value",
+    "verified AI readiness"
+   ],
+   "selection_evidence": [
+    "AI setting verified on",
+    "a concrete authoring task"
+   ],
+   "purchased_capabilities": [
+    "True Automation or True Manual with AI on"
+   ],
+   "target_participants": [
+    "test designers",
+    "testers"
+   ],
+   "intervention_owner": "Linh sends every message; account admin or participant acts",
+   "steps": [
+    {
+     "id": "V1",
+     "objective": "Verify AI readiness",
+     "primary": "ACCOUNT_AI_SETTINGS",
+     "supporting": [],
+     "relation_to_previous": null,
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "AI setting verified on the admin page",
+     "skip_if": "",
+     "catalog_refs": {
+      "ACCOUNT_AI_SETTINGS": [
+       "TM-16"
+      ]
+     }
+    },
+    {
+     "id": "V2",
+     "objective": "Plan with AI, then review and publish",
+     "primary": "AI_PLAN",
+     "supporting": [
+      "AI_REVIEW_EDIT"
+     ],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "generated output reviewed and published",
+     "skip_if": "",
+     "catalog_refs": {
+      "AI_PLAN": [
+       "TA-12",
+       "TM-36"
+      ],
+      "AI_REVIEW_EDIT": [
+       "TM-22"
+      ]
+     }
+    },
+    {
+     "id": "V3",
+     "objective": "Reuse shared cases or datasets",
+     "primary": "SHARED_CASES",
+     "supporting": [
+      "DATASETS"
+     ],
+     "relation_to_previous": "COM",
+     "role": "conditional",
+     "condition": "task needs reuse",
+     "alternative_group": null,
+     "completion": "reuse in generated output",
+     "skip_if": "",
+     "catalog_refs": {
+      "SHARED_CASES": [
+       "TM-14"
+      ],
+      "DATASETS": [
+       "TM-13"
+      ]
+     }
+    },
+    {
+     "id": "V4",
+     "objective": "Review consistency",
+     "primary": "DEEP",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "conditional",
+     "condition": "repeated AI use",
+     "alternative_group": null,
+     "completion": "repeated reviewed use",
+     "skip_if": "",
+     "catalog_refs": {
+      "DEEP": [
+       "TA-11",
+       "TM-35"
+      ]
+     }
+    }
+   ],
+   "technical_prerequisites": [
+    "AI enabled for the organization (admin page only: B2)"
+   ],
+   "expected_behavior": "useful task and reviewed output, not any AI event",
+   "completion_evidence": "useful task and reviewed output",
+   "skip_conditions": [
+    "a step with Established completion evidence for the target participants is skipped",
+    "a step that is irrelevant to the verified workflow is skipped"
+   ],
+   "hold_conditions": [
+    "AI readiness unknown"
+   ],
+   "reassessment_conditions": [
+    "different workflow discovered",
+    "entitlement or restriction change invalidates a dependent step",
+    "new catalog version changes a relationship or availability"
+   ],
+   "exit_conditions": [
+    "objective evidenced for the target participants",
+    "Operating reached (Adopting closes)",
+    "cap or deadline reached",
+    "explicit deferral"
+   ],
+   "intended_customer_outcome": "Faster reviewed drafts",
+   "catalog_refs": {}
+  },
+  "AS08-RUN": {
+   "id": "AS08-RUN",
+   "strategy": "AS08",
+   "name": "AI-assisted execution (Run with AI)",
+   "scope": [
+    "ta",
+    "tm",
+    "tc"
+   ],
+   "customer_objective": "Run clear manual steps with an AI runner and review the result",
+   "entry_evidence": [
+    "task-specific value",
+    "verified AI readiness"
+   ],
+   "selection_evidence": [
+    "AI setting verified on",
+    "steps clear enough to run"
+   ],
+   "purchased_capabilities": [
+    "True Manual with AI on",
+    "TestCloud type for desktop/mobile"
+   ],
+   "target_participants": [
+    "testers"
+   ],
+   "intervention_owner": "Linh sends every message; account admin or participant acts",
+   "steps": [
+    {
+     "id": "V1",
+     "objective": "Verify AI readiness",
+     "primary": "ACCOUNT_AI_SETTINGS",
+     "supporting": [],
+     "relation_to_previous": null,
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "AI setting verified on the admin page",
+     "skip_if": "",
+     "catalog_refs": {
+      "ACCOUNT_AI_SETTINGS": [
+       "TM-16"
+      ]
+     }
+    },
+    {
+     "id": "V2",
+     "objective": "Run with AI and review",
+     "primary": "RUN_WITH_AI",
+     "supporting": [
+      "DEEP"
+     ],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "run reviewed",
+     "skip_if": "",
+     "catalog_refs": {
+      "RUN_WITH_AI": [
+       "TM-37",
+       "TM-06",
+       "TC-02"
+      ],
+      "DEEP": [
+       "TA-11",
+       "TM-35"
+      ]
+     }
+    },
+    {
+     "id": "V3",
+     "objective": "Pick a browser option",
+     "primary": "TC_BROWSER",
+     "supporting": [],
+     "relation_to_previous": "CON",
+     "role": "conditional",
+     "condition": "TestCloud type owned",
+     "alternative_group": null,
+     "completion": "browser selected",
+     "skip_if": "",
+     "catalog_refs": {
+      "TC_BROWSER": [
+       "TC-02"
+      ]
+     }
+    }
+   ],
+   "technical_prerequisites": [
+    "AI enabled",
+    "TestCloud licence for desktop and mobile targets"
+   ],
+   "expected_behavior": "useful task and reviewed output",
+   "completion_evidence": "useful task and reviewed output",
+   "skip_conditions": [
+    "a step with Established completion evidence for the target participants is skipped",
+    "a step that is irrelevant to the verified workflow is skipped"
+   ],
+   "hold_conditions": [
+    "AI readiness unknown",
+    "TestCloud type unverified"
+   ],
+   "reassessment_conditions": [
+    "different workflow discovered",
+    "entitlement or restriction change invalidates a dependent step",
+    "new catalog version changes a relationship or availability"
+   ],
+   "exit_conditions": [
+    "objective evidenced for the target participants",
+    "Operating reached (Adopting closes)",
+    "cap or deadline reached",
+    "explicit deferral"
+   ],
+   "intended_customer_outcome": "Executed steps reviewed by a person",
+   "catalog_refs": {}
+  },
+  "AS09": {
+   "id": "AS09",
+   "strategy": "AS09",
+   "name": "AI Consistency and Governance",
+   "scope": [
+    "tm"
+   ],
+   "customer_objective": "Make AI output follow the team's standards",
+   "entry_evidence": [
+    "established AI workflow",
+    "consistency or governance need"
+   ],
+   "selection_evidence": [
+    "AI workflow established",
+    "standards need evidenced"
+   ],
+   "purchased_capabilities": [
+    "True Manual with AI on"
+   ],
+   "target_participants": [
+    "admins",
+    "leads",
+    "authors"
+   ],
+   "intervention_owner": "Linh sends every message; account admin or participant acts",
+   "steps": [
+    {
+     "id": "V1",
+     "objective": "Check settings and project context",
+     "primary": "ACCOUNT_AI_SETTINGS",
+     "supporting": [
+      "PROJECT_CONTEXT"
+     ],
+     "relation_to_previous": null,
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "settings and context verified",
+     "skip_if": "",
+     "catalog_refs": {
+      "ACCOUNT_AI_SETTINGS": [
+       "TM-16"
+      ],
+      "PROJECT_CONTEXT": [
+       "TM-26"
+      ]
+     }
+    },
+    {
+     "id": "V2",
+     "objective": "Add rules and knowledge",
+     "primary": "AGENT_RULES",
+     "supporting": [
+      "CONTEXT_SOURCES"
+     ],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "rules configured",
+     "skip_if": "",
+     "catalog_refs": {
+      "AGENT_RULES": [
+       "TM-02",
+       "TM-04"
+      ],
+      "CONTEXT_SOURCES": [
+       "TM-03"
+      ]
+     }
+    },
+    {
+     "id": "V3",
+     "objective": "Use feedback and memory",
+     "primary": "DISCARD_FEEDBACK",
+     "supporting": [
+      "MEMORY"
+     ],
+     "relation_to_previous": "COM",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "feedback workflow in use",
+     "skip_if": "",
+     "catalog_refs": {
+      "DISCARD_FEEDBACK": [
+       "TM-19"
+      ],
+      "MEMORY": [
+       "TM-18",
+       "TM-21",
+       "TM-05"
+      ]
+     }
+    },
+    {
+     "id": "V4",
+     "objective": "Reuse context and personalization",
+     "primary": "CONTEXT_SOURCES",
+     "supporting": [
+      "MEMORY"
+     ],
+     "relation_to_previous": "PRO",
+     "role": "conditional",
+     "condition": "repeated AI use",
+     "alternative_group": null,
+     "completion": "context reused",
+     "skip_if": "",
+     "catalog_refs": {
+      "CONTEXT_SOURCES": [
+       "TM-03"
+      ],
+      "MEMORY": [
+       "TM-18",
+       "TM-21",
+       "TM-05"
+      ]
+     }
+    }
+   ],
+   "technical_prerequisites": [
+    "AI enabled"
+   ],
+   "expected_behavior": "verified configuration and feedback workflow, not assumed quality gain",
+   "completion_evidence": "verified configuration and feedback workflow",
+   "skip_conditions": [
+    "a step with Established completion evidence for the target participants is skipped",
+    "a step that is irrelevant to the verified workflow is skipped"
+   ],
+   "hold_conditions": [
+    "AI unknown"
+   ],
+   "reassessment_conditions": [
+    "different workflow discovered",
+    "entitlement or restriction change invalidates a dependent step",
+    "new catalog version changes a relationship or availability"
+   ],
+   "exit_conditions": [
+    "objective evidenced for the target participants",
+    "Operating reached (Adopting closes)",
+    "cap or deadline reached",
+    "explicit deferral"
+   ],
+   "intended_customer_outcome": "Consistent AI output",
+   "catalog_refs": {}
+  },
+  "AS10-BROWSER": {
+   "id": "AS10-BROWSER",
+   "strategy": "AS10",
+   "name": "Environment Expansion: browser coverage",
+   "scope": [
+    "ta",
+    "tm",
+    "tc"
+   ],
+   "customer_objective": "Cover the browsers the customers' users use",
+   "entry_evidence": [
+    "specific browser need evidenced"
+   ],
+   "selection_evidence": [
+    "target browser named"
+   ],
+   "purchased_capabilities": [
+    "TestCloud type that covers the browser"
+   ],
+   "target_participants": [
+    "automation or environment owners"
+   ],
+   "intervention_owner": "Linh sends every message; account admin or participant acts",
+   "steps": [
+    {
+     "id": "V1",
+     "objective": "Verify entitlement and requirements",
+     "primary": "TC_BROWSER",
+     "supporting": [],
+     "relation_to_previous": null,
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "type verified on the admin page",
+     "skip_if": "",
+     "catalog_refs": {
+      "TC_BROWSER": [
+       "TC-02"
+      ]
+     }
+    },
+    {
+     "id": "V2",
+     "objective": "Configure the target browser",
+     "primary": "TC_BROWSER",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "target browser configured",
+     "skip_if": "",
+     "catalog_refs": {
+      "TC_BROWSER": [
+       "TC-02"
+      ]
+     }
+    },
+    {
+     "id": "V3",
+     "objective": "Execute on the target",
+     "primary": "CLOUD_EXEC",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "target execution",
+     "skip_if": "",
+     "catalog_refs": {
+      "CLOUD_EXEC": [
+       "TA-15"
+      ]
+     }
+    },
+    {
+     "id": "V4",
+     "objective": "Review reliability",
+     "primary": "DEEP",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "measured improvement",
+     "skip_if": "",
+     "catalog_refs": {
+      "DEEP": [
+       "TA-11",
+       "TM-35"
+      ]
+     }
+    }
+   ],
+   "technical_prerequisites": [
+    "TestCloud entitlement on the admin page"
+   ],
+   "expected_behavior": "target execution and measured improvement",
+   "completion_evidence": "target execution and measured improvement",
+   "skip_conditions": [
+    "a step with Established completion evidence for the target participants is skipped",
+    "a step that is irrelevant to the verified workflow is skipped"
+   ],
+   "hold_conditions": [
+    "entitlement unknown"
+   ],
+   "reassessment_conditions": [
+    "different workflow discovered",
+    "entitlement or restriction change invalidates a dependent step",
+    "new catalog version changes a relationship or availability"
+   ],
+   "exit_conditions": [
+    "objective evidenced for the target participants",
+    "Operating reached (Adopting closes)",
+    "cap or deadline reached",
+    "explicit deferral"
+   ],
+   "intended_customer_outcome": "Wider browser coverage",
+   "catalog_refs": {}
+  },
+  "AS10-PRIVATE": {
+   "id": "AS10-PRIVATE",
+   "strategy": "AS10",
+   "name": "Environment Expansion: private environment",
+   "scope": [
+    "ta",
+    "tm",
+    "tc"
+   ],
+   "customer_objective": "Test an app that is not on the public internet",
+   "entry_evidence": [
+    "private network application evidenced"
+   ],
+   "selection_evidence": [
+    "need stated or verified"
+   ],
+   "purchased_capabilities": [
+    "TestCloud with Tunnel"
+   ],
+   "target_participants": [
+    "automation or environment owners"
+   ],
+   "intervention_owner": "Linh sends every message; account admin or participant acts",
+   "steps": [
+    {
+     "id": "V1",
+     "objective": "Verify entitlement and requirements",
+     "primary": "TUNNEL",
+     "supporting": [],
+     "relation_to_previous": null,
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "Tunnel eligibility verified",
+     "skip_if": "",
+     "catalog_refs": {
+      "TUNNEL": [
+       "TC-03"
+      ]
+     }
+    },
+    {
+     "id": "V2",
+     "objective": "Choose a Tunnel",
+     "primary": "TUNNEL",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "Tunnel selected",
+     "skip_if": "",
+     "catalog_refs": {
+      "TUNNEL": [
+       "TC-03"
+      ]
+     }
+    },
+    {
+     "id": "V3",
+     "objective": "Execute against the private app",
+     "primary": "RUN_WITH_AI",
+     "supporting": [
+      "CLOUD_EXEC"
+     ],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "execution through the Tunnel",
+     "skip_if": "",
+     "catalog_refs": {
+      "RUN_WITH_AI": [
+       "TM-37",
+       "TM-06",
+       "TC-02"
+      ],
+      "CLOUD_EXEC": [
+       "TA-15"
+      ]
+     }
+    },
+    {
+     "id": "V4",
+     "objective": "Review reliability",
+     "primary": "DEEP",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "measured improvement",
+     "skip_if": "",
+     "catalog_refs": {
+      "DEEP": [
+       "TA-11",
+       "TM-35"
+      ]
+     }
+    }
+   ],
+   "technical_prerequisites": [
+    "Tunnel chosen inside Run with AI (verified relationship TC-03 to TC-02)"
+   ],
+   "expected_behavior": "target execution and measured improvement",
+   "completion_evidence": "target execution and measured improvement",
+   "skip_conditions": [
+    "a step with Established completion evidence for the target participants is skipped",
+    "a step that is irrelevant to the verified workflow is skipped"
+   ],
+   "hold_conditions": [
+    "entitlement unknown"
+   ],
+   "reassessment_conditions": [
+    "different workflow discovered",
+    "entitlement or restriction change invalidates a dependent step",
+    "new catalog version changes a relationship or availability"
+   ],
+   "exit_conditions": [
+    "objective evidenced for the target participants",
+    "Operating reached (Adopting closes)",
+    "cap or deadline reached",
+    "explicit deferral"
+   ],
+   "intended_customer_outcome": "Private apps tested in the cloud",
+   "catalog_refs": {}
+  },
+  "AS10-INVESTIGATE": {
+   "id": "AS10-INVESTIGATE",
+   "strategy": "AS10",
+   "name": "Environment Expansion: environment investigation",
+   "scope": [
+    "ta",
+    "tm",
+    "tc"
+   ],
+   "customer_objective": "Reproduce an environment-specific failure",
+   "entry_evidence": [
+    "environment-related failure evidenced"
+   ],
+   "selection_evidence": [
+    "failure is environment-related (B6: not observable today)"
+   ],
+   "purchased_capabilities": [
+    "TestCloud with Live Testing"
+   ],
+   "target_participants": [
+    "testers",
+    "environment owners"
+   ],
+   "intervention_owner": "Linh sends every message; account admin or participant acts",
+   "steps": [
+    {
+     "id": "V1",
+     "objective": "Verify entitlement and requirements",
+     "primary": "LIVE_TESTING",
+     "supporting": [],
+     "relation_to_previous": null,
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "Live Testing verified",
+     "skip_if": "",
+     "catalog_refs": {
+      "LIVE_TESTING": [
+       "TC-01",
+       "TC-05"
+      ]
+     }
+    },
+    {
+     "id": "V2",
+     "objective": "Reproduce on the target environment",
+     "primary": "LIVE_TESTING",
+     "supporting": [
+      "TC_BROWSER"
+     ],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "reproduction",
+     "skip_if": "",
+     "catalog_refs": {
+      "LIVE_TESTING": [
+       "TC-01",
+       "TC-05"
+      ],
+      "TC_BROWSER": [
+       "TC-02"
+      ]
+     }
+    },
+    {
+     "id": "V3",
+     "objective": "Review reliability",
+     "primary": "DEEP",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "measured improvement",
+     "skip_if": "",
+     "catalog_refs": {
+      "DEEP": [
+       "TA-11",
+       "TM-35"
+      ]
+     }
+    }
+   ],
+   "technical_prerequisites": [
+    "Live Testing owned"
+   ],
+   "expected_behavior": "target execution and measured improvement",
+   "completion_evidence": "target execution and measured improvement",
+   "skip_conditions": [
+    "a step with Established completion evidence for the target participants is skipped",
+    "a step that is irrelevant to the verified workflow is skipped"
+   ],
+   "hold_conditions": [
+    "entitlement unknown"
+   ],
+   "reassessment_conditions": [
+    "different workflow discovered",
+    "entitlement or restriction change invalidates a dependent step",
+    "new catalog version changes a relationship or availability"
+   ],
+   "exit_conditions": [
+    "objective evidenced for the target participants",
+    "Operating reached (Adopting closes)",
+    "cap or deadline reached",
+    "explicit deferral"
+   ],
+   "intended_customer_outcome": "Environment cause confirmed",
+   "catalog_refs": {}
+  },
+  "AS10-CAPACITY": {
+   "id": "AS10-CAPACITY",
+   "strategy": "AS10",
+   "name": "Environment Expansion: capacity optimization",
+   "scope": [
+    "ta",
+    "tm",
+    "tc"
+   ],
+   "customer_objective": "Use cloud sessions without waiting",
+   "entry_evidence": [
+    "capacity need evidenced"
+   ],
+   "selection_evidence": [
+    "queueing or capacity limit evidenced"
+   ],
+   "purchased_capabilities": [
+    "TestCloud ownership"
+   ],
+   "target_participants": [
+    "automation owners"
+   ],
+   "intervention_owner": "Linh sends every message; account admin or participant acts",
+   "steps": [
+    {
+     "id": "V1",
+     "objective": "Verify entitlement",
+     "primary": "CAPACITY",
+     "supporting": [],
+     "relation_to_previous": null,
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "ownership verified",
+     "skip_if": "",
+     "catalog_refs": {
+      "CAPACITY": [
+       "TC-04"
+      ]
+     }
+    },
+    {
+     "id": "V2",
+     "objective": "Monitor capacity",
+     "primary": "CAPACITY",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "capacity viewed",
+     "skip_if": "",
+     "catalog_refs": {
+      "CAPACITY": [
+       "TC-04"
+      ]
+     }
+    },
+    {
+     "id": "V3",
+     "objective": "Review outcomes in reports",
+     "primary": "DEEP",
+     "supporting": [],
+     "relation_to_previous": "PRO",
+     "role": "core",
+     "condition": null,
+     "alternative_group": null,
+     "completion": "measured improvement",
+     "skip_if": "",
+     "catalog_refs": {
+      "DEEP": [
+       "TA-11",
+       "TM-35"
+      ]
+     }
+    }
+   ],
+   "technical_prerequisites": [
+    "TestCloud ownership on the admin page"
+   ],
+   "expected_behavior": "capacity or outcome reviewed",
+   "completion_evidence": "capacity or outcome reviewed",
+   "skip_conditions": [
+    "a step with Established completion evidence for the target participants is skipped",
+    "a step that is irrelevant to the verified workflow is skipped"
+   ],
+   "hold_conditions": [
+    "entitlement unknown"
+   ],
+   "reassessment_conditions": [
+    "different workflow discovered",
+    "entitlement or restriction change invalidates a dependent step",
+    "new catalog version changes a relationship or availability"
+   ],
+   "exit_conditions": [
+    "objective evidenced for the target participants",
+    "Operating reached (Adopting closes)",
+    "cap or deadline reached",
+    "explicit deferral"
+   ],
+   "intended_customer_outcome": "Less waiting for sessions",
+   "catalog_refs": {}
+  }
+ }
+}

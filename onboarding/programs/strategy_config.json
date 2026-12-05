@@ -1,0 +1,90 @@
+{
+ "_meta": {
+  "title": "Strategy engine configuration (shadow only)",
+  "version": "1.0.0",
+  "effective_date": "2026-12-04",
+  "status": "ranking weights and Operating policy are EXPERIMENTAL / NOT approved (Playbook sections 3 and 7). Nothing here authorizes a send."
+ },
+ "ranking": {
+  "weights": {
+   "customer_value": 0.3,
+   "evidence": 0.25,
+   "workflow_relevance": 0.2,
+   "feasibility": 0.15,
+   "lifecycle_contribution": 0.1
+  },
+  "scale": [
+   0,
+   5
+  ],
+  "near_tie_points": 5,
+  "approved": false,
+  "rule": "A score is computed only when every dimension has evidence. Otherwise the candidate is 'not scorable' and is never ranked above a scored one by default. Within five points the engine reports 'investigate discriminating evidence', not a winner. A score never overrides a gate."
+ },
+ "gates": [
+  "package_applicability",
+  "account_entitlement",
+  "user_entitlement",
+  "availability",
+  "technical_prerequisites",
+  "customer_restrictions",
+  "workflow_relevance",
+  "sufficient_evidence",
+  "catalog_knowledge",
+  "customer_facing_link"
+ ],
+ "gate_outcomes": {
+  "pass": "eligible",
+  "unknown": "Verify (never recommended)",
+  "fail": "Exclude"
+ },
+ "need_decisions": [
+  "Develop",
+  "Investigate",
+  "Monitor"
+ ],
+ "maturity": {
+  "levels": [
+   "W0",
+   "W1",
+   "W2",
+   "W3",
+   "W4"
+  ],
+  "repeated_min_weeks": 2,
+  "repeated_min_weeks_status": "proposed minimal reading of 'repeated' (evidence in two different weeks); configurable; not an approved threshold",
+  "W3_requires": "verified external or connected-workflow evidence",
+  "W4_requires": "outcome evidence"
+ },
+ "operating": {
+  "modes": [
+   "Sustain",
+   "Optimize",
+   "Deepen",
+   "Expand",
+   "Recover"
+  ],
+  "policy_status": "PROPOSED, NOT APPROVED: weekly evaluation, trigger-based outreach, max 4 proactive emails per 42-day intervention, rolling 7-day recipient interval, FU1-FU2, 30-day development cooldown. Shadow only until the business owner confirms.",
+  "intervention_days": 42,
+  "max_proactive": 4,
+  "followups": [
+   "FU1",
+   "FU2"
+  ],
+  "development_cooldown_days": 30,
+  "decline_thresholds": "NOT DEFINED: no meaningful-decline threshold or stability window is invented",
+  "newly_operating": "monitoring flag, not a lifecycle stage"
+ },
+ "adopting_policy": {
+  "source": "programs/ops_guards.json adopting",
+  "note": "4 proactive emails / 28 days from the confirmed first send, rolling 7-day recipient interval, no automatic reopen. Read at run time, never copied."
+ },
+ "comm_types": [
+  "Initial Recommendation",
+  "Progressive Recommendation",
+  "FU1 Barrier Discovery",
+  "FU2 Value Discovery",
+  "FU3 Intent Clarification",
+  "Recovery Guidance"
+ ]
+}

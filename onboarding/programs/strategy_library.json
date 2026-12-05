@@ -1,0 +1,921 @@
+{
+ "_meta": {
+  "title": "Strategy library AS01-AS10 (S1-S4 are capability steps, not email numbers)",
+  "version": "1.0.0",
+  "effective_date": "2026-12-04",
+  "status": "proposed business design; shadow only",
+  "source": "spec/adoption_operating_playbook_v1.md"
+ },
+ "strategies": {
+  "AS01": {
+   "name": "Test Asset Organization",
+   "applies": [
+    "ta",
+    "tm"
+   ],
+   "entry": "Existing assets and organization/reuse opportunity",
+   "targets": [
+    "Testers",
+    "Test Leads"
+   ],
+   "steps": {
+    "S1": {
+     "playbook_feature": "TA suites; TM cases + enhanced list",
+     "rationale": "Organize assets",
+     "expected_behavior": "Assets organized",
+     "caps": {
+      "ta": [
+       "SUITES"
+      ],
+      "tm": [
+       "CASES",
+       "LIST"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "tm": "B01"
+     },
+     "conditional": []
+    },
+    "S2": {
+     "playbook_feature": "Fields & Tags",
+     "rationale": "Find relevant tests",
+     "expected_behavior": "Metadata used",
+     "caps": {
+      "ta": [
+       "TAGS"
+      ],
+      "tm": [
+       "TAGS"
+      ]
+     },
+     "op": "any",
+     "bundle": null,
+     "conditional": []
+    },
+    "S3": {
+     "playbook_feature": "TA reusable suites; TM shared cases or datasets",
+     "rationale": "Reduce repeated preparation",
+     "expected_behavior": "Assets reused",
+     "caps": {
+      "ta": [
+       "REUSE_SUITES"
+      ],
+      "tm": [
+       "SHARED_CASES",
+       "DATASETS"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "tm": "B02|B03"
+     },
+     "conditional": []
+    },
+    "S4": {
+     "playbook_feature": "TA orchestration; TM suites + runs",
+     "rationale": "Put assets to work",
+     "expected_behavior": "Execution uses assets",
+     "caps": {
+      "ta": [
+       "ORCH"
+      ],
+      "tm": [
+       "SUITES",
+       "MANUAL_RUN"
+      ]
+     },
+     "op": "all",
+     "bundle": {
+      "tm": "B04"
+     },
+     "conditional": []
+    }
+   },
+   "id": "AS01",
+   "exit": "Relevant workflow objective evidenced, lifecycle exit, explicit deferral, or intervention limit. Measure customer outcome separately from usage."
+  },
+  "AS02": {
+   "name": "Repeatable Test Execution",
+   "applies": [
+    "ta",
+    "tm"
+   ],
+   "entry": "Ready assets and recurring testing need",
+   "targets": [
+    "Testers",
+    "Automation engineers",
+    "Leads"
+   ],
+   "steps": {
+    "S1": {
+     "playbook_feature": "B06 TA / B04 TM",
+     "rationale": "Establish execution scope",
+     "expected_behavior": "Execution from scope",
+     "caps": {
+      "ta": [
+       "SUITES",
+       "ORCH"
+      ],
+      "tm": [
+       "SUITES",
+       "MANUAL_RUN"
+      ]
+     },
+     "op": "all",
+     "bundle": {
+      "ta": "B06",
+      "tm": "B04"
+     },
+     "conditional": []
+    },
+    "S2": {
+     "playbook_feature": "B07 TA / reusable manual suites TM",
+     "rationale": "Simplify preparation",
+     "expected_behavior": "Configuration or scope reused",
+     "caps": {
+      "ta": [
+       "ORCH",
+       "BULK"
+      ],
+      "tm": [
+       "REUSE_MANUAL_SUITES"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "ta": "B07"
+     },
+     "conditional": []
+    },
+    "S3": {
+     "playbook_feature": "B08 TA / B05 TM",
+     "rationale": "Coordinate recurring testing",
+     "expected_behavior": "Schedule and corresponding runs; manual runs require people",
+     "caps": {
+      "ta": [
+       "SCHED"
+      ],
+      "tm": [
+       "SCHED"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "ta": "B08",
+      "tm": "B05"
+     },
+     "conditional": []
+    },
+    "S4": {
+     "playbook_feature": "B11 + Live Monitor or TestPak",
+     "rationale": "Review outcomes",
+     "expected_behavior": "Review after execution",
+     "caps": {
+      "ta": [
+       "DEEP",
+       "LIVE_MONITOR"
+      ],
+      "tm": [
+       "DEEP",
+       "TESTPAK"
+      ]
+     },
+     "op": "all",
+     "bundle": {
+      "ta": "B11",
+      "tm": "B11"
+     },
+     "conditional": []
+    }
+   },
+   "id": "AS02",
+   "exit": "Relevant workflow objective evidenced, lifecycle exit, explicit deferral, or intervention limit. Measure customer outcome separately from usage."
+  },
+  "AS03": {
+   "name": "Test Maintenance Efficiency",
+   "applies": [
+    "tm"
+   ],
+   "entry": "Changes or repeated steps evidenced",
+   "targets": [
+    "Test designers",
+    "Leads"
+   ],
+   "steps": {
+    "S1": {
+     "playbook_feature": "Enhanced list + tags",
+     "rationale": "Identify maintenance scope",
+     "expected_behavior": "Scope identified",
+     "caps": {
+      "tm": [
+       "LIST",
+       "TAGS"
+      ]
+     },
+     "op": "all",
+     "bundle": null,
+     "conditional": []
+    },
+    "S2": {
+     "playbook_feature": "Shared cases if eligible",
+     "rationale": "Reduce repeated steps",
+     "expected_behavior": "Shared steps reused",
+     "caps": {
+      "tm": [
+       "SHARED_CASES"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "tm": "B02"
+     },
+     "conditional": []
+    },
+    "S3": {
+     "playbook_feature": "Compare versions",
+     "rationale": "Understand changes",
+     "expected_behavior": "Version review",
+     "caps": {
+      "tm": [
+       "VERSION_COMPARE"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "tm": "B09"
+     },
+     "conditional": []
+    },
+    "S4": {
+     "playbook_feature": "Update during execution",
+     "rationale": "Maintain relevant tests",
+     "expected_behavior": "Updated test used",
+     "caps": {
+      "tm": [
+       "UPDATE_EXEC"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "tm": "B09"
+     },
+     "conditional": []
+    }
+   },
+   "id": "AS03",
+   "exit": "Relevant workflow objective evidenced, lifecycle exit, explicit deferral, or intervention limit. Measure customer outcome separately from usage."
+  },
+  "AS04": {
+   "name": "Quality Intelligence",
+   "applies": [
+    "ta",
+    "tm"
+   ],
+   "entry": "Results exist and review opportunity",
+   "targets": [
+    "Testers",
+    "Leads",
+    "QA managers"
+   ],
+   "steps": {
+    "S1": {
+     "playbook_feature": "B11",
+     "rationale": "Understand individual outcomes",
+     "expected_behavior": "Results reviewed",
+     "caps": {
+      "ta": [
+       "DEEP"
+      ],
+      "tm": [
+       "DEEP"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "ta": "B11",
+      "tm": "B11"
+     },
+     "conditional": []
+    },
+    "S2": {
+     "playbook_feature": "Live Monitor + Analytics",
+     "rationale": "Monitor overall outcomes",
+     "expected_behavior": "Dashboard review",
+     "caps": {
+      "ta": [
+       "LIVE_MONITOR",
+       "ANALYTICS_TRENDS"
+      ],
+      "tm": [
+       "LIVE_MONITOR",
+       "ANALYTICS_TRENDS"
+      ]
+     },
+     "op": "any",
+     "bundle": null,
+     "conditional": []
+    },
+    "S3": {
+     "playbook_feature": "B12",
+     "rationale": "Understand changes by scope",
+     "expected_behavior": "Trend or filtered review",
+     "caps": {
+      "ta": [
+       "ANALYTICS_TRENDS",
+       "TAGS"
+      ],
+      "tm": [
+       "ANALYTICS_TRENDS",
+       "TAGS"
+      ]
+     },
+     "op": "all",
+     "bundle": {
+      "ta": "B12",
+      "tm": "B12"
+     },
+     "conditional": []
+    },
+    "S4": {
+     "playbook_feature": "Shared results review",
+     "rationale": "Embed insights in team workflow",
+     "expected_behavior": "Repeated review; separate collaboration evidence",
+     "caps": {
+      "ta": [
+       "DEEP"
+      ],
+      "tm": [
+       "DEEP"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "ta": "B11",
+      "tm": "B11"
+     },
+     "conditional": []
+    }
+   },
+   "id": "AS04",
+   "exit": "Relevant workflow objective evidenced, lifecycle exit, explicit deferral, or intervention limit. Measure customer outcome separately from usage."
+  },
+  "AS05": {
+   "name": "Failure Investigation & Resolution",
+   "applies": [
+    "ta",
+    "tm",
+    "tc"
+   ],
+   "entry": "Failures and investigation opportunity",
+   "targets": [
+    "Testers",
+    "Defect owners"
+   ],
+   "steps": {
+    "S1": {
+     "playbook_feature": "Deep Reports",
+     "rationale": "Understand failure",
+     "expected_behavior": "Failed results reviewed",
+     "caps": {
+      "ta": [
+       "DEEP"
+      ],
+      "tm": [
+       "DEEP"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "ta": "B11",
+      "tm": "B11"
+     },
+     "conditional": []
+    },
+    "S2": {
+     "playbook_feature": "Trends/tags or B23 if environment-related",
+     "rationale": "Narrow investigation",
+     "expected_behavior": "Pattern analysis or reproduction",
+     "caps": {
+      "ta": [
+       "ANALYTICS_TRENDS",
+       "TAGS"
+      ],
+      "tm": [
+       "ANALYTICS_TRENDS",
+       "TAGS"
+      ],
+      "tc": [
+       "LIVE_TESTING"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "tc": "B23"
+     },
+     "conditional": [
+      "B23 only if the failure is environment-related"
+     ]
+    },
+    "S3": {
+     "playbook_feature": "B14 if integration relevant",
+     "rationale": "Transfer findings",
+     "expected_behavior": "Linked defect",
+     "caps": {
+      "ta": [
+       "JIRA_ADO"
+      ],
+      "tm": [
+       "JIRA_ADO"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "ta": "B14",
+      "tm": "B14"
+     },
+     "conditional": []
+    },
+    "S4": {
+     "playbook_feature": "TA triage agents if authorized, otherwise reports",
+     "rationale": "Improve investigation",
+     "expected_behavior": "Relevant triage activity",
+     "caps": {
+      "ta": [
+       "TRIAGE_AGENTS"
+      ],
+      "tm": [
+       "DEEP"
+      ]
+     },
+     "op": "any",
+     "bundle": null,
+     "conditional": [
+      "TA triage agents only if authorized"
+     ]
+    }
+   },
+   "id": "AS05",
+   "exit": "Relevant workflow objective evidenced, lifecycle exit, explicit deferral, or intervention limit. Measure customer outcome separately from usage."
+  },
+  "AS06": {
+   "name": "Coverage & Traceability",
+   "applies": [
+    "ta",
+    "tm"
+   ],
+   "entry": "Requirements and coverage need",
+   "targets": [
+    "QA leads",
+    "BAs",
+    "Designers"
+   ],
+   "steps": {
+    "S1": {
+     "playbook_feature": "Requirement links",
+     "rationale": "Connect tests to requirements",
+     "expected_behavior": "Links created",
+     "caps": {
+      "ta": [
+       "REQ_LINKS"
+      ],
+      "tm": [
+       "REQ_LINKS"
+      ]
+     },
+     "op": "any",
+     "bundle": null,
+     "conditional": []
+    },
+    "S2": {
+     "playbook_feature": "Fields/tags + suites",
+     "rationale": "Define scope",
+     "expected_behavior": "Tests organized",
+     "caps": {
+      "ta": [
+       "TAGS",
+       "SUITES"
+      ],
+      "tm": [
+       "TAGS",
+       "SUITES"
+      ]
+     },
+     "op": "all",
+     "bundle": null,
+     "conditional": []
+    },
+    "S3": {
+     "playbook_feature": "Traceability report",
+     "rationale": "Review coverage evidence",
+     "expected_behavior": "Traceability reviewed",
+     "caps": {
+      "ta": [
+       "TRACE"
+      ],
+      "tm": [
+       "TRACE"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "ta": "B15",
+      "tm": "B15"
+     },
+     "conditional": []
+    },
+    "S4": {
+     "playbook_feature": "Test creation or eligible AI planning",
+     "rationale": "Address verified gaps",
+     "expected_behavior": "New tests reviewed and linked",
+     "caps": {
+      "ta": [
+       "AI_PLAN"
+      ],
+      "tm": [
+       "CASES",
+       "AI_PLAN"
+      ]
+     },
+     "op": "any",
+     "bundle": null,
+     "conditional": [
+      "AI planning only if AI is verified"
+     ]
+    }
+   },
+   "id": "AS06",
+   "exit": "Relevant workflow objective evidenced, lifecycle exit, explicit deferral, or intervention limit. Measure customer outcome separately from usage."
+  },
+  "AS07": {
+   "name": "Release Quality Management",
+   "applies": [
+    "ta",
+    "tm"
+   ],
+   "entry": "Verified release review need",
+   "targets": [
+    "QA managers",
+    "Release owners"
+   ],
+   "steps": {
+    "S1": {
+     "playbook_feature": "Deep Reports + core dashboards",
+     "rationale": "Project visibility",
+     "expected_behavior": "Project results reviewed",
+     "caps": {
+      "ta": [
+       "DEEP",
+       "CORE_DASH"
+      ],
+      "tm": [
+       "DEEP",
+       "CORE_DASH"
+      ]
+     },
+     "op": "all",
+     "bundle": null,
+     "conditional": []
+    },
+    "S2": {
+     "playbook_feature": "Fields/tags + Trends",
+     "rationale": "Define relevant scope",
+     "expected_behavior": "Scoped review",
+     "caps": {
+      "ta": [
+       "TAGS",
+       "ANALYTICS_TRENDS"
+      ],
+      "tm": [
+       "TAGS",
+       "ANALYTICS_TRENDS"
+      ]
+     },
+     "op": "all",
+     "bundle": null,
+     "conditional": []
+    },
+    "S3": {
+     "playbook_feature": "Release Readiness",
+     "rationale": "Review release evidence",
+     "expected_behavior": "Release dashboard reviewed",
+     "caps": {
+      "ta": [
+       "RELEASE_READINESS"
+      ],
+      "tm": [
+       "RELEASE_READINESS"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "ta": "B16",
+      "tm": "B16"
+     },
+     "conditional": []
+    },
+    "S4": {
+     "playbook_feature": "TA B17 if shared release; TM sharing",
+     "rationale": "Extend visibility",
+     "expected_behavior": "Relevant release scope reviewed",
+     "caps": {
+      "ta": [
+       "RELEASE_HEALTH_MULTI"
+      ],
+      "tm": [
+       "DEEP"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "ta": "B17"
+     },
+     "conditional": [
+      "B17 only if a shared release across projects is verified"
+     ]
+    }
+   },
+   "id": "AS07",
+   "exit": "Relevant workflow objective evidenced, lifecycle exit, explicit deferral, or intervention limit. Measure customer outcome separately from usage."
+  },
+  "AS08": {
+   "name": "AI-assisted Test Productivity",
+   "applies": [
+    "ta",
+    "tm",
+    "tc"
+   ],
+   "entry": "Relevant task and verified AI permission",
+   "targets": [
+    "Test designers",
+    "Testers"
+   ],
+   "steps": {
+    "S1": {
+     "playbook_feature": "AI planning or Run with AI",
+     "rationale": "Start relevant task",
+     "expected_behavior": "Task performed",
+     "caps": {
+      "ta": [
+       "AI_PLAN"
+      ],
+      "tm": [
+       "AI_PLAN",
+       "RUN_WITH_AI"
+      ],
+      "tc": [
+       "RUN_WITH_AI"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "ta": "B18",
+      "tm": "B18"
+     },
+     "conditional": []
+    },
+    "S2": {
+     "playbook_feature": "Review generated assets or results",
+     "rationale": "Validate output",
+     "expected_behavior": "Review evidenced",
+     "caps": {
+      "ta": [
+       "DEEP"
+      ],
+      "tm": [
+       "AI_REVIEW_EDIT",
+       "DEEP"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "tm": "B18"
+     },
+     "conditional": []
+    },
+    "S3": {
+     "playbook_feature": "Shared cases/datasets/browser selection as applicable",
+     "rationale": "Extend proven workflow",
+     "expected_behavior": "Extension used",
+     "caps": {
+      "tm": [
+       "SHARED_CASES",
+       "DATASETS"
+      ],
+      "tc": [
+       "TC_BROWSER"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "tm": "B02|B03",
+      "tc": "B22"
+     },
+     "conditional": []
+    },
+    "S4": {
+     "playbook_feature": "Agent Rules or results review",
+     "rationale": "Integrate controlled usage",
+     "expected_behavior": "Repeated reviewed use",
+     "caps": {
+      "ta": [
+       "DEEP"
+      ],
+      "tm": [
+       "AGENT_RULES",
+       "DEEP"
+      ]
+     },
+     "op": "any",
+     "bundle": null,
+     "conditional": []
+    }
+   },
+   "id": "AS08",
+   "exit": "Relevant workflow objective evidenced, lifecycle exit, explicit deferral, or intervention limit. Measure customer outcome separately from usage."
+  },
+  "AS09": {
+   "name": "AI Consistency & Governance",
+   "applies": [
+    "tm"
+   ],
+   "entry": "AI usage and context/standards need",
+   "targets": [
+    "Admins",
+    "Leads",
+    "AI users"
+   ],
+   "steps": {
+    "S1": {
+     "playbook_feature": "Account settings + project context",
+     "rationale": "Verify governance",
+     "expected_behavior": "Permission/config verified",
+     "caps": {
+      "tm": [
+       "ACCOUNT_AI_SETTINGS",
+       "PROJECT_CONTEXT"
+      ]
+     },
+     "op": "all",
+     "bundle": {
+      "tm": "B20"
+     },
+     "conditional": []
+    },
+    "S2": {
+     "playbook_feature": "Agent Rules + knowledge sources",
+     "rationale": "Provide instructions",
+     "expected_behavior": "Context configured",
+     "caps": {
+      "tm": [
+       "AGENT_RULES",
+       "CONTEXT_SOURCES"
+      ]
+     },
+     "op": "all",
+     "bundle": {
+      "tm": "B20|B21"
+     },
+     "conditional": []
+    },
+    "S3": {
+     "playbook_feature": "Discard feedback + memory suggestions",
+     "rationale": "Review corrections",
+     "expected_behavior": "Feedback reviewed",
+     "caps": {
+      "tm": [
+       "DISCARD_FEEDBACK",
+       "MEMORY"
+      ]
+     },
+     "op": "all",
+     "bundle": {
+      "tm": "B19"
+     },
+     "conditional": []
+    },
+    "S4": {
+     "playbook_feature": "Conversation context + personalization",
+     "rationale": "Maintain consistency",
+     "expected_behavior": "Relevant context reused",
+     "caps": {
+      "tm": [
+       "CONTEXT_SOURCES",
+       "MEMORY"
+      ]
+     },
+     "op": "all",
+     "bundle": {
+      "tm": "B19|B21"
+     },
+     "conditional": []
+    }
+   },
+   "id": "AS09",
+   "exit": "Relevant workflow objective evidenced, lifecycle exit, explicit deferral, or intervention limit. Measure customer outcome separately from usage."
+  },
+  "AS10": {
+   "name": "Execution Environment Expansion",
+   "applies": [
+    "ta",
+    "tm",
+    "tc"
+   ],
+   "entry": "Browser/device/private access/capacity need",
+   "targets": [
+    "Testers",
+    "Infrastructure admins"
+   ],
+   "steps": {
+    "S1": {
+     "playbook_feature": "TestCloud readiness; Tunnel if needed",
+     "rationale": "Verify access",
+     "expected_behavior": "Environment ready",
+     "caps": {
+      "ta": [
+       "CLOUD_EXEC"
+      ],
+      "tm": [
+       "TC_BROWSER"
+      ],
+      "tc": [
+       "TC_BROWSER",
+       "TUNNEL"
+      ]
+     },
+     "op": "any",
+     "bundle": null,
+     "conditional": [
+      "Tunnel only if the app is on a private network"
+     ]
+    },
+    "S2": {
+     "playbook_feature": "TA cloud execution / TM authorized Run with AI",
+     "rationale": "Execute on target",
+     "expected_behavior": "Target execution",
+     "caps": {
+      "ta": [
+       "CLOUD_EXEC"
+      ],
+      "tm": [
+       "RUN_WITH_AI"
+      ],
+      "tc": [
+       "RUN_WITH_AI"
+      ]
+     },
+     "op": "any",
+     "bundle": {
+      "tm": "B22",
+      "tc": "B22"
+     },
+     "conditional": []
+    },
+    "S3": {
+     "playbook_feature": "Browser selection / Live Testing / Private Devices",
+     "rationale": "Expand relevant coverage",
+     "expected_behavior": "Environment-specific use",
+     "caps": {
+      "ta": [
+       "CLOUD_EXEC"
+      ],
+      "tm": [
+       "TC_BROWSER"
+      ],
+      "tc": [
+       "TC_BROWSER",
+       "LIVE_TESTING",
+       "PRIVATE_DEVICES"
+      ]
+     },
+     "op": "any",
+     "bundle": null,
+     "conditional": []
+    },
+    "S4": {
+     "playbook_feature": "Capacity monitoring + reports",
+     "rationale": "Review and optimize",
+     "expected_behavior": "Capacity or outcome reviewed",
+     "caps": {
+      "ta": [
+       "DEEP"
+      ],
+      "tm": [
+       "DEEP"
+      ],
+      "tc": [
+       "CAPACITY",
+       "DEEP"
+      ]
+     },
+     "op": "all",
+     "bundle": null,
+     "conditional": []
+    }
+   },
+   "id": "AS10",
+   "exit": "Relevant workflow objective evidenced, lifecycle exit, explicit deferral, or intervention limit. Measure customer outcome separately from usage."
+  }
+ }
+}

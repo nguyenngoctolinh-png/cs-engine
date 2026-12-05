@@ -103,7 +103,7 @@ def safe_no_profile_code(html):
 
 
 def write_safe(html, out, tot, n_op, ad, onb, asof, act):
-    i_ = html.index("  function needFix(a){"); j_ = html.index("  function emHTML(a){")
+    i_ = html.index("  function needFix(a){"); j_ = html.index("  function emHTML(a")
     html = html[:i_] + "  function needFix(a){return {title:a.n,html:'<p class=\"note\">Details available in the local board.</p>'}}\n" + html[j_:]
     html = html.replace("No route for this program yet (internal).", "Details available in the local board.")
     safe = safe_text(safe_no_profile_code(safe_no_renewal(html)), "board")
@@ -115,6 +115,37 @@ def write_safe(html, out, tot, n_op, ad, onb, asof, act):
     (site / "index.html").write_text(page)
     print("SAFE board built (no profile data, no '@'): %d accounts (%d Operating, %d Adopting, %d onboarding), week %s, activity to %s -> %s" % (tot, n_op, ad, onb, asof, act, out / "board_standalone_safe.html"))
 
+
+def email_templates():
+    """The four email templates of the Account journey (initial, FU1, FU2, FU3) for the Onboarding Materials tab (Linh, 4 Dec 2026).
+    Built by the shadow journey engine from one synthetic account with sample numbers: no customer name, address or page link. Rendered in the browser by emHTML.
+    If the engine cannot run, the section stays empty and the build continues."""
+    try:
+        import copy, journey_sim as js
+        s = js.Sim("TPL", "Email templates", "Sample account for the template section", js.SYN_TA)
+        for d in (7, 14, 21): s.tick(d, "No progress")
+        em = [e for e in s.events if e["kind"] == "email"]
+        when = {"initial": "Sent once when the account is new. Shows what the team owns and the first milestone.",
+                "FU1": "Sent about a week later if nothing has moved. Finds what is in the way and helps the team start the action.",
+                "FU2": "Sent if there is still no progress. Shows the practical value and asks what the team hopes to get.",
+                "FU3": "Last follow-up. One question: whether and when the team plans to adopt. Support stays available."}
+        title = {"initial": "Initial email", "FU1": "Follow-up 1", "FU2": "Follow-up 2", "FU3": "Follow-up 3"}
+        keep = ("id", "n", "ks", "l14", "lic", "m", "sku", "su", "tup", "t5", "tc", "pk")
+        out = []
+        for e in em:
+            typ = e.get("email_type") or "initial"
+            rec = {k: copy.deepcopy(js.BD[js.SYN_TA["id"]][k]) for k in keep if k in js.BD[js.SYN_TA["id"]]}
+            rec.update(id="SAMPLE", n="Sample Company", lic=9, l14=2)
+            for k, v in (("su", 40), ("tc", 12), ("t5", 5), ("tup", 0)):
+                if k in rec: rec[k] = v
+            rt = copy.deepcopy(js.whitelist(e["rt"] if e.get("rt") else s.rt0)) if hasattr(js, "whitelist") else {k: e["rt"][k] for k in js.RT_KEYS if k in e["rt"]}
+            for blk in ("setup", "cur"): rt[blk] = [{k: v for k, v in x.items() if k != "l"} for x in rt.get(blk, [])]
+            rec["rt"] = rt
+            out.append({"key": typ, "title": title[typ], "when": when[typ], "a": rec, "J": ({**e["render"], "subject": e["render"].get("subject", "").replace(js.SYN_TA["name"], "Sample Company")} if e.get("render") else None)})
+        assert [o["key"] for o in out] == ["initial", "FU1", "FU2", "FU3"], [o["key"] for o in out]
+        return out
+    except Exception as ex:   # the section is optional; say so in the log, never stop the board
+        print("email templates: not built (%s)" % ex); return []
 
 def main():
     ap = argparse.ArgumentParser()
@@ -173,6 +204,7 @@ def main():
                 c["rt"] = dict(c["rt"]); c["rt"]["setup"] = [{k: v for k, v in x.items() if k != "l"} for x in c["rt"]["setup"]]; c["rt"]["cur"] = [{k: v for k, v in x.items() if k != "l"} for x in c["rt"]["cur"]]
             cohort_out.append(c)
     rep = {
+        "__EMAIL_TPL__": "[]" if a.publish_safe else json.dumps(email_templates(), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"),
         "__COHORT__": json.dumps(cohort_out, separators=(",", ":"), ensure_ascii=False),
         "__OPERATING__": json.dumps(sorted(op, key=lambda r: (r[3], r[0])), separators=(",", ":"), ensure_ascii=False),
         "__OP_N__": str(n_op), "__TOT_N__": str(tot), "__OP_W__": "%.1f" % (n_op / tot * 100),
@@ -192,7 +224,7 @@ def main():
         "__W12_RANGE__": "%d %s to %d %s" % ((asof - datetime.timedelta(days=77)).day, MON[(asof - datetime.timedelta(days=77)).month - 1], (asof + datetime.timedelta(days=6)).day, MON[(asof + datetime.timedelta(days=6)).month - 1]),
     }
     blocks = ROOT / "data" / "board_blocks"
-    need = ["fd", "docs", "vl", "sd", "ld", "adopt12", "chg", "fa", "acts", "ns", "gp2", "scdata", "fresh", "profile", "msinfo"]
+    need = ["fd", "docs", "vl", "sd", "ld", "adopt12", "chg", "fa", "acts", "ns", "gp2", "scdata", "fresh", "profile", "msinfo", "adv"]
     for n in need:
         f = blocks / (n + ".json")
         if not f.exists():

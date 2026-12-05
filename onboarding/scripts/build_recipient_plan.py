@@ -20,9 +20,13 @@ def jload(path, default=None):
     except Exception: return default
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--date", default="2026-12-03"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--date", default="2026-12-03"); ap.add_argument("--adopting", action="store_true", help="plan the in-scope Adopting accounts (adopting_advice.json) with the same rules; writes recipient_plan_adopting_<date>.json only"); a = ap.parse_args()
     D = a.date; today = datetime.date.fromisoformat(D)
     scope = jload(P("data", "recipients", "scope_%s.json" % D))["accounts"]
+    adopt_ids = set()
+    if a.adopting:
+        adopt_ids = {str(r["account_id"]) for r in jload(P("out", "latest", "adopting_advice.json"))["records"] if r.get("in_scope")}
+        scope = {k: v for k, v in scope.items() if k in adopt_ids}
     acc = jload(P("data", "accounts.json"))
     rows = list(csv.DictReader(open(P("data", "members", "members.csv"), encoding="utf-8-sig")))
     by_acc = collections.defaultdict(list)
@@ -47,7 +51,7 @@ def main():
     for c in (cases.get("records") or []) if isinstance(cases, dict) else []: cases_by[c.get("AccountId")].append(c)
     plans, out_of_scope = {}, {}
     for i, s in scope.items():
-        if not rr.in_scope(s["group"], s.get("group_sub"), s.get("stage")):
+        if not a.adopting and not rr.in_scope(s["group"], s.get("group_sub"), s.get("stage")):
             out_of_scope[i] = {"group": s["group"], "stage": s.get("stage"), "program": s.get("program"), "reason": "Re-Onboarding scope is stage Not Started or Onboarding (Linh, 3 Dec 2026); stage is %s" % s.get("stage")}
             continue
         ac = acc.get(i) or {}
@@ -118,6 +122,9 @@ def main():
         pl["scope_group"] = "Seat" if grp_sub in rr.SEAT_SUBS else ("Re-Onboarding" if s["group"] == "Re-onboarding" else "New accounts")
         pl["program"] = s.get("program"); pl["stage"] = s.get("stage")
         plans[i] = pl
+    if a.adopting:
+        json.dump({"_meta": {"date": D, "scope": "in-scope Adopting accounts, same recipient rules; addresses are never shown on the safe board", "accounts": len(plans), "sources": "members.csv (portal export 2026-11-23), SFDC contacts, owners and open cases 2026-12-03"}, "accounts": plans}, open(P("data", "recipients", "recipient_plan_adopting_%s.json" % D), "w"), indent=1)
+        print("adopting plans:", len(plans)); return
     stage_counts = collections.Counter((s["group"], s.get("stage")) for s in scope.values())
     bcohort = {str(c["id"]): c for c in (jload(P("data", "board_data.json"), {}) or {}).get("cohort", [])}
     diff = {}   # accounts of the first plan scope (stage_scan group Re-onboarding, 1,140) that are out of the new scope or differ from the board hero basis, one by one

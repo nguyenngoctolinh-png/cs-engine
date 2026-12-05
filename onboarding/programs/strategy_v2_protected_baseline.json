@@ -1,0 +1,48 @@
+{
+ "_meta": {
+  "source": "md5 of the cloud working copy at the start of the v2 implementation; the device copy was compared and its differences are listed in device_divergence",
+  "date": "2026-12-05",
+  "device_divergence": [
+   [
+    "scripts/ops_flow.py",
+    "differs from device; cloud mtime 2026-12-04T22:00"
+   ],
+   [
+    "scripts/ops_history.py",
+    "differs from device; cloud mtime 2026-12-04T22:08"
+   ],
+   [
+    "scripts/ops_reconcile_sent.py",
+    "absent in cloud"
+   ],
+   [
+    "scripts/ops_scenarios.py",
+    "differs from device; cloud mtime 2026-12-04T22:00"
+   ]
+  ]
+ },
+ "files": {
+  "programs/model.json": "7519e2f38b8d2f80d7ddd0fa088b9894",
+  "programs/ops_guards.json": "c6a292be04f8b7d1708225ea03d0dd10",
+  "programs/journey_transitions.json": "188f3d63d2914a2005733b0e67514e44",
+  "programs/adopting_routes.json": "dad8f1278cdf22743f5d697f64d18116",
+  "programs/step_actions.json": "7600dc4fa3b13d53739d5b9fc1553eb1",
+  "programs/customer_wording.json": "785714cc2d7aa309fb7c90c05043f821",
+  "scripts/ops_engine.py": "76da5209ce16853e4e594f57470d0789",
+  "scripts/ops_entitlement.py": "7b0a3814b7450cc0b1ee464d3f1ae889",
+  "scripts/ops_facts.py": "10f2ba3c9832443fd63cd962e286c251",
+  "scripts/ops_flow.py": "183f038c5434d61650e95b18f54b0069",
+  "scripts/ops_foundation.py": "4ce595be5193dda8c43c4cabd8b7d3e4",
+  "scripts/ops_guards.py": "beaa8c6c3ed66017b1d302b08d7a9cd9",
+  "scripts/ops_history.py": "367ea0bc11710a50705d2dc93852765e",
+  "scripts/ops_ledger.py": "a860109c380d6b6e8fa2469e657379d7",
+  "scripts/ops_monitor.py": "8c24c12843bdcb581cfb20b20ef60b80",
+  "scripts/ops_prepilot.py": "1d7b992b3bed5ba695dd059d06ee93d5",
+  "scripts/ops_resolution.py": "e1934000208fafcb158a5fd15a75c33b",
+  "scripts/ops_scenarios.py": "dab6198600e579225f3d293649a25eff",
+  "scripts/strategy_engine.py": "b33e913ee78660ac1eac0b4097b80c4e",
+  "scripts/strategy_flow.py": "ae973174cc56f1597e0538ab3600db1c",
+  "scripts/strategy_scenarios.py": "cf6d773b97869d8cda42c5490527f6a3",
+  "scripts/check_strategy.py": "14788453f8a92610ba8334616620f1e6"
+ }
+}

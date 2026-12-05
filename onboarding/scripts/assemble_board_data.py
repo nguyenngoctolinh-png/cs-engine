@@ -404,7 +404,7 @@ wblk("fa", fa)
 # Email send log for the Milestone tracker (Linh, 3 Dec 2026): data/actions.json = {account_id: [{date, kind}]}, dates and kinds only, never email text or addresses.
 # kind: M1..M4 (milestone email), FU1..FU3 (follow-up), seat_plan (new person plan). Reply and support entries are not emails we sent and are left out of this block.
 # Without the file the board says "not connected" and shows no status (never "none sent"). Bad entries are dropped and counted in the assembly report.
-_AK = {"M1", "M2", "M3", "M4", "FU1", "FU2", "FU3", "seat_plan"}
+_AK = {"M1", "M2", "M3", "M4", "FU1", "FU2", "FU3", "seat_plan", "SENT"}   # SENT = verified send whose type is not determined
 _ap = ROOT / "data" / "actions.json"
 _acts, _bad_acts = {}, 0
 if _ap.exists():
@@ -417,7 +417,11 @@ if _ap.exists():
             elif isinstance(_e, dict) and _e.get("kind") in ("reply", "support"): pass
             else: _bad_acts += 1
     for _L in _acts.values(): _L.sort()
-wblk("acts", {"connected": _ap.exists(), "by": _acts})
+# Coverage comes from data/history_coverage.json (derived from the operational ledger by ops_reconcile_sent.py). 'complete' lists accounts whose relevant history is verified complete;
+# an account outside it with no send shows "History incomplete", never "Not emailed yet".
+_cp = ROOT / "data" / "history_coverage.json"; _cv = (load(_cp, {}) or {}) if _cp.exists() else {}
+wblk("acts", {"connected": _ap.exists(), "by": _acts, "complete": [i for i in (_cv.get("verified_absence_accounts") or []) if i in ids], "mailbox_last": ((_cv.get("_meta") or {}).get("mailbox_window") or {}).get("last"),
+              "channels_confirmed": bool((_cv.get("_meta") or {}).get("counted_channels_confirmed"))})
 ns = {c["id"]: c["new_seats"] for c in scope if isinstance(c.get("new_seats"), list)}
 wblk("ns", ns)
 if CH is not None: wblk("chg", CH)
@@ -458,6 +462,16 @@ if AD and AD.get("accounts"):
             for v in o: _nojira(v)
         return o
     wblk("adopt12", _nojira({"catalog": AD.get("catalog") or old.get("catalog", {}), "acc": acc}))
+_adv = load(L / "adopting_advice.json")   # Product Adoption Advisor (shadow), scripts/adopting_advisor.py
+_know = load(ROOT / "adopting" / "feature_knowledge.json", {}) or {}
+if _adv and _adv.get("records"):
+    _keep = ("record_id", "gap_type", "outcome", "workflow", "situation", "facts", "confirmed_needs_note", "inferred_opportunities", "hypotheses", "unknowns", "member_factors", "roles_not_used", "weakest_activity",
+             "people_lever", "existing_recommendation", "selected", "why_selected", "alternatives", "expected_behavior", "operating_note", "with_ai_option", "kb_gaps", "verify", "reason", "package_conflict", "prerequisite_first", "candidate_order_rule", "participation", "chain", "recommendation_kind", "feature_held", "feature_outcome", "operating_gap", "in_scope", "comparison", "feature_authorized", "feature_authorization_note", "feature_not_offered", "selection_evidence", "considered_not_retained")
+    _acc_p = ROOT / "out" / "latest" / "adopting_acceptance.json"; _acc = (load(_acc_p, {}) or {}).get("accounts") or {}
+    wblk("adv", {"portfolio": _adv["portfolio"], "meta": _adv["_meta"], "acc": {r["account_id"]: dict({k: r[k] for k in _keep if k in r}, acceptance=_acc.get(r["account_id"])) for r in _adv["records"]},
+                 "know": {k: {x: v[x] for x in ("situations", "roles", "outcome", "entitlement", "requires", "complements", "adoption_evidence", "do_not_recommend_when", "use_step", "class", "class_reason", "problem", "workflows", "additional_needs") if x in v} for k, v in (_know.get("features") or {}).items()}})
+else:
+    wblk("adv", {"portfolio": None, "meta": {}, "acc": {}, "know": {}})
 if FC:
     old = load(BL / "fd.json", {}); fd = {}
     for p in ("ta", "tm", "st", "tc"):

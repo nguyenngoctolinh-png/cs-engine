@@ -1,0 +1,366 @@
+{
+ "_note": "Language and cultural localization registry (Linh, 4 Dec 2026). Business meaning stays in programs/model.json; this layer only chooses a language and carries its wording. Version changes whenever a locale file or rule changes.",
+ "version": "1.0.0",
+ "default": "en",
+ "supported": {
+  "en": {
+   "name": "English",
+   "native": "English",
+   "script": "Latn",
+   "formality": "neutral",
+   "length": {
+    "unit": "words",
+    "max_ratio": 1.0
+   },
+   "review_default": "source language"
+  },
+  "fr-FR": {
+   "name": "French",
+   "native": "Français",
+   "script": "Latn",
+   "formality": "vous",
+   "length": {
+    "unit": "words",
+    "max_ratio": 1.75
+   }
+  },
+  "es-ES": {
+   "name": "European Spanish",
+   "native": "Español (España)",
+   "script": "Latn",
+   "formality": "usted",
+   "length": {
+    "unit": "words",
+    "max_ratio": 1.75
+   }
+  },
+  "de-DE": {
+   "name": "German",
+   "native": "Deutsch",
+   "script": "Latn",
+   "formality": "Sie",
+   "length": {
+    "unit": "words",
+    "max_ratio": 1.6
+   }
+  },
+  "nl-NL": {
+   "name": "Dutch",
+   "native": "Nederlands",
+   "script": "Latn",
+   "formality": "u",
+   "length": {
+    "unit": "words",
+    "max_ratio": 1.7
+   }
+  },
+  "zh-Hans": {
+   "name": "Simplified Chinese",
+   "native": "简体中文",
+   "script": "Hans",
+   "formality": "您",
+   "length": {
+    "unit": "cjk_chars",
+    "max_per_en_word": 3.2,
+    "slack": 8
+   }
+  },
+  "zh-Hant": {
+   "name": "Traditional Chinese (Taiwan)",
+   "native": "繁體中文（台灣）",
+   "script": "Hant",
+   "formality": "您",
+   "length": {
+    "unit": "cjk_chars",
+    "max_per_en_word": 3.2,
+    "slack": 8
+   },
+   "regional_basis": "TW",
+   "not_validated_for": [
+    "HK",
+    "MO"
+   ]
+  }
+ },
+ "review": {
+  "_note": "Automated validation is not linguistic review. A locale may enter a production sending path only when its file records linguistic review status approved with a reviewer and a date. Until then production resolves to English with fallback reason linguistic_review_pending.",
+  "required_for_production": [
+   "fr-FR",
+   "es-ES",
+   "de-DE",
+   "nl-NL",
+   "zh-Hans",
+   "zh-Hant"
+  ]
+ },
+ "tag_policy": {
+  "_note": "Raw tags from any source are normalised to a supported locale. Region variants of French, German and Dutch use the standard written form of the same language and keep a variant note. European Spanish is the only Spanish: Latin American variants are unsupported and fall back to English. Chinese needs a verified script or region. Traditional Chinese is localized for Taiwan only; Hong Kong and Macau are separate localizations that do not exist yet, so zh-HK, zh-MO and zh-Hant-HK/MO fall back to English.",
+  "language_map": {
+   "en": "en",
+   "fr": "fr-FR",
+   "de": "de-DE",
+   "nl": "nl-NL"
+  },
+  "accepted_regions": {
+   "fr": [
+    "FR",
+    "BE",
+    "CH",
+    "LU",
+    "MC"
+   ],
+   "de": [
+    "DE",
+    "AT",
+    "CH",
+    "LU",
+    "LI"
+   ],
+   "nl": [
+    "NL",
+    "BE",
+    "SR"
+   ],
+   "en": "*"
+  },
+  "spanish": {
+   "supported_region": "ES",
+   "unsupported_regions": [
+    "MX",
+    "AR",
+    "CO",
+    "CL",
+    "PE",
+    "VE",
+    "EC",
+    "GT",
+    "CU",
+    "BO",
+    "DO",
+    "HN",
+    "PY",
+    "SV",
+    "NI",
+    "CR",
+    "PA",
+    "UY",
+    "PR",
+    "419",
+    "US"
+   ]
+  },
+  "chinese": {
+   "hans_regions": [
+    "CN",
+    "SG",
+    "MY"
+   ],
+   "hant_regions": [
+    "TW"
+   ],
+   "hans_scripts": [
+    "Hans"
+   ],
+   "hant_scripts": [
+    "Hant"
+   ],
+   "hant_unvalidated_regions": [
+    "HK",
+    "MO"
+   ]
+  },
+  "orthography": {
+   "de-CH": "ss_for_eszett",
+   "de-LI": "ss_for_eszett"
+  }
+ },
+ "countries": {
+  "_note": "Supporting evidence only. Country never selects a language and is never read from a name, nationality or email domain. Used to settle a verified generic tag (es, zh) and to explain a fallback. Salesforce holds only country fields (Account.BillingCountry, Account.HQ_Country__c, Contact.MailingCountry, Contact.Country__c): none is a language field.",
+  "multilingual": [
+   "BE",
+   "CH",
+   "LU",
+   "SG",
+   "HK",
+   "MO",
+   "CA"
+  ],
+  "iso": {
+   "BE": [
+    "nl",
+    "fr",
+    "de"
+   ],
+   "CH": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "LU": [
+    "fr",
+    "de",
+    "lb"
+   ],
+   "SG": [
+    "en",
+    "zh-Hans",
+    "ms",
+    "ta"
+   ],
+   "HK": [
+    "zh-Hant",
+    "en"
+   ],
+   "MO": [
+    "zh-Hant",
+    "pt",
+    "en"
+   ],
+   "TW": [
+    "zh-Hant"
+   ],
+   "CN": [
+    "zh-Hans"
+   ],
+   "FR": [
+    "fr"
+   ],
+   "ES": [
+    "es"
+   ],
+   "DE": [
+    "de"
+   ],
+   "AT": [
+    "de"
+   ],
+   "NL": [
+    "nl"
+   ],
+   "GB": [
+    "en"
+   ],
+   "IE": [
+    "en"
+   ],
+   "US": [
+    "en",
+    "es"
+   ],
+   "CA": [
+    "en",
+    "fr"
+   ],
+   "AU": [
+    "en"
+   ],
+   "NZ": [
+    "en"
+   ],
+   "IN": [
+    "en",
+    "hi"
+   ],
+   "MX": [
+    "es"
+   ],
+   "AR": [
+    "es"
+   ],
+   "CO": [
+    "es"
+   ],
+   "CL": [
+    "es"
+   ],
+   "PE": [
+    "es"
+   ],
+   "IT": [
+    "it"
+   ],
+   "PT": [
+    "pt"
+   ],
+   "BR": [
+    "pt"
+   ],
+   "JP": [
+    "ja"
+   ],
+   "KR": [
+    "ko"
+   ],
+   "VN": [
+    "vi"
+   ],
+   "MY": [
+    "ms",
+    "en",
+    "zh-Hans"
+   ]
+  },
+  "names": {
+   "belgium": "BE",
+   "switzerland": "CH",
+   "luxembourg": "LU",
+   "singapore": "SG",
+   "hong kong": "HK",
+   "hong kong sar": "HK",
+   "macau": "MO",
+   "macao": "MO",
+   "taiwan": "TW",
+   "china": "CN",
+   "mainland china": "CN",
+   "france": "FR",
+   "spain": "ES",
+   "germany": "DE",
+   "austria": "AT",
+   "netherlands": "NL",
+   "the netherlands": "NL",
+   "united kingdom": "GB",
+   "uk": "GB",
+   "united states": "US",
+   "usa": "US",
+   "ireland": "IE",
+   "canada": "CA",
+   "australia": "AU",
+   "new zealand": "NZ",
+   "india": "IN",
+   "mexico": "MX",
+   "argentina": "AR",
+   "colombia": "CO",
+   "chile": "CL",
+   "peru": "PE",
+   "italy": "IT",
+   "portugal": "PT",
+   "brazil": "BR",
+   "japan": "JP",
+   "south korea": "KR",
+   "vietnam": "VN",
+   "malaysia": "MY"
+  }
+ },
+ "selection": {
+  "_note": "Priority order. A rank is a reason, not a score: the first rank that yields a supported locale wins.",
+  "order": [
+   "explicit_preference",
+   "established_communication",
+   "verified_locale",
+   "country_supporting_evidence",
+   "english_fallback"
+  ],
+  "account_level": "All intended recipients must have a verified locale and agree. Otherwise English, unless an explicit preference or established account communication exists.",
+  "individual_level": "The individual's own explicit preference, then their established communication, then their verified locale.",
+  "language_change": "Allowed only for an explicit verified preference that is newer than the stored selection, or established communication that differs from a stored selection of lower rank. A change never restarts the journey, resets a counter or triggers an email."
+ },
+ "phase": {
+  "status": "Implementation Complete — Production Localization Pending",
+  "closed": "2026-12-05",
+  "production_dependencies": [
+   "Qualified linguistic review of each language pack (review.linguistic set to approved by a qualified reviewer)",
+   "Verified customer language preference from an authorized source (customer statement, thread language or contact locale)",
+   "A separate Hong Kong and Macau localization and review before zh-Hant-HK or zh-Hant-MO can be used"
+  ]
+ }
+}

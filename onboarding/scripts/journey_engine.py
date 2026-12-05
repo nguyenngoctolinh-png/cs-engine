@@ -161,10 +161,15 @@ def decide(ctx, a, sg, now, model, route_now, flags=None):
     return d
 
 # ---------- content continuity
-def barrier_code(items):
-    for x in items:
-        if x.get("w") == "Account Admin": return "admin_step_open"
-    return "action_not_started" if items else "none"
+def barrier_code(items, a=None, pk=None, model=None, confirmed=None):
+    """Observed incomplete action versus confirmed barrier (Linh, 4 Dec 2026). A missing step is only an observation: the data shows what is not in place, never why.
+    'confirmed:<s>' needs explicit evidence for that step in ctx['confirmed_barriers'] (a customer reply, a support case or a verified access or licence signal) and a barrier question in the model.
+    'observed_incomplete' = the carried step is verified missing; 'none_established' = status unknown. Both ask an open question and imply no cause."""
+    if not items: return "none"
+    s_ = items[0]["s"]; st = {r["step"]: r["now"] for r in (a or {}).get("rows", [])}
+    spec = ((model or {}).get("email", {}).get("journey", {}).get("steps", {}).get(pk or "", {}) or {}).get(s_, {})
+    if (confirmed or {}).get(s_) and spec.get("bq"): return "confirmed:%s" % s_
+    return "observed_incomplete" if st.get(s_) == "m" else "none_established"
 
 def milestone_base_steps(ctx, target):
     """Steps recommended by the milestone-level emails (initial, milestone, guidance) for this target; follow-ups carry one action only."""
@@ -192,22 +197,23 @@ def content_plan(ctx, a, rule, rt, model):
     keys = content_keys(rt, items) if items else set()
     extra = set()
     if typ == "FU1":
-        ctx["barrier"] = barrier_code(items)
+        ctx["barrier"] = barrier_code(items, a, mr.PROG[ctx["program"]], model, ctx.get("confirmed_barriers"))
         extra.add("enable:barrier:%s" % ctx["barrier"])
+        if items: extra.add("enable:ask:%s" % items[0]["s"])   # the discovery question is about this action: a different action is new content, the same action again is not
         if items and items[0].get("w") == "Account Admin": extra.add("enable:route_to_admin")
         extra.add("enable:reply_if_blocked")
         keys = {k for k in keys if k.startswith("step:") or k.startswith("video:")}   # one open action, no repeated reason or outcome text
     elif typ == "FU2":
-        nxt = None
-        pk = mr.PROG[ctx["program"]]
-        for s_, d in model[pk].items():
-            if d.get("milestone") == (target or 1) + 1 and not d.get("plan_only") and d.get("outcome"): nxt = s_; break
+        focus = items[0]["s"] if items else (open_[0]["s"] if open_ else None)   # the value most relevant to the carried action, never automatically the next milestone's (Linh, 4 Dec 2026)
         extra.add("question:expectation_individual" if ctx["family"] == "individual" else "question:expectation")
         if ctx["family"] == "individual": extra.add("question:intent_individual")   # FU2 also clarifies personal adoption intent; an individual gets no FU3 (OB-123)
-        if nxt: extra.add("outcome:%s" % nxt); extra.add("value:%s" % nxt)
+        if focus: extra.add("outcome:%s" % focus); extra.add("value:%s" % focus)
         keys = {k for k in keys if k.startswith("step:")}
     elif typ == "FU3":
-        extra.add("question:intent"); keys = set()
+        focus = ([x for x in open_ if x["s"] in prev_steps] or open_)[:1]
+        extra.add("question:intent")
+        if focus: extra.add("topic:%s" % focus[0]["s"])
+        keys = set()
     if typ in ("milestone", "milestone_guidance"):
         extra |= {"ack:%s" % x for x in acknowledged}   # recognising observed progress is new content for the customer
     keys |= extra

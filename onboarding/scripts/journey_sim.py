@@ -9,12 +9,16 @@ import copy, datetime, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import model_route as mr
 import journey_engine as je
+import followup_content as fc
+import localization as lz
 R = mr.R
 J_ = lambda *p: json.load(open(os.path.join(R, *p)))
 model = mr.load_model(); SS = J_("out", "latest", "stage_scan.json"); SC = J_("out", "latest", "step_check.json"); ACC = J_("data", "accounts.json")
 BD = {c["id"]: c for c in J_("data", "board_data.json")["cohort"]}
 LET = {"done": "d", "missing": "m", "unknown": "u"}; REV = {v: k for k, v in LET.items()}
 JM = model["email"]["journey"]
+LM = None   # localized model for rendering text only (set by build_journey_board for one locale); every rule, route and state still comes from the English model
+LOCALE = None   # locale record stored in the journey context
 RT_KEYS = ("c", "t", "pk", "habit", "reopened", "setup", "cur", "omit", "empty", "later", "reached", "sentence", "evcls", "insufficient")
 T0 = "2026-12-03T12:00"
 mt = lambda tpl, **k: tpl.format(**k)
@@ -55,6 +59,7 @@ class Sim:
         rt, sc = route_of(base); self.rt0 = personal(rt) if family == "individual" else rt
         self.ctx = je.new_context(base["id"], base["program"], base["lic"], model, self.rt0, sc["steps"], statuses_of(base), T0, "2026-12-02", synthetic=not base["real"], family=family)
         self.ctx["emails"][0]["baseline"]["indicators"] = {}
+        self.ctx["locale"] = lz.journey_locale(LOCALE or lz.select_locale({}))   # selected locale and its evidence travel with the journey (Linh, 4 Dec 2026); language never enters the engine rules
         e = self.ctx["emails"][0]; e["status"] = "sent"; e["ts_kind"] = "simulated"; self.ctx["counters"]["total_proactive"] = 1
         self.initial(rt)
     def prefill(self, n):
@@ -84,30 +89,31 @@ class Sim:
               "target": e["target_milestone"], "trigger": "New %s enters onboarding; the initial email is the %s." % ("individual seat" if self.family == "individual" else "account", "synthetic preview" if self.family == "individual" else "real baseline preview"),
               "previous": [], "expected": [], "observed": [], "assessment": "n/a (first email)", "remaining": [txt[s] for s in e["recommended_steps"]],
               "reason": "First proactive email: explains the milestone value and the first actions.", "expected_outcome": self.outcome(self.rt0, e["recommended_steps"]),
-              "rule": "-", "counters": dict(self.ctx["counters"]), "forecast": self.forecast(self.rt0), "rt": self.rt0, "render": self.jopts("initial", None, None, self.rt0, rt)}
+              "rule": "-", "counters": dict(self.ctx["counters"]), "locale": self.loc_view(), "forecast": self.forecast(self.rt0), "rt": self.rt0, "render": self.jopts("initial", None, None, self.rt0, rt)}
         self.events.append(ev)
-    def outcome(self, rt, steps):
+    def outcome(self, rt, steps, fu=False):
         o = []
         for x in rt["setup"] + rt["cur"]:
-            if x["s"] in steps: o.append(x.get("out") or x.get("cl"))
+            if x["s"] in steps: o.append(fc.step_outcome(model, mr.PROG[self.base["program"]], x) if fu else (x.get("out") or x.get("cl")))
         return [x for x in o if x]
     def mrec(self, k):
         return model["milestones"][mr.PROG[self.base["program"]]].get(str(k), {})
     def jopts(self, typ, plan, d, rt_view, rt_full):
         """Render options for the approved layout (see board_template.html emHTML). None for the real baseline email."""
+        JM = (LM or model)["email"]["journey"]; mdl = LM or model
         name = self.base["name"]; sub = JM["subjects"]; n = rt_view["t"]
         if self.family == "individual":
             # Personalised for a newly assigned individual: own first action only, no account setup, no account usage, no tiles (OB-105, OB-123, OB-128).
-            J = {"greeting": "Hi %s," % self.person, "subject": mt(sub["individual"] if typ == "initial" else sub[typ if typ in sub else "FU1"], account=name, n=n), "noTiles": True, "noBar": True, "t": n, "c": rt_view["c"], "show": "open", "pkk": mr.PROG[self.base["program"]],
-                 "pre": {x["s"]: model[mr.PROG[self.base["program"]]][x["s"]].get("prereq") for x in rt_view["setup"] + rt_view["cur"] if model[mr.PROG[self.base["program"]]][x["s"]].get("prereq")}}
+            J = {"greeting": mt(JM["individual_greeting"], name=self.person), "subject": mt(sub["individual"], account=name, n=n) if typ == "initial" else "", "noTiles": True, "noBar": True, "t": n, "c": rt_view["c"], "show": "open", "pkk": mr.PROG[self.base["program"]],
+                 "pre": {x["s"]: mdl[mr.PROG[self.base["program"]]][x["s"]].get("prereq") for x in rt_view["setup"] + rt_view["cur"] if mdl[mr.PROG[self.base["program"]]][x["s"]].get("prereq")}}
             if typ == "initial": J.update(lead=JM["individual_lead"], roadmap=True, slim=True, showVal=True, enable=["individual_account_note"])
             else:
-                J.update(plan_render(typ, plan, rt_view, self)); J.pop("subject_n", None)
-                if typ == "FU1": J.update(lead=JM["fu1_lead_individual"], enable=["enable_start", "individual_account_note"])
-                if typ == "FU2": J.update(question=["fu2_question_individual", "fu2_intent_individual"], subject=mt(sub["FU2"], account=name, n=n + 1))
+                J.update(plan_render(typ, plan, rt_view, self)); J["noTiles"] = True; J["noBar"] = True; J["greeting"] = mt(JM["individual_greeting"], name=self.person)
             return J
         if typ == "initial": return None
-        J = plan_render(typ, plan, rt_view, self); J["subject"] = mt(sub[typ], account=name, n=J.pop("subject_n", n)); J["noTiles"] = True; return J
+        J = plan_render(typ, plan, rt_view, self)
+        if typ in ("FU1", "FU2", "FU3"): return J   # follow-up content comes from followup_content.py: tiles and bar stay, the milestone card says CURRENT FOCUS
+        J["subject"] = mt(sub[typ], account=name, n=J.pop("subject_n", n)); J["noTiles"] = True; return J
     # ---- one simulated transition
     def tick(self, day, label, steps=None, proof=None, ind=None, events=None, timing=None, sg=None, wm=None, sufficient=True, note=""):
         self.day = day; now = self.now(day)
@@ -133,36 +139,38 @@ class Sim:
         if d["decision"] == "Send":
             e = je.apply_send(self.ctx, d, rt, model, st, now, snap["ind"])
             ev["n"] = len(self.ctx["emails"]); ev["plan"] = plan
-            ev["expected_outcome"] = self.outcome(rt_full, plan["open_steps_communicated"]) or ([self.mrec(plan["target_milestone"] + 1).get("value")] if plan["type"] == "FU2" else [])
+            ev["expected_outcome"] = self.outcome(rt_full, plan["open_steps_communicated"], fu=plan["type"].startswith("FU")) or ([self.mrec(plan["target_milestone"] + 1).get("value")] if plan["type"] == "FU2" else [])
             ev["render"] = self.jopts(plan["type"], plan, d, rt, rt_full); ev["rt"] = rt
         else: ev["rt"] = None
-        ev["counters"] = dict(self.ctx["counters"]); ev["closed"] = self.ctx["closed"]
+        ev["counters"] = dict(self.ctx["counters"]); ev["closed"] = self.ctx["closed"]; ev["locale"] = self.loc_view()
         ev["forecast"] = None if self.ctx["closed"] or d["decision"] in ("Suppress", "Pause") else self.forecast(rt)
         self.events.append(ev); return ev
+    def loc_view(self):
+        b = self.ctx["locale"]; return {k: b.get(k) for k in ("locale", "rule", "source", "evidence", "fallback_reason", "variant_note", "localization_version")}
+    def set_language(self, record, at=""):
+        """A verified language change (Linh, 4 Dec 2026): only the stored locale moves. No restart, no counter reset, no extra email."""
+        self.ctx["locale"], changed, why = lz.apply_language_change(self.ctx["locale"], record, at); return changed, why
     def rt_of_prev(self, prev):
         """Route used to word the previous email: rebuilt from its recorded statuses."""
         steps = {s: v for s, v in prev["baseline"]["statuses"].items() if v}
         return route_of(self.base, {s: v for s, v in steps.items() if v in ("d", "m", "u")}, {})[0]
     def record(self):
         e = [x for x in self.events if x["kind"] == "email"]
-        return {"id": self.sid, "title": self.title, "purpose": self.purpose, "family": self.family, "base": self.base["label"], "real_baseline": self.base["real"] and self.family != "individual",
+        return {"id": self.sid, "program": mr.PROG[self.base["program"]], "title": self.title, "purpose": self.purpose, "family": self.family, "base": self.base["label"], "real_baseline": self.base["real"] and self.family != "individual",
                 "licences": self.base["lic"], "deadline": self.ctx["deadline"], "events": self.events, "emails": len(e), "closed": self.ctx["closed"], "final_counters": self.ctx["counters"]}
 
 def plan_render(typ, plan, rt, sim):
     """Render options by email type. Instruction text stays in the model (email.journey); the engine only supplies which steps and keys."""
+    JM = (LM or model)["email"]["journey"]; mdl = LM or model
     n = plan["target_milestone"] if plan else rt["t"]; carry = plan["open_steps_communicated"] if plan else None; adm = plan and "enable:route_to_admin" in plan["content_keys"]
     if typ == "milestone": return {"lead": mt(JM["milestone_lead"], prev=n - 1, n=n), "show": "open", "t": rt["t"], "c": rt["c"]}
     if typ == "milestone_guidance":
         part = [r_ for r_ in (sim.last_rows or []) if r_["class"] == "partial"]
         lead = mt(JM["guidance_lead"], n=n) + ("" if not part else " " + mt(JM["partial_line"], v=sim.ind[part[0]["step"]]["v"], t=sim.ind[part[0]["step"]]["t"]))
         return {"lead": lead, "show": "ack", "acked": plan["acknowledged_progress"], "carry": carry, "slim": True}
-    if typ == "FU1": return {"lead": mt(JM["fu1_lead"], n=n), "show": "open", "carry": carry, "slim": True, "enable": ["enable_admin" if adm else "enable_start"]}
-    if typ == "FU2":
-        mm = sim.mrec(n + 1); nx = None
-        for s_, d_ in model[mr.PROG[sim.base["program"]]].items():
-            if "outcome:%s" % s_ in plan["content_keys"]: nx = d_.get("outcome")
-        return {"subject_n": n + 1, "lead": mt(JM["fu2_lead_individual" if sim.family == "individual" else "fu2_lead"], n=n + 1), "show": "open", "carry": carry, "slim": True, "next": {"n": n + 1, "name": mm.get("name", ""), "value": mm.get("value", ""), "out": nx}, "question": "fu2_question"}
-    if typ == "FU3": return {"lead": mt(JM["fu3_lead"], n=n), "hideRoute": True, "slim": True, "question": "fu3_question"}
+    if typ in ("FU1", "FU2", "FU3"):
+        em = sim.ctx["emails"]; prev = em[-2]["type"] if len(em) >= 2 else "initial"
+        return fc.build(typ, plan, rt, (LM or model), family=sim.family, prev_type=prev, account=sim.base["name"])
     raise ValueError(typ)
 
 # ---------- scenarios
@@ -203,7 +211,7 @@ def sc6():
     s.tick(28, "Week 5: milestone 1 verified", steps={"c": "d", "q": "d"}, proof={1: True})
     return s
 def sc7():
-    s = Sim("S7", "Individual onboarding", "A synthetic seat holder: initial, FU1 (barrier and enablement), FU2 (product value and personal intent). Never asked to decide for the organisation.", SYN_IND, family="individual", person="Sam")
+    s = Sim("S7", "Individual onboarding", "A synthetic seat holder: initial, FU1 (barrier and enablement), FU2 (value, expectation and personal intent; the journey ends at three emails). Never asked to decide for the organisation.", SYN_IND, family="individual", person="Sam")
     s.tick(8, "Week 2: nothing observable has changed"); s.tick(16, "Week 3: nothing observable has changed"); s.tick(24, "Week 4: three emails sent")
     return s
 def sc8():
@@ -232,7 +240,16 @@ def sc9():
     ev = s.tick(36, "Deadline reached with 2 of 6 emails sent", note="The deadline closes the journey before the email limit."); s0.events.append(dict(ev, group="Deadline"))
     s0.ctx["counters"] = dict(ev["counters"]); return s0
 
-def run_all(): return [f() for f in (sc1, sc2, sc3, sc4, sc5, sc6, sc7)] + [sc8(), sc9()]
+def sc_seq(sid, base, k, label):
+    """Complete discovery sequence for one program and milestone: the milestone is reached after the earlier ones are verified, then no progress (FU1, FU2, FU3). Linh, 4 Dec 2026."""
+    p = {"true_automation": "True Automation", "true_manual": "True Manual"}[mr.PROG[base["program"]]]
+    s = Sim(sid, "%s, milestone %d: initial, follow-ups 1 to 3" % (p, k), "Follow-up sequence for %s with milestone %d in focus: each email serves its own objective, with no progress observed." % (p, k), base)
+    d = 0
+    if k > 1: s.tick(8, "Week 2: milestone %d verified" % (k - 1), steps=all_done_for(s, k - 1), proof={j: True for j in range(1, k)}); d = 8
+    for i, w in enumerate(("FU1", "FU2", "FU3", "deadline")): s.tick(d + 7 * (i + 1), "Week %d: nothing observable has changed" % ((d + 7 * (i + 1)) // 7 + 1))
+    return s
+SEQ = [("S%d" % (10 + 4 * i + k - 1), b, k) for i, b in enumerate((SYN_TA, SYN_TM_C)) for k in (1, 2, 3, 4)]
+def run_all(): return [f() for f in (sc1, sc2, sc3, sc4, sc5, sc6, sc7)] + [sc8(), sc9()] + [sc_seq(i, b, k, "") for i, b, k in SEQ]
 if __name__ == "__main__":
     for sc in run_all():
         print(sc.sid, sc.title, "emails", sum(1 for e in sc.events if e["kind"] == "email"), [(e.get("email_type") or e.get("decision"), e["rule"], e["counters"]) for e in sc.events][:8])

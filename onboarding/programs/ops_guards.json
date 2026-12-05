@@ -1,0 +1,91 @@
+{
+ "_meta": {
+  "title": "Source-specific freshness policies for release guards (4 Dec 2026)",
+  "status": "Business policy of 4 Dec 2026 (Linh). Weekly usage and recommendation evidence: 7 days with a valid source watermark. Subscription, licence assignment and lifecycle: 24 hours. Recipient eligibility, replies, cases, holds, opt-out, bounce, entitlement and send history: revalidated before release. A source that cannot meet its requirement is reported as a dependency and blocks release; the guard is never weakened.",
+  "rule": "A guard passes only on positive evidence. Missing, stale or unreadable data is 'unknown' and blocks release.",
+  "times": "Four times are kept apart: source observation time (observed_at), ingestion time (ingested_at), source watermark (watermark: the data is complete up to this moment) and evaluation time (evaluated_at). A date without a time is read as the start of that day (the strictest reading)."
+ },
+ "languages_authorized": [
+  "en"
+ ],
+ "source_policies": {
+  "usage_evidence": {
+   "label": "Weekly product usage evidence",
+   "max_age_hours": 168,
+   "watermark_required": true
+  },
+  "recommendation_evidence": {
+   "label": "Recommendation evidence",
+   "max_age_hours": 168,
+   "watermark_required": true
+  },
+  "subscription": {
+   "label": "Subscription",
+   "max_age_hours": 24,
+   "watermark_required": false
+  },
+  "license_assignment": {
+   "label": "License assignment",
+   "max_age_hours": 24,
+   "watermark_required": false
+  },
+  "lifecycle": {
+   "label": "Account lifecycle",
+   "max_age_hours": 24,
+   "watermark_required": false,
+   "note": "No source watermark is published: age is read from the observation time. A watermark is used when the source gives one."
+  },
+  "recipient_eligibility": {
+   "label": "Recipient eligibility",
+   "revalidate": true
+  },
+  "reply": {
+   "label": "Human replies",
+   "revalidate": true
+  },
+  "case": {
+   "label": "Support cases",
+   "revalidate": true
+  },
+  "hold": {
+   "label": "Communication holds",
+   "revalidate": true
+  },
+  "suppression": {
+   "label": "Opt-out and bounce",
+   "revalidate": true
+  },
+  "entitlement": {
+   "label": "Feature entitlement",
+   "revalidate": true
+  },
+  "send_history": {
+   "label": "Send history",
+   "revalidate": true
+  }
+ },
+ "revalidation": {
+  "readiness_max_age_hours": 72,
+  "release_max_minutes": 30,
+  "rule": "Readiness accepts an observation up to 72 hours old (one weekly refresh cycle with margin; proposed) and marks it 'revalidate at release'. A release needs a check made within 30 minutes of the send."
+ },
+ "adopting": {
+  "deadline_days": 28,
+  "deadline_basis": "first confirmed Initial Email send",
+  "max_proactive_per_journey": 4,
+  "close_at_deadline": true,
+  "continue_monitoring_after_close": true,
+  "auto_reopen": false
+ },
+ "history": {
+  "counted_channels_confirmed": false,
+  "counted_channels": "Proactive Onboarding and Adopting email sent by Linh from the onboarding and amelia mailbox",
+  "excluded_channels_pending_confirmation": [
+   "Account Manager mail",
+   "Mandrill product and campaign mail",
+   "Support-tool replies"
+  ],
+  "lifetime_cap_window": "lifetime (no window is defined by the rules, so every earlier mail counts: the cautious reading)",
+  "note": "The cap guard stays unknown until Linh confirms that the counted channels are the only ones the caps apply to. Mail from other channels is not visible to any authorized source."
+ }
+}

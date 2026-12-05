@@ -29,7 +29,7 @@ h1,h2,h3{font-family:var(--display);margin:0;color:var(--fg);text-wrap:balance}
 p{margin:0}
 .app{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px;width:100%;margin:0;padding-block:12px}
 .app.slim{grid-template-columns:56px minmax(0,1fr)}
-.app.slim .rail .sub,.app.slim .nav small,.app.slim .rail h1,.app.slim .qf{display:none}
+.app.slim .rail .sub,.app.slim .nav small,.app.slim .rail h1{display:none}
 .app.slim .nav{justify-content:center;font-size:0}
 .app.slim .nav::before{content:attr(data-s);font-size:13px;font-weight:700}
 .tog{all:unset;cursor:pointer;align-self:flex-end;font:600 12px var(--text);color:var(--fg3);padding:2px 6px;border-radius:6px}
@@ -69,6 +69,7 @@ p{margin:0}
 .kpi.ns .v{color:var(--red-ink)} .kpi.op .v{color:var(--primary-ink)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .pill{display:inline-block;font:600 11.5px var(--text);padding:2px 9px;border-radius:999px;background:var(--muted);color:var(--fg2)}
+.etp{border:1px solid var(--border);border-left:6px solid var(--indigo-ink);border-radius:12px;padding:12px 14px;margin:12px 0;background:var(--surface)} .etp.et-initial{border-left-color:var(--primary)} .etp.et-FU2{border-left-color:var(--yellow-ink)} .etp.et-FU3{border-left-color:var(--red-ink,#b42318)} .eth{margin-bottom:10px}
 .pill.g{background:var(--primary-tint);color:var(--primary-ink)} .pill.y{background:var(--yellow-tint);color:var(--yellow-ink)} .pill.ct{background:#0f8461;color:#fff} .pill.i{background:var(--indigo-tint);color:var(--indigo-ink)} .pill.r{background:var(--red-tint);color:var(--red-ink)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13px}
@@ -136,7 +137,7 @@ thead th{background:var(--muted);color:var(--fg2);font:600 12px var(--text);whit
 .emd>header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border)}.emd>header h3{margin:0;font-size:15px}
 .emd .emx{all:unset;cursor:pointer;padding:6px 12px;border:1px solid var(--border);border-radius:8px;font:600 13px var(--text)}.emd .emx:focus-visible{outline:2px solid var(--primary)}
 #emb{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
-.eml{background:#fff;color:#1f2937;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;font:14px/1.5 var(--text)}
+.eml{background:#fff;color:#1f2937;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;font:14px/1.5 var(--text)}.eml{overflow-wrap:anywhere;word-break:normal;max-width:100%}.eml:lang(de-DE),.eml:lang(nl-NL){hyphens:auto}.eml:lang(zh-Hans),.eml:lang(zh-Hant){line-break:strict;font-family:var(--text),"PingFang SC","PingFang TC","Microsoft YaHei","Microsoft JhengHei","Noto Sans CJK SC","Noto Sans CJK TC",sans-serif}
 .eml .emh{background:#f3f4f6;padding:10px 16px;font-size:12.5px;color:#4b5563;display:grid;gap:2px}.eml .emh b{display:inline-block;width:54px;color:#6b7280}
 .emp{padding:16px 20px}.emp p{margin:0 0 10px}
 .emk{font:700 12px var(--text);letter-spacing:.04em;text-transform:uppercase;color:#4b5563;margin:14px 0 8px}
@@ -158,19 +159,13 @@ thead th{background:var(--muted);color:var(--fg2);font:600 12px var(--text);whit
     <p class="sub">Customer journey for all segments, one place</p>
     <button class="nav" data-s="Ov" data-v="overview">Overview <small class="live">live</small></button>
     <button class="nav" data-s="O" data-v="onboarding">Onboarding <small class="live">live</small></button>
-    <button class="nav" data-s="A" data-v="adopting">Adopting <small class="live">live</small></button>
+    <button class="nav" data-s="A" data-v="adopting">Adopting <small>next</small></button>
     <button class="nav" data-s="Op" data-v="operating">Operating <small>next</small></button>
     <div class="navdiv" role="separator"><span>Digital Customer Success</span></div>
     <button class="nav" data-s="R" data-v="renewal">Renewal <small>Q2 · Q3</small></button>
     <div class="navdiv" role="separator"><span>Reference</span></div>
     <button class="nav" data-s="F" data-v="features">Features <small class="live">new</small></button>
-    <button class="nav" data-s="L" data-v="lifecycle">Testing Lifecycle <small class="live">new</small></button>
-    <button class="nav" data-s="Si" data-v="situations">Situations <small class="live">new</small></button>
     <button class="nav" data-s="M" data-v="materials">Onboarding Materials <small class="live">new</small></button>
-    <div class="qf" id="qf" hidden role="group" aria-label="Renewal quarter">
-      <button class="qb" data-q="q2" aria-pressed="true">Q2</button>
-      <button class="qb" data-q="q3" aria-pressed="false">Q3</button>
-    </div>
   </nav>
 
   <main class="main" id="main">
@@ -260,7 +255,7 @@ thead th{background:var(--muted);color:var(--fg2);font:600 12px var(--text);whit
 
     <section id="v-adopting" hidden class="soon">
       <div class="card head"><h2>Adopting</h2><p>Watch product use, nudge by email or in-app, until weekly use reaches Operating.</p></div>
-      <div class="two cnd2" style="margin:14px 0 4px"><div class="cb in"><b>Adopting</b><dl class="cr"><div><dt>Licences assigned, as % of purchased licences</dt><dd>–</dd></div><div><dt>Licensed users with ≥ 15 actions in a Mon–Sun week, as % of purchased licences</dt><dd>10–50%</dd></div><div><dt>Weeks needed</dt><dd>1</dd></div></dl></div><div class="cb in"><b>Operating</b><dl class="cr"><div><dt>Licences assigned, as % of purchased licences</dt><dd>&gt; 50%</dd></div><div><dt>Licensed users with ≥ 15 actions in a Mon–Sun week, as % of purchased licences</dt><dd>&gt; 50%</dd></div><div><dt>Weeks needed</dt><dd>1</dd></div></dl></div></div><p class="note" style="margin:0">Adopting never drops once reached. 4 licences: 1 vs 3 users. 20 licences: 2 vs 11.</p>
+      <div class="cnd2" style="margin:14px 0 4px"><div class="cb in"><b>Adopting</b><dl class="cr"><div><dt>Licences assigned, as % of purchased licences</dt><dd>–</dd></div><div><dt>Licensed users with ≥ 15 actions in a Mon–Sun week, as % of purchased licences</dt><dd>10–50%</dd></div><div><dt>Weeks needed</dt><dd>1</dd></div></dl></div></div><p class="note" style="margin:0">Adopting never drops once reached. Example: 4 licences need 1 user. 20 licences need 2.</p>
       <div class="ovw" style="margin-top:14px" id="adw">
         <div class="card ovsq"><div class="l" data-sec="ad-count">Adopting accounts</div><div class="big mono"><span id="adn" style="font-size:inherit;color:inherit">0</span><span id="adt"> of __TP_N__</span></div><div class="sgt" role="img" id="adbar"><i style="width:0%"></i></div><p class="note" style="margin-top:8px" id="adnote"></p></div>
         <div class="card ovrc"><div class="l" data-sec="ad-seg">Adopting accounts by segment</div><div id="adseg"></div></div>
@@ -326,6 +321,11 @@ thead th{background:var(--muted);color:var(--fg2);font:600 12px var(--text);whit
         <div class="scroll"><table id="mst"><colgroup><col style="width:72px"><col style="width:150px"><col style="width:300px"><col style="width:420px"></colgroup><thead><tr><th>Week</th><th>Milestone</th><th>Done when</th><th>Videos</th></tr></thead><tbody></tbody></table></div>
       </div>
 
+      <div class="card" style="margin-top:14px" id="etc" hidden>
+        <h3 data-sec="ma-email-templates">Email Template</h3>
+        <p class="note" style="margin:2px 0 8px">The four emails of one Account journey, in the order they go out. Sample company and sample numbers: each real email uses the account's own data. At most 6 proactive emails per journey.</p>
+        <div id="etl"></div>
+      </div>
     </section>
     <section id="v-operating" hidden class="soon">
       <div class="card head"><h2 data-sec="op-placeholder">Operating</h2><p>Introduce new features per release and send monthly usage reports.</p></div>
@@ -333,6 +333,10 @@ thead th{background:var(--muted);color:var(--fg2);font:600 12px var(--text);whit
     </section>
 
     <section id="v-renewal" hidden>
+      <div class="qf" id="qf" role="group" aria-label="Renewal quarter" style="margin:0 0 10px">
+        <button class="qb" data-q="q2" aria-pressed="true">Q2</button>
+        <button class="qb" data-q="q3" aria-pressed="false">Q3</button>
+      </div>
       <div class="frame"><iframe id="rf" title="Renewal tracker" src="renewal-q2.html"></iframe></div>
     </section>
   </main>
@@ -349,7 +353,7 @@ window.V=function(a,f){return a.unk&&a.unk.indexOf(f)>=0?'unknown':a[f]};
 <script type="application/json" id="msinfo">__BLK_MSINFO__</script>
 <script>
 (function(){
-  var views=['overview','onboarding','adopting','operating','renewal','features','situations','lifecycle','materials'];
+  var views=['overview','onboarding','adopting','operating','renewal','features','materials'];
   var navs=document.querySelectorAll('.nav'), qbs=document.querySelectorAll('.qb');
   var qf=document.getElementById('qf'), rf=document.getElementById('rf');
   var state={v:'overview',q:'q2'};
@@ -362,7 +366,7 @@ window.V=function(a,f){return a.unk&&a.unk.indexOf(f)>=0?'unknown':a[f]};
   function render(){
     views.forEach(function(v){document.getElementById('v-'+v).hidden=(v!==state.v)});
     navs.forEach(function(b){b.getAttribute('data-v')===state.v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
-    qf.hidden=(state.v!=='renewal');
+    if(qf)qf.hidden=(state.v!=='renewal');
     qbs.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-q')===state.q))});
     if(state.v==='renewal'){var src='renewal-'+state.q+'.html';if(rf.getAttribute('src')!==src)rf.setAttribute('src',src)}
   }
@@ -428,7 +432,7 @@ window.OPT=function(o){if(!o||typeof o!=='object')return '';
   else if(a)h+='<div class="opt"><b>With AI:</b> <span class="note">'+e(a)+'</span></div>';
   return h?'<div class="optb">'+h+'</div>':''};
 </script>
-<script type="application/json" id="scdata">__BLK_SCDATA__</script><script type="application/json" id="profile">__BLK_PROFILE__</script><script type="application/json" id="cohort">__COHORT__</script>
+<script type="application/json" id="scdata">__BLK_SCDATA__</script><script type="application/json" id="profile">__BLK_PROFILE__</script><script type="application/json" id="emtpl">__EMAIL_TPL__</script><script type="application/json" id="cohort">__COHORT__</script>
 <div class="ov2" id="ov2" hidden></div>
 <aside class="dr2" id="dr2" hidden role="dialog" aria-modal="true" aria-label="Account detail"></aside>
 <script>
@@ -522,10 +526,12 @@ window.OPT=function(o){if(!o||typeof o!=='object')return '';
   function ems(a){return (AC.by&&AC.by[a.id])||[]}
   function dparse(d){var p=d.split('-');return Date.UTC(+p[0],p[1]-1,+p[2])}
   function emlast(a){var e=ems(a);return e.length?e[e.length-1]:null}
-  function emstate(a){if(!AC.connected)return '';var l=emlast(a);return !l?'none':(TODAY-dparse(l[0]))/864e5>=7?'old':'new'}
-  function emcell(a){if(!AC.connected)return '<span class="note">Log not connected</span>';var e=ems(a);if(!e.length)return '<span class="note">Not emailed yet</span>';
-    var l=e[e.length-1],ago=Math.floor((TODAY-dparse(l[0]))/864e5),tip=e.map(function(x){return (x[1]==='seat_plan'?'Seat plan':x[1])+' · '+fdt(dparse(x[0]))}).join('\n');
-    return '<div class="eml" title="'+esc(tip)+'"><span class="pill '+(l[1].charAt(0)==='M'?'g':'i')+'"><b>'+(l[1]==='seat_plan'?'Seat':l[1])+'</b> '+fdt(dparse(l[0]))+'</span><span class="note">'+(ago<=0?'today':ago+'d ago')+' · '+e.length+' sent</span></div>'}
+  function emstate(a){if(!AC.connected)return '';var l=emlast(a);if(!l)return (AC.complete||[]).indexOf(a.id)>=0?'none':'inc';return (TODAY-dparse(l[0]))/864e5>=7?'old':'new'}
+  function emsent(a){var t=emstate(a);return t==='new'||t==='old'}
+  function emlbl(k){return k==='seat_plan'?'Seat':k==='SENT'?'Sent':k}
+  function emcell(a){if(!AC.connected)return '<span class="note">Log not connected</span>';var e=ems(a);if(!e.length)return (AC.complete||[]).indexOf(a.id)>=0?'<span class="note">Not emailed yet</span>':'<span class="pill y" title="Mailbox searched up to '+esc(AC.mailbox_last?fdt(dparse(AC.mailbox_last)):'n/a')+'. Other sending channels and later dates are not covered, so this is not the same as not emailed.">History incomplete</span>';
+    var l=e[e.length-1],ago=Math.floor((TODAY-dparse(l[0]))/864e5),tip=e.map(function(x){return (x[1]==='SENT'?'Sent, type not determined':x[1]==='seat_plan'?'Seat plan':x[1])+' · '+fdt(dparse(x[0]))}).join('\n');
+    return '<div class="eml" title="'+esc(tip)+'"><span class="pill '+(l[1].charAt(0)==='M'?'g':'i')+'"><b>'+emlbl(l[1])+'</b> · '+fdt(dparse(l[0]))+'</span><span class="note">'+(ago<=0?'today':ago+'d ago')+' · '+e.length+' sent</span></div>'}
   function trk(a){var d=mdone(a),dn=cur(a)===4,fa=FA[a.id];if(!fa)return {st:dn?'done':'none',d:d,dn:dn,dw:dwk(a)};
     var p=fa.split('-'),s=Date.UTC(+p[0],p[1]-1,+p[2]),cw=Math.floor((TODAY-s)/864e5/7)+1,dw=dwk(a),dl=s+dw*7*864e5,od=dn?0:Math.max(0,Math.ceil((TODAY-dl)/864e5/7));
     return {st:dn?'done':od>0?'over':'on',s:s,cw:cw,dw:dw,dl:dl,od:od,d:d,dn:dn}}
@@ -536,7 +542,7 @@ window.OPT=function(o){if(!o||typeof o!=='object')return '';
       if(ms_){c='ok';l=(k<=4?'✓ M'+k:'✓')}else if(t.dn){c='fut';l=''}else if(!t.s){c='fut'}else if(k<t.cw)c='late';else if(k===t.cw)c='now';else c='fut';
       if(k===t.dw)l+=' ⚑';
       var sw=t.s?ems(a).filter(function(x){var w=Math.floor((dparse(x[0])-t.s)/864e5/7)+1;return w===k}):[];
-      o+='<td class="wc"><div class="tkcell '+c+(sw.length?' sent':'')+'" title="'+(t.s?'Week '+k+': '+fdt(t.s+(k-1)*7*864e5)+' to '+fdt(t.s+k*7*864e5-864e5):'No action date logged yet')+(sw.length?' · Sent: '+sw.map(function(x){return x[1]==='seat_plan'?'Seat plan':x[1]}).join(', '):'')+'">'+l+'</div></td>'}
+      o+='<td class="wc"><div class="tkcell '+c+(sw.length?' sent':'')+'" title="'+(t.s?'Week '+k+': '+fdt(t.s+(k-1)*7*864e5)+' to '+fdt(t.s+k*7*864e5-864e5):'No action date logged yet')+(sw.length?' · Sent: '+sw.map(function(x){return x[1]==='seat_plan'?'Seat plan':x[1]==='SENT'?'type not determined':x[1]}).join(', '):'')+'">'+l+'</div></td>'}
     return o}
   function tkst(t){return t.st==='none'?'<span class="pill">No action yet</span>':t.st==='done'?'<span class="pill g">All 4 done</span>':t.st==='over'?'<span class="pill r">Overdue '+t.od+(t.od===1?' week':' weeks')+'</span>':'<span class="pill i">Due '+fdt(t.dl)+'</span>'}
   function renderTk(){
@@ -550,18 +556,18 @@ window.OPT=function(o){if(!o||typeof o!=='object')return '';
      +'<details class="tkdd"><summary class="tkb" aria-pressed="'+onSel+'">'+(ONS.indexOf(tkg)>=0?'Onboarding: '+GL[tkg]:'Onboarding')+' <b>'+cG(tkg&&onSel&&tkg!=='ON'?tkg:'ON')+'</b> &#9662;</summary><div class="tkmenu"><button class="tkb" data-k="ON" aria-pressed="'+(tkg==='ON')+'">All onboarding <b>'+cG('ON')+'</b></button>'+ONS.map(function(k){return '<button class="tkb" data-k="'+k+'" aria-pressed="'+(tkg===k)+'">'+GL[k]+' <b>'+cG(k)+'</b></button>'}).join('')+'</div></details>'
      +'<button class="tkb" data-k="Re" aria-pressed="'+(tkg==='Re')+'">'+GL['Re']+' <b>'+cG('Re')+'</b></button>';
     document.getElementById('tkr').innerHTML='<span class="note" style="align-self:center;margin-right:4px">To reach Operating:</span><button class="tkb" data-r="0" aria-pressed="'+(!tkt_)+'">All <b>'+L.filter(function(x){return !tkg||x.a.sub===tkg}).length+'</b></button>'+[1,2,3].map(function(t){return '<button class="tkb" data-r="'+t+'" aria-pressed="'+(tkt_===t)+'"><span class="pr'+t+'"><span class="dot '+(t===1?'dG':t===2?'dY':'dR')+'"></span>'+TN[t]+'</span> <b>'+L.filter(function(x){return mt(x.a)&&tier(x.a)===t}).length+'</b></button>'}).join('');
-    var B0=L.filter(function(x){return mt(x.a)&&(!tkt_||tier(x.a)===tkt_)}),B=B0.filter(function(x){return !tke||emstate(x.a)===tke||(tke==='sent'&&emstate(x.a)&&emstate(x.a)!=='none')}),SN=[['','All'],['over','Overdue'],['on','On track'],['done','Done'],['none','No action yet']];
+    var B0=L.filter(function(x){return mt(x.a)&&(!tkt_||tier(x.a)===tkt_)}),B=B0.filter(function(x){return !tke||emstate(x.a)===tke||(tke==='sent'&&emsent(x.a))}),SN=[['','All'],['over','Overdue'],['on','On track'],['done','Done'],['none','No action yet']];
     if(document.getElementById('tks'))document.getElementById('tks').innerHTML=SN.map(function(s){var n=B.filter(function(x){return !s[0]||x.t.st===s[0]}).length;return '<button class="tkb" data-s="'+s[0]+'" aria-pressed="'+(tks===s[0])+'">'+s[1]+' <b>'+n+'</b></button>'}).join('');
     var R=B.filter(function(x){return !tks||x.t.st===tks}),ord={over:0,on:1,done:2,none:3};
     R.sort(function(x,y){return ord[x.t.st]-ord[y.t.st]||(x.t.st==='over'?y.t.od-x.t.od:x.t.st==='on'?x.t.dl-y.t.dl:y.a.s-x.a.s)});
-    var EB=document.getElementById('tke'),EN=[['','All'],['none','Not emailed yet'],['sent','Emailed'],['old','Last email 7+ days ago']];
-    EB.hidden=!AC.connected;if(AC.connected)EB.innerHTML='<span class="note" style="align-self:center;margin-right:4px">Emails:</span>'+EN.map(function(s){var n=B0.filter(function(x){return !s[0]||(s[0]==='sent'?(emstate(x.a)&&emstate(x.a)!=='none'):emstate(x.a)===s[0])}).length;return '<button class="tkb" data-e="'+s[0]+'" aria-pressed="'+(tke===s[0])+'">'+s[1]+' <b>'+n+'</b></button>'}).join('');
+    var EB=document.getElementById('tke'),EN=[['','All'],['none','Not emailed yet'],['sent','Emailed'],['inc','History incomplete'],['old','Last email 7+ days ago']];
+    EB.hidden=!AC.connected;if(AC.connected)EB.innerHTML='<span class="note" style="align-self:center;margin-right:4px">Emails:</span>'+EN.map(function(s){var n=B0.filter(function(x){return !s[0]||(s[0]==='sent'?(emsent(x.a)):emstate(x.a)===s[0])}).length;return '<button class="tkb" data-e="'+s[0]+'"'+(s[0]==='old'?' title="Timing only. It does not mean the account is eligible for another email."':'')+' aria-pressed="'+(tke===s[0])+'">'+s[1]+' <b>'+n+'</b></button>'}).join('');
     var wi=L.filter(function(x){return x.t.s}),ov=L.filter(function(x){return x.t.st==='over'}).length,on=L.filter(function(x){return x.t.st==='on'}).length,dn=0;
     var nsT=0;L.forEach(function(x){if(x.a.sub==='New License Assignment'&&NS[x.a.id])nsT+=NS[x.a.id][0]});
     document.getElementById('tksum').textContent=(tkg==='New License Assignment'?'New License Assignment group: '+nsT+' users got a licence in '+L.length+' accounts. ':tkg==='License Reassignment'?'License Reassignment group: '+L.length+' accounts moved a seat to a new person in the last 28 days. ':'')+wi.length+' of '+L.length+' accounts have had a first action: '+ov+' overdue, '+on+' on track, '+L.filter(function(x){return x.t.st==='done'}).length+' done. '+(L.length-wi.length)+' have no logged action, so no clock yet ('+L.filter(function(x){return !x.t.s&&x.t.st==='done'}).length+' of them are already done).';
     (function(e){e.setAttribute('data-total',L.length);e.setAttribute('data-done',L.filter(function(x){return x.t.st==='done'}).length)})(document.getElementById('tksum'));
     var pages=Math.max(1,Math.ceil(R.length/10));if(tkpg>=pages)tkpg=pages-1;var S=R.slice(tkpg*10,tkpg*10+10);
-    document.getElementById('tkt').innerHTML='<thead><tr><th>Account</th><th>Group</th><th class="r">Licences</th><th>New seats added</th><th>Easy, Medium or Hard</th><th>First action</th><th>Emails sent</th><th>Deadline</th>'+[1,2,3,4,5,6].map(function(k){return '<th class="ctr">W'+k+'<div class="note">'+(k<=4?'M'+k:'buffer')+'</div></th>'}).join('')+'<th>Status</th><th>Email content</th></tr></thead><tbody>'+S.map(function(x,i){var a=x.a,t=x.t;return '<tr data-i="'+(tkpg*10+i)+'"><td class="wrap"><b>'+esc(a.n)+'</b>'+astar(a)+(a.hd?' <span class="pill y">Email on hold</span>':'')+'<div class="note">ID '+a.id+'</div></td><td>'+esc(GL[a.sub])+'</td><td class="r mono">'+a.s+'</td><td class="mono">'+(NS[a.id]&&a.sub==='New License Assignment'?'<b>+'+NS[a.id][0]+'</b> <span class="note">from '+fdt(Date.UTC.apply(null,[+NS[a.id][1].slice(0,4),+NS[a.id][1].slice(5,7)-1,+NS[a.id][1].slice(8)]))+'</span>':'–')+'</td><td class="wrap" style="min-width:150px">'+pri(a)+'<div class="note">'+esc(needTxt(a))+'</div></td><td class="mono">'+(t.s?fdt(t.s):'–')+'</td><td class="wrap" style="min-width:150px">'+emcell(a)+'</td><td class="mono">'+(t.s?fdt(t.dl)+' <span class="note">'+t.dw+' wks</span>':t.dw+' wks')+'</td>'+tkcells(a,t)+'<td>'+tkst(t)+'</td><td class="wrap" style="min-width:300px">'+(window.TKEM?window.TKEM(a):'')+'</td></tr>'}).join('')+'</tbody>';
+    document.getElementById('tkt').innerHTML='<thead><tr><th>Account</th><th>Group</th><th class="r">Licences</th><th>Easy, Medium or Hard</th><th>First action</th><th>Emails sent</th><th>Deadline</th>'+[1,2,3,4,5,6].map(function(k){return '<th class="ctr">W'+k+'<div class="note">'+(k<=4?'M'+k:'buffer')+'</div></th>'}).join('')+'<th>Status</th><th>Email content</th></tr></thead><tbody>'+S.map(function(x,i){var a=x.a,t=x.t;return '<tr data-i="'+(tkpg*10+i)+'"><td class="wrap"><b>'+esc(a.n)+'</b>'+astar(a)+(a.hd?' <span class="pill y">Email on hold</span>':'')+'<div class="note">ID '+a.id+'</div></td><td>'+esc(GL[a.sub])+'</td><td class="r mono">'+a.s+'</td><td class="wrap" style="min-width:150px">'+pri(a)+'<div class="note">'+esc(needTxt(a))+'</div></td><td class="mono">'+(t.s?fdt(t.s):'–')+'</td><td class="wrap" style="min-width:150px">'+emcell(a)+'</td><td class="mono">'+(t.s?fdt(t.dl)+' <span class="note">'+t.dw+' wks</span>':t.dw+' wks')+'</td>'+tkcells(a,t)+'<td>'+tkst(t)+'</td><td class="wrap" style="min-width:300px">'+(window.TKEM?window.TKEM(a):'')+'</td></tr>'}).join('')+'</tbody>';
     document.getElementById('tkinfo').textContent='Rows '+(R.length?tkpg*10+1:0)+'–'+Math.min(R.length,tkpg*10+10)+' of '+R.length+(window.READYSUM?' · '+window.READYSUM(L.map(function(x){return x.a})):'');
     document.getElementById('tkp').disabled=tkpg===0;document.getElementById('tkn').disabled=tkpg>=pages-1;
     TKR=R}
@@ -714,7 +720,7 @@ window.THEN=function(a){var sx=window.SCDATA&&window.SCDATA[a.id];if(!sx||sx.unk
   function pl(i,a){return '<span class="pill i">M'+(i+1)+'</span> '+esc(MN[a.pk][i])}
   function vTitle(id){return (MSI.videos||{})[id]||'video'}
   function oneStep(a,sx){return (a.pk==='True Automation'||a.pk==='True Manual')&&sx&&!sx.unknown&&sx.do&&sx.opt&&typeof sx.opt==='object'}
-  function emOpts(o,note){var L=function(id){return '<a href="'+esc(VURL(id))+'" target="_blank" rel="noopener">'+esc(vTitle(id))+'</a>'},w=o.without_ai,a=o.with_ai,h='';
+  function emOpts(o,note){var L=function(id){return '<a href="'+esc(VURL(id))+'" target="_blank" rel="noopener">'+esc(vTitle(id))+'</a>'+(((MSI.email||{}).video_lang_note)?' <span class="note">('+esc(MSI.email.video_lang_note)+')</span>':'')},w=o.without_ai,a=o.with_ai,h='';
     var noai=(MSI.email||{}).ai_in_email===false;
     if(w&&w.video)h+='<div class="emv">'+(noai?'':'<b>Without AI:</b> ')+L(w.video)+'</div>';
     if(noai)return h;
@@ -745,9 +751,9 @@ window.THEN=function(a){var sx=window.SCDATA&&window.SCDATA[a.id];if(!sx||sx.unk
     var M=(MSI.m||{})[pk]||{},nm=function(n){return (M[n]||{}).name||''},pr=function(n){return (M[n]||{}).product||''};
     var c=R.c,t=R.t,allDone=t>4,all=R.setup.concat(R.cur),fm=all.filter(function(x){return !x.done})[0],adm=!!(fm&&fm.w);
     var T=E.tiles||{},tiles='<div class="emt">'+((a.ks&&pk==='True Automation'&&typeof a.su==='number')?'<div class="emtl"><span>'+esc(T.studio.label)+'</span><b>'+V(a,'su')+'</b><i>'+esc(a.su===1?T.studio.one:T.studio.many)+'</i></div>':'')+((typeof a.l14==='number'&&typeof a.lic==='number')?'<div class="emtl"><span>'+esc(T.tp.label)+'</span><b>'+a.l14+'</b><i>'+esc(mtpl(T.tp.cap,{lic:a.lic,users:a.lic===1?T.tp.user_one:T.tp.user_many}))+'</i></div>':'')+'</div>';
-    var bar='<div class="emb4">'+[1,2,3,4].map(function(n){var st=n<=c?'dn':n===t?'now':n===t+1?'nx':'lt';return '<div class="emc '+st+'"><small>'+esc(E.bar_states[st])+'</small><b>'+esc(mtpl(E.milestone_label,{n:n}))+'</b><span>'+esc(nm(n))+'</span>'+'</div>'}).join('')+'</div>';
+    var bar='<div class="emb4">'+[1,2,3,4].map(function(n){var st=n<=c?'dn':n===t?'now':n===t+1?'nx':'lt';return '<div class="emc '+st+'"><small>'+esc((J&&J.focus&&st==='now'&&(E.journey||{}).fu)?E.journey.fu.focus_label:E.bar_states[st])+'</small><b>'+esc(mtpl(E.milestone_label,{n:n}))+'</b><span>'+esc(nm(n))+'</span>'+'</div>'}).join('')+'</div>';
     var hk=(((E.hook||{})[pk]||[])[Math.min(c,4)]||[]).filter(function(h){return typeof a[h[0]]==='number'&&a[h[0]]>0})[0],hook=hk?'<div class="emhk"><b>'+a[hk[0]]+'</b><span>'+esc(a[hk[0]]===1?hk[2]:hk[1])+'</span></div>':'';
-    var n=0,aiNote=false,row=function(x){if(x.done)return '<li class="rtd">✓ '+esc(x.dt)+'</li>';n++;return '<li class="rtm"><b>'+n+'.</b> '+esc(x.t)+(x.w?' <span class="note">('+esc(x.w)+')</span>':'')+(x.p&&x.p!==pr(t)?' <span class="note">· in '+esc(x.p)+'</span>':'')+(x.val&&!(J&&J.slim&&!J.showVal)?'<div class="emw">'+esc(x.val)+'</div>':'')+(x.out?'<div class="emw"><b>'+esc(E.outcome_label)+'</b> '+esc(x.out)+'</div>':(J&&J.slim&&x.cl?'<div class="emw"><b>'+esc(E.outcome_label)+'</b> '+esc(x.cl)+'.</div>':''))+((x.pre||(J&&J.pre&&J.pre[x.s]))?'<div class="emw"><b>'+esc(E.prereq_label)+'</b> '+esc(x.pre||J.pre[x.s])+'</div>':'')+'<div>'+emOpts({without_ai:{video:x.v},with_ai:x.ai||null},(x.ai&&x.ai.length&&!aiNote)?(aiNote=true,true):false)+(x.d?'<div class="emv"><b>'+esc(E.docs_label)+'</b> <a href="'+qa(x.d)+'" target="_blank" rel="noopener">'+esc(E.docs_link)+'</a></div>':'')+(x.l?'<div class="emv"><b>'+esc(E.link_prefix)+'</b> <a href="'+qa(x.l)+'" target="_blank" rel="noopener">'+esc(E.link_label)+'</a></div>':'')+'</div></li>'};
+    var n=0,aiNote=false,row=function(x){if(x.done)return '<li class="rtd">✓ '+esc(x.dt)+'</li>';n++;var xo=(J&&J.noOut)?'':((J&&J.out&&J.out[x.s])||x.out);return '<li class="rtm"><b>'+n+'.</b> '+esc(x.t)+(x.w?' <span class="note">('+esc(x.w)+')</span>':'')+(x.p&&x.p!==pr(t)?' <span class="note">· '+esc(((E.journey||{}).in_product)||'in')+' '+esc(x.p)+'</span>':'')+(x.val&&!(J&&J.slim&&!J.showVal)?'<div class="emw">'+esc(x.val)+'</div>':'')+(xo?'<div class="emw"><b>'+esc(E.outcome_label)+'</b> '+esc(xo)+'</div>':(J&&J.slim&&!J.noOut&&x.cl?'<div class="emw"><b>'+esc(E.outcome_label)+'</b> '+esc(x.cl)+'.</div>':''))+((x.pre||(J&&J.pre&&J.pre[x.s]))?'<div class="emw"><b>'+esc(E.prereq_label)+'</b> '+esc(x.pre||J.pre[x.s])+'</div>':'')+'<div>'+emOpts({without_ai:{video:x.v},with_ai:x.ai||null},(x.ai&&x.ai.length&&!aiNote)?(aiNote=true,true):false)+(x.d?'<div class="emv"><b>'+esc(E.docs_label)+'</b> <a href="'+qa(x.d)+'" target="_blank" rel="noopener">'+esc(E.docs_link)+'</a></div>':'')+(x.l?'<div class="emv"><b>'+esc(E.link_prefix)+'</b> <a href="'+qa(x.l)+'" target="_blank" rel="noopener">'+esc(E.link_label)+'</a></div>':'')+'</div></li>'};
     var ul=function(items){return '<ol class="ems" style="list-style:none;padding-left:0">'+items.map(row).join('')+'</ol>'};
     var JE=E.journey||{},rt='';
     var keep=function(x){return !J||(J.show==='open'?!x.done&&(!J.carry||J.carry.indexOf(x.s)>=0):J.show==='ack'?(x.done&&(J.acked||[]).indexOf(x.s)>=0)||(!x.done&&(!J.carry||J.carry.indexOf(x.s)>=0)):true)};
@@ -761,18 +767,31 @@ window.THEN=function(a){var sx=window.SCDATA&&window.SCDATA[a.id];if(!sx||sx.unk
       if(allDone)rt+='<p class="emr">'+esc(E.all_done)+'</p>';
       else rt+=chead+(((M[t]||{}).value)?'<p class="emmv">'+esc(M[t].value)+'</p>':'')+'<p class="emr">'+esc(R.sentence)+'</p>'+(R.habit?'<p class="emr"><b>'+esc(mtpl(E.habit_progress,{n:R.habit.n,min:R.habit.min}))+'</b></p>':'')+ul(sel(R.cur));
     }
+    if(J&&J.blocks){n=0;aiNote=false;rt=J.blocks.map(function(b){
+      if(b.k==='p')return '<p class="emr">'+(b.b?'<b>'+esc(b.b)+'</b> ':'')+esc(b.t)+'</p>';
+      if(b.k==='h')return '<div class="emk">'+esc(b.t)+'</div>';
+      if(b.k==='rows'){var its=all.filter(function(x){return b.ids.indexOf(x.s)>=0&&!x.done});return its.length?ul(its):''}
+      if(b.k==='q')return '<p class="emr emq"><b>'+esc(b.t)+'</b></p>';
+      if(b.k==='demo')return '<p class="emr"><b>'+esc(b.b)+'</b> <a href="https://www.youtube.com/watch?v='+qa(b.v)+'" target="_blank" rel="noopener">'+esc(b.t)+'</a></p>';
+      return ''}).join('')}
     if(J&&J.next){var nx=J.next;rt+='<div class="emk">'+esc(mtpl(JE.fu2_heading,{n:nx.n,name:nx.name}))+'</div>'+(nx.value?'<p class="emmv">'+esc(nx.value)+'</p>':'')+(nx.out?'<p class="emr"><b>'+esc(E.outcome_label)+'</b> '+esc(nx.out)+'</p>':'')}
     if(J&&J.enable)rt+=J.enable.map(function(k){return '<p class="emr">'+esc(JE[k])+'</p>'}).join('');
     if(J&&J.question)[].concat(J.question).forEach(function(q){rt+='<p class="emr emq"><b>'+esc(JE[q])+'</b></p>'});
     var dr=JSON.stringify({c:c,t:t,ids:all.map(function(x){return x.s}),sentence:R.sentence});
     var names=pkgNames(a.sku),subj=allDone?mtpl(E.subject_done,{account:a.n}):mtpl(E.subject,{account:a.n,n:t});if(J&&J.subject)subj=J.subject;
-    var mail='<div class="eml"><div class="emh"><div><b>From</b> onboarding@katalon.com</div><div><b>To</b> '+esc(adm?E.to_admin:E.to_user)+'</div><div><b>CC</b> Account Manager, thanh.nguyen@katalon.com</div><div><b>Subject</b> '+esc(subj)+'</div></div>'
+    var mail='<div class="eml"'+((E.lang&&E.lang!=='en')?' lang="'+esc(E.lang)+'"':'')+'><div class="emh"><div><b>From</b> onboarding@katalon.com</div><div><b>To</b> '+esc(adm?E.to_admin:E.to_user)+'</div><div><b>CC</b> '+esc(E.cc_preview||'Account Manager, thanh.nguyen@katalon.com')+'</div><div><b>Subject</b> '+esc(subj)+'</div></div>'
      +'<div class="emp" data-route="'+qa(dr)+'"><p>'+esc(J&&J.greeting?J.greeting:mtpl(E.greeting,{account:a.n}))+'</p><p>'+esc(J?J.lead:[].concat(E.intro).join(' '))+'</p>'+(!J&&names?'<p>'+esc(mtpl(E.package_line,{names:names}))+'</p>':'')
-     +(J&&J.noTiles?'':'<div class="emk">'+esc(E.tiles_heading)+'</div>'+tiles)+(J&&J.roadmap?jroad(J,M,E,JE):(J&&J.noBar?'':'<div class="emk">'+esc(mtpl(E.head,{c:c}))+'</div>'+bar))+(J&&J.noTiles?'':hook)+rt
-     +'<p>'+esc(E.closing)+'</p><p>'+E.signature.map(esc).join('<br>')+'</p></div></div>';
+     +(J&&J.noTiles||tiles.indexOf('emtl')<0?'':'<div class="emk">'+esc(E.tiles_heading)+'</div>'+tiles)+(J&&J.roadmap?jroad(J,M,E,JE):(J&&J.noBar?'':'<div class="emk">'+esc(mtpl(E.head,{c:c}))+'</div>'+bar))+(J&&J.noTiles?'':hook)+rt
+     +(J&&J.noClose?'':'<p>'+esc(E.closing)+'</p>')+'<p>'+E.signature.map(esc).join('<br>')+'</p></div></div>';
     var ev='<details class="eme"><summary>Evidence and checks (internal, not in the email)</summary><dl class="kv"><dt>Milestone proof</dt><dd class="mono">'+(a.m||[]).map(function(v,i){return 'M'+(i+1)+' '+(v===true?'yes':v===false?'no':'unknown')}).join(' · ')+(R.reopened?' · milestone 2 reopened: Studio owned and True Platform results are manual or none':'')+'</dd><dt>Checklist</dt><dd class="mono">'+all.map(function(x){return x.s+(x.done?' done':' missing')}).join(' · ')+(R.omit.length?' · not measurable, left out: '+R.omit.join(', '):'')+(R.empty?' · nothing measurable in this milestone, steps shown as to do':'')+'</dd><dt>Numbers in the email</dt><dd class="mono">Studio users '+V(a,'su')+' (28 days) · TP signed in '+V(a,'l14')+' of '+V(a,'lic')+' (14 days) · Studio suite runs '+V(a,'sx')+' · TP runs '+V(a,'tx')+' · uploaded runs '+(a.tup==null?'unknown':a.tup)+' (28 days to __ACT_TO_SHORT__)</dd><dt>Source</dt><dd>Gold weekly usage, __ASOF__; Done-when proof stage_scan m1 to m4; step_check; programs/model.json; Salesforce cases, __CASES_TO__</dd><dt>Before sending</dt><dd>Read the thread, use the first name of the most active licensed user, check opt-out and bounces'+(a.tc||a.t5?'. TestCloud is not shown until the admin page confirms the type':'')+'. Linh sends it herself.</dd></dl></details>';
     return {title:a.n+' · ID '+a.id,html:mail+ev}}
-  function jroad(J,M,E,JE){var t=J.t,c=J.c;return '<div class="emk">'+esc(JE.individual_roadmap_heading)+'</div><ol class="ems" style="list-style:none;padding-left:0">'+[1,2,3,4].map(function(n){var m=M[n]||{};return '<li class="'+(n<=c?'rtd':'rtm')+'">'+(n<=c?'✓ ':'')+'<b>'+esc(mtpl(E.milestone_label,{n:n}))+'</b> · '+esc((((JE.individual_roadmap||{})[J.pkk]||[])[n-1])||m.name||'')+(n===t?' <span class="note">(your next)</span>':'')+'</li>'}).join('')+'</ol>'+(J.tile?'<div class="emt"><div class="emtl"><span>'+esc(JE.individual_tile.label)+'</span><b>'+J.tile+'</b><i>'+esc(JE.individual_tile.unit)+'</i></div></div>':'')+'<p class="note">'+esc(JE.individual_missing)+'</p>'}
+  function jroad(J,M,E,JE){var t=J.t,c=J.c;return '<div class="emk">'+esc(JE.individual_roadmap_heading)+'</div><ol class="ems" style="list-style:none;padding-left:0">'+[1,2,3,4].map(function(n){var m=M[n]||{};return '<li class="'+(n<=c?'rtd':'rtm')+'">'+(n<=c?'✓ ':'')+'<b>'+esc(mtpl(E.milestone_label,{n:n}))+'</b> · '+esc((((JE.individual_roadmap||{})[J.pkk]||[])[n-1])||m.name||'')+(n===t?' <span class="note">'+esc(JE.individual_next||'(your next)')+'</span>':'')+'</li>'}).join('')+'</ol>'+(J.tile?'<div class="emt"><div class="emtl"><span>'+esc(JE.individual_tile.label)+'</span><b>'+J.tile+'</b><i>'+esc(JE.individual_tile.unit)+'</i></div></div>':'')+'<p class="note">'+esc(JE.individual_missing)+'</p>'}
+  (function(){var el=document.getElementById('emtpl'),T=[];try{T=JSON.parse(el.textContent||'[]')}catch(x){}
+    var card=document.getElementById('etc'),box=document.getElementById('etl');if(!card||!box||!T.length)return;
+    var cls={initial:'g',FU1:'i',FU2:'y',FU3:'r'};
+    box.innerHTML=T.map(function(t,i){var r=emHTML(t.a,t.J),d=document.createElement('div');d.innerHTML=r.html;var m=d.querySelector('.eml');
+      return '<div class="etp et-'+esc(t.key)+'"><div class="eth"><span class="pill '+(cls[t.key]||'i')+'">'+(i+1)+' of '+T.length+'</span> <b>'+esc(t.title)+'</b><div class="note">'+esc(t.when)+'</div></div>'+(m?m.outerHTML:'')+'</div>'}).join('');
+    card.hidden=false})();
   window.EMJ=function(id,J){var a=D.filter(function(x){return x.id===id})[0];if(!a)return null;return emHTML(a,J)}
   window.HOLDNOTE=function(a){var h=String(a.hd||''),t=[];
     if(/licence mismatch/.test(h))t.push('Licence mismatch: the SKU lists Katalon Studio Enterprise but the warehouse shows no live Studio licence. Linh confirms the licence on the admin page first.');
@@ -822,6 +841,7 @@ window.THEN=function(a){var sx=window.SCDATA&&window.SCDATA[a.id];if(!sx||sx.unk
 </script>
 
 <script type="application/json" id="adopt12">__BLK_ADOPT12__</script>
+<script type="application/json" id="adv">__BLK_ADV__</script>
 <script>
 (function(){
   var D=JSON.parse(document.getElementById('cohort').textContent),X=JSON.parse(document.getElementById('adopt12').textContent),FC=X.catalog,AD=X.acc;
@@ -923,6 +943,39 @@ window.THEN=function(a){var sx=window.SCDATA&&window.SCDATA[a.id];if(!sx||sx.unk
     var pr=['AI Failure Analysis','StudioAssist Create Test Case','StudioAssist Create Test Suite','HTML Report','Email Report','DDT Execution'].filter(function(f){return P.n.indexOf(f)>=0}).slice(0,3);
     return '<div><h3 style="font-size:14px;margin-bottom:6px">Katalon Studio features</h3><p class="note">Primary and Secondary features, from Studio events in the last 12 weeks.</p>'+(pr.length?'<div class="cb in" style="margin-top:8px"><b>Introduce next</b><p class="note" style="margin-top:4px">'+esc(pr.join(', '))+'. Primary features not used yet.</p></div>':'')+blk('Primary',P)+blk('Secondary',S)+'</div>';
   }
+
+  /* Product Adoption Advisor (shadow): facts, hypotheses and unknowns stay visibly apart */
+  var ADV=(function(){try{return JSON.parse(document.getElementById('adv').textContent)}catch(e){return {acc:{},know:{},portfolio:null,meta:{}}}})();
+  function advLines(L,lab,col,it){return (L&&L.length)?'<div style="margin:6px 0 2px"><span class="note" style="font-weight:700;color:'+col+'">'+lab+'</span></div>'+L.map(function(x){return '<div style="border-left:3px solid '+col+';padding:2px 8px;margin:2px 0;font-size:13px'+(it?';font-style:italic':'')+'">'+esc(x)+'</div>'}).join(''):''}
+  function advBlock(a){
+    var r=ADV.acc&&ADV.acc[a.id];if(!r)return '';
+    var s=r.selected,ex=r.existing_recommendation||{},h='<div style="margin-top:14px"><h3 style="font-size:14px;margin-bottom:4px">Product Adoption Advisor <span class="note">(shadow, nothing sent)</span></h3>';
+    h+='<p class="note" style="margin:0 0 6px">Gap: <b>'+({MEMBER_GAP:'Member gap',ACTIVITY_GAP:'Activity gap',BOTH_MISSING:'Both missing',INSUFFICIENT:'Insufficient evidence'}[r.gap_type]||r.gap_type)+'</b>. Outcome: <b>'+esc(r.outcome)+'</b>. Workflow: '+esc(r.workflow||'not matched')+'</p>';
+    h+=advLines(r.facts,'Confirmed facts','#067647')+advLines(r.inferred_opportunities,'Evidence-supported interpretations','#175cd3')+advLines(r.hypotheses,'Hypotheses','#b54708')+advLines(r.unknowns,'Unknowns','#667085',true);
+    if(r.confirmed_needs_note)h+='<div class="note" style="margin:6px 0">'+esc(r.confirmed_needs_note)+'</div>';
+    if(r.member_factors&&r.member_factors.length)h+=advLines(r.member_factors,'Member gap factors','#067647');
+    if(r.participation){var pt=r.participation;h+='<div class="cb in" style="margin-top:8px"><b>Participation intervention first: '+esc(pt.title||pt.primary||'')+'</b> <span class="note">'+esc(pt.primary||'')+(pt.admin_only?' · admin action':'')+'</span><div style="margin-top:4px">'+esc(pt.expected_behavior||'')+'</div>'+((pt.evidence&&pt.evidence.length)?'<div class="note" style="margin-top:4px">Evidence: '+pt.evidence.map(esc).join('; ')+'</div>':'')+(pt.feature_role?'<div class="note">Feature recommendation: '+esc(pt.feature_role)+'</div>':'')+(pt.first_task?'<div class="note" style="margin-top:4px"><b>First action in the Initial Email:</b> '+esc(String(pt.first_task.key).replace(/_/g,' '))+' for '+esc(pt.first_task.audience||'')+'. '+esc(pt.first_task.evidence||'')+'</div>':'<div class="note" style="margin-top:4px"><b>No concrete first action is supported:</b> the email is held.</div>')+'</div>';
+      var re=pt.role_evidence;if(re){h+='<div style="margin:8px 0"><div class="note" style="font-weight:700">Project-role observations: '+esc(re.status)+' (neither source is authoritative)</div><table class="note" style="width:100%;font-size:12px"><tr><td style="width:22%"><b>Warehouse</b></td><td>'+re.warehouse.with_role+' of '+re.warehouse.licensed+' licensed users hold a project-scope role; '+re.warehouse.lacking+' lack one. Source: '+esc(re.warehouse.source)+'. Read: '+esc(re.warehouse.snapshot)+'.</td></tr><tr><td><b>Portal</b></td><td>'+re.portal.explicit_roles+' with project roles, '+re.portal.admin_only_roles+' admin-only (inherited), '+re.portal.empty+' empty, '+re.portal.unknown+' unreadable of '+re.portal.licensed_members+' licensed members. Source: '+esc(re.portal.source)+'. Read: '+esc(re.portal.fetched_at)+'.</td></tr><tr><td><b>Why not settled</b></td><td>'+esc(re.why)+'</td></tr><tr><td><b>Definitions</b></td><td>'+(re.definitions||[]).map(esc).join(' ')+'</td></tr><tr><td><b>Verify</b></td><td>'+esc(re.verification)+'</td></tr><tr><td><b>Impact</b></td><td>'+esc(re.impact)+'</td></tr></table></div>'}}
+    if(r.acceptance){var ac=r.acceptance,rd=ac.readiness||{};h+='<div style="margin:8px 0"><div class="note" style="font-weight:700">Readiness (four separate states)</div><table class="note" style="width:100%;font-size:12px">'+[['analysis','Analysis Ready'],['recommendation','Recommendation Ready'],['content','Content Ready'],['send','Send Eligible']].map(function(k){var v=rd[k[0]]||{};return '<tr><td style="width:34%"><b>'+k[1]+'</b></td><td style="width:18%">'+esc(v.state||'')+'</td><td>'+esc(v.why||'')+'</td></tr>'}).join('')+'</table>'+(((rd.recommendation||{}).caveats||[]).length?'<div class="note" style="margin-top:4px"><b>Caveats by kind:</b> '+rd.recommendation.caveats.map(function(c){return esc(String(c.kind).replace(/_/g,' '))}).join(', ')+'</div>':'')+'</div>';
+      var ba=ac.before_after;if(ba){h+='<div style="margin:8px 0"><div class="note" style="font-weight:700">Before and after the corrective round</div><div class="note">Before: '+esc(String(ba.before.primary||'-').replace(/_/g,' '))+'; feature in email '+esc(ba.before.feature_in_email||'none')+'. After: '+esc(String(ba.after.primary||'-').replace(/_/g,' '))+'; feature in email '+esc(ba.after.feature_in_email||'none')+(ba.changed?' (changed)':' (unchanged)')+'.</div></div>'}
+      if(r.participation&&r.participation.assessment){h+='<div style="margin:8px 0"><div class="note" style="font-weight:700">Interventions assessed (primary first)</div><table class="note" style="width:100%;font-size:12px">'+r.participation.assessment.map(function(x){return '<tr><td style="width:26%">'+esc(String(x.kind||x.name||'').replace(/_/g,' '))+'</td><td style="width:16%">'+esc(x.evidence_strength||'')+'</td><td>'+esc(x.why||'')+(x.closes_gap_alone?' Closes the gap alone.':'')+'</td></tr>'}).join('')+'</table>'+((r.participation.secondary_notes||[]).length?'<div class="note">'+r.participation.secondary_notes.map(esc).join('; ')+'</div>':'')+'</div>'}
+      if(r.comparison){h+='<div style="margin:8px 0" class="note"><b>Candidates compared'+(r.comparison.close_call?' (close call)':'')+':</b> '+esc((r.comparison.selected||{}).name||'')+' against '+(r.comparison.rivals||[]).map(function(x){return esc(x.name)}).join(', ')+'</div>'}
+      if(r.selection_evidence&&r.selection_evidence.length)h+=advLines(r.selection_evidence,'Workflow evidence behind the selection','#067647');
+      if(r.considered_not_retained&&r.considered_not_retained.length)h+='<div style="margin:8px 0" class="note"><b>Considered and not retained:</b> '+r.considered_not_retained.map(function(x){return esc(x.name)+': '+esc(x.why_not)+' (release rhythm: '+esc(x.release_rhythm||'unknown')+')'}).join(' | ')+'</div>';
+      if(r.feature_authorization_note){h+='<div style="margin:8px 0" class="note"><b>Feature in the email:</b> '+esc(r.feature_authorized?'authorized':'not authorized')+'. '+esc(r.feature_authorization_note)+'</div>'}
+      if(ac.flags&&ac.flags.length)h+=advLines(ac.flags.map(function(f){return f.severity+': '+f.title}),'Email quality flags (internal)','#b54708');
+      h+='<div class="note" style="margin:8px 0 2px;font-weight:700">Acceptance chain</div><ol class="note" style="margin:0;padding-left:18px">'+(ac.chain||[]).map(function(c){return '<li><b>'+esc(c.stage)+'</b>: '+esc(c.text)+'</li>'}).join('')+'</ol>'}
+    if(r.recommendation_kind)h+='<div class="note" style="margin:6px 0">Recommendation kind: <b>'+esc(r.recommendation_kind)+'</b>'+(r.feature_held?' (feature held, needs an admin-page check, never in an email)':'')+'</div>';
+    if(r.chain){var ch=r.chain,cl=function(x){return typeof x==='string'?x:(Array.isArray(x)?x.map(function(y){return typeof y==='string'?y:(y.name||'')}).join('; '):((x&&(x.label||x.confirmed_note))||''))},nm={'1_observed_behavior':'Observed behavior','2_current_workflow':'Current workflow','3_needs':'Needs','4_candidates':'Candidates','5_customer_value':'Customer value','6_validation':'Validation','7_next_best':'Next best action','7b_feature':'Feature','8_expected_adoption_behavior':'Expected behavior'};
+      h+='<div class="note" style="margin:8px 0 2px;font-weight:700">Understanding chain</div><ol class="note" style="margin:0;padding-left:18px">'+Object.keys(ch).map(function(k){return '<li><b>'+esc(nm[k]||k)+'</b>: '+esc(cl(ch[k]))+'</li>'}).join('')+'</ol>'}
+    if(s){h+='<div class="cb in" style="margin-top:8px"><b>Recommended: '+esc(s.name)+'</b> <span class="note">'+esc(s.type)+'</span><div style="margin-top:4px">'+esc(s.outcome)+'</div><div class="note" style="margin-top:4px">Why: '+esc(r.why_selected||'')+'</div><div class="note">Expected evidence: '+esc(r.expected_behavior||'')+'</div><div class="note">'+esc(r.operating_note||'')+'</div></div>';
+      if(r.alternatives&&r.alternatives.length)h+='<div class="note" style="margin:8px 0 2px;font-weight:700">Alternatives not selected</div><ul class="note" style="margin:0;padding-left:18px">'+r.alternatives.map(function(x){return '<li><b>'+esc(x.name)+'</b>: '+esc(x.why_not)+'</li>'}).join('')+'</ul>';
+      if(r.with_ai_option)h+='<div class="note" style="margin-top:6px">With-AI option held: '+esc(r.with_ai_option.name)+'. '+esc(r.with_ai_option.held_for)+'</div>';
+      if(r.verify)h+=advLines(r.verify,'Needs verification before it is customer-facing','#b54708');
+      if(r.kb_gaps&&r.kb_gaps.length)h+=advLines(r.kb_gaps,'Knowledge gaps','#667085',true)}
+    else h+='<div class="note" style="margin-top:8px">'+esc(r.reason||'')+'</div>';
+    h+='<div class="note" style="margin-top:8px">First-match today: row '+esc(ex.row)+', '+esc(ex.practice||'none')+(ex.send_to?', to '+esc(ex.send_to):'')+'.'+(r.people_lever?' The people lever is kept: '+esc(r.people_lever.practice)+'.':'')+'</div>';
+    return h+'</div>'}
   function openA(a){
     var x=a._x,SK=x.pk==='SK',wk=[];
     var h='<div class="dh"><div><h2 style="font-size:18px">'+esc(a.n)+'</h2><div class="note">Account ID '+a.id+' · '+TM[a.tm]+' · '+PKN[x.pk]+'</div></div><button class="btn2" id="cl">Close</button></div><div class="db">';
@@ -934,6 +987,7 @@ window.THEN=function(a){var sx=window.SCDATA&&window.SCDATA[a.id];if(!sx||sx.unk
     if(!SK&&x.rm){var r=x.rm,l=rmLab(r);h+='<div><h3 style="font-size:14px;margin-bottom:6px">Runs in True Platform</h3><p class="note" style="margin:0 0 6px">Last 12 weeks, __W12_RANGE__. Setups are the test runs they have configured today.</p><dl class="kv"><dt>Type</dt><dd><b>'+l[0]+'</b></dd><dt>Manual runs</dt><dd>'+nf(r.m)+'</dd><dt>Automated, started in True Platform</dt><dd>'+nf(r.a)+' <span class="note">TestCloud '+nf(r.tc)+', Local Agent '+nf(r.la)+(r.ot?', other '+nf(r.ot):'')+'</span></dd><dt>Results uploaded from Studio or Runtime Engine</dt><dd>'+nf(r.up)+'</dd><dt>Setups</dt><dd>TestCloud '+nf(r.ctc)+', Local Agent '+nf(r.cla)+(r.co?', other '+nf(r.co):'')+'</dd></dl></div>'}
     h+='<div><h3 style="font-size:14px;margin-bottom:6px">What they do in True Platform</h3><p class="note" style="margin-bottom:6px">Last 4 weeks, '+used+' of 7 counted actions used. Unused ones show how to start.</p>'+tab(['Counted action','Users','Times','Do this'],ACT.map(function(r,i){var u=x.a[i];return '<tr><td>'+r[1]+'</td><td class="mono">'+u+'</td><td class="mono">'+x.tt[i]+'</td><td class="note">'+(u?'':esc(TIP[r[0]]))+'</td></tr>'}).join(''))+'</div>';
     h+='<div><h3 style="font-size:14px;margin-bottom:6px">What to do to reach Operating</h3><ul class="note" style="margin:0;padding-left:18px">'+x.todo.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>'+((x.next_feature&&x.next_feature.options)?'<div class="note" style="margin-top:6px">Suggested video, two options</div>'+window.OPT(x.next_feature.options):'')+'</div>';
+    h+=advBlock(a);
     if(SK){
       h+='<div><h3 style="font-size:14px;margin-bottom:6px">Studio and Runtime Engine</h3><p class="note" style="margin-bottom:6px">'+esc(x.sinfo)+'</p>'+tab(['Week','Studio runs','Runtime Engine runs','Studio users'],WK.map(function(w,i){return '<tr><td class="mono">'+w+'</td><td class="mono">'+x.sw[i]+'</td><td class="mono">'+x.sk[i]+'</td><td class="mono">'+x.su[i]+'</td></tr>'}).join(''))+'</div>';
       h+=feat(a);
@@ -971,9 +1025,12 @@ function draw(){
   $('fti').textContent=(L.length?pg*PS+1:0)+'-'+Math.min(L.length,pg*PS+PS)+' of '+L.length;
   $('fpp').disabled=pg===0;$('fpn').disabled=pg>=pages-1;
 }
+function knBlock(k){try{var A=JSON.parse(document.getElementById('adv').textContent).know[k];if(!A)return '<div class="fr"><div class="fl">Advisor knowledge</div><div class="note">Not enriched yet, so this feature is never recommended to a customer.</div></div>';
+  var L=function(x){return (x&&x.length)?x.map(esc).join('; '):'None recorded'},row=function(l,v){return '<div class="fr"><div class="fl">'+l+'</div><div>'+v+'</div></div>'};
+  return '<h4 style="margin:12px 0 4px;font-size:13px">Advisor knowledge (derived, pending Linh confirmation)</h4>'+row('Knowledge class',esc(A['class']||'')+(A.class_reason?' · '+esc(A.class_reason):''))+row('Problem solved',esc(A.problem||'None recorded'))+row('Customer outcome',esc(A.outcome||''))+row('Target roles',L(A.roles))+row('Fits situations',L((A.situations||[]).map(String)))+row('Entitlement',L(A.entitlement))+row('Prerequisites (steps)',L(A.requires))+row('Complementary',L(A.complements))+row('Expected adoption evidence',esc(A.adoption_evidence))+row('Do not recommend when',L(A.do_not_recommend_when))}catch(e){return ''}}
 function open_(i){var r=FD[prod][i],d=$('fdw');
   var row=function(l,v){return '<div class="fr"><div class="fl">'+l+'</div><div>'+v+'</div></div>'};
-  d.innerHTML='<button class="btn2 fx" id="fcl" aria-label="Close">Close</button><div class="note">'+PN[prod]+' · '+tierOf(r)+' · '+r[0]+'</div><h3>'+esc(r[1])+'</h3>'+row('What it does',esc(r[2]))+row('When to use it',esc(r[3]))+row('How to use it',esc(r[4]))+row('Counted for Operating',r[8]+'. '+esc(r[9]))+row('Signal to look for',esc(r[5]))+row('Next step',esc(r[6]))+row('Documents',dlist(r))+row('Video',vl(r))+row('Released',r[10]?esc(r[10]):'Before Oct 2026')+row('Product Management','Not yet confirmed as a key feature');
+  d.innerHTML='<button class="btn2 fx" id="fcl" aria-label="Close">Close</button><div class="note">'+PN[prod]+' · '+tierOf(r)+' · '+r[0]+'</div><h3>'+esc(r[1])+'</h3>'+row('What it does',esc(r[2]))+row('When to use it',esc(r[3]))+row('How to use it',esc(r[4]))+row('Counted for Operating',r[8]+'. '+esc(r[9]))+row('Signal to look for',esc(r[5]))+row('Next step',esc(r[6]))+row('Documents',dlist(r))+row('Video',vl(r))+row('Released',r[10]?esc(r[10]):'Before Oct 2026')+row('Product Management','Not yet confirmed as a key feature')+knBlock(prod+'|'+r[1]);
   d.hidden=false;$('fcl').onclick=function(){d.hidden=true}}
 $('fpb').addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b){prod=b.dataset.p;pg=0;draw()}});
 $('fcn').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(b){cnt=b.dataset.c;pg=0;draw()}});

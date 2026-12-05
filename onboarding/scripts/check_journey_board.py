@@ -22,6 +22,9 @@ EXPECT = {"S1": [("initial", "-"), ("milestone", "T11"), ("milestone", "T11"), (
           "S7": [("individual_initial", "-"), ("FU1", "T14"), ("FU2", "T15"), ("Close", "T18")],
           "S9": [("initial", "-"), ("milestone_guidance", "T12"), ("Close", "T08"), ("Close", "T08"), ("Close", "T18"), ("Hold", "T10"), ("FU1", "T14"), ("FU1", "T14"), ("Close", "T07")],
           "S8": [("initial", "-"), ("Hold", "T10"), ("Hold", "T09"), ("Hold", "T04"), ("Pause", "T03"), ("Suppress", "T02"), ("Close", "T07")]}
+for _i in range(8):   # S10 to S17: each program with milestone 1 to 4 in focus (Linh, 4 Dec 2026)
+    _k = _i % 4 + 1
+    EXPECT["S%d" % (10 + _i)] = [("initial", "-")] + ([("milestone", "T11")] if _k > 1 else []) + [("FU1", "T14"), ("FU2", "T15"), ("FU3", "T16"), ("Close", "T13" if _k == 1 else "T07")]
 OKSTATUS = {"FU1": ("Not Engaged", "Stalled"), "FU2": ("Not Engaged", "Stalled"), "FU3": ("Not Engaged", "Stalled"), "milestone_guidance": ("Progressing",), "milestone": ("Achieved",)}
 BANNED = re.compile(r"\b(haven't|have not|hasn't|has not|no activity|inactive|not yet used|didn't|did not|you missed|you failed)\b", re.I)
 AIWORD = re.compile(r"With AI|Available when AI|Katalon AI", re.I)
@@ -71,24 +74,61 @@ def content(sc):
         if jac(sents(txt), first) > 0.7: f.append("%s day %s repeats the initial email (similarity %.2f)" % (t, e["day"], jac(sents(txt), first)))
         if sc["id"] != "S9" and jac(sents(txt), sents(prev["email"]["text"])) > 0.8: f.append("%s day %s repeats the previous email" % (t, e["day"]))
         for o in e["expected_outcome"] or []:
-            if t in ("milestone_guidance", "FU1", "milestone") and o and o.lower().rstrip(".") not in low and (t != "FU2"): f.append("%s day %s omits the expected outcome: %s" % (t, e["day"], o[:50]))
+            if t in ("milestone_guidance", "milestone") and o and o.lower().rstrip(".") not in low and (t != "FU2"): f.append("%s day %s omits the expected outcome: %s" % (t, e["day"], o[:50]))
         if t == "milestone_guidance":
             ack = [o for o in e["observed"] if o["progress"] and o["now"] == "d"]
             if len(em["done"]) < len(ack): f.append("guidance day %s does not acknowledge the %d verified steps" % (e["day"], len(ack)))
             if not em["open"]: f.append("guidance day %s keeps no open action" % e["day"])
             if any(o["progress"] and o["now"] != "d" for o in e["observed"]) and not re.search(r"\bSo far \d+ of \d+", txt): f.append("guidance day %s hides the assumed partial progress" % e["day"])
         if t == "milestone" and "completed milestone %d" % (e["target"] - 1) not in low: f.append("milestone email day %s does not acknowledge milestone %d" % (e["day"], e["target"] - 1))
-        if t == "FU1":
+        FU = JM["fu"]; SPEC = JM["steps"][sc["program"]]; CAPS = JM["capabilities"][sc["program"]]; ks = plan["content_keys"]
+        fs = next((k.split(":")[-1] for k in ks if k.startswith(("topic:", "value:"))), None) or (plan["open_steps_communicated"] or [None])[0]
+        sp = SPEC.get(fs, {}); act, head, cap = sp.get("action", ""), sp.get("head", ""), (CAPS.get(sp.get("cap")) or {})
+        if t.startswith("FU"):
+            if re.search(r"forward this email|same action again|here it is again", low): f.append("%s day %s uses forwarding or repeat wording" % (t, e["day"]))
+            if sc["family"] != "individual" and ("THIS WEEK" in txt or "CURRENT FOCUS" not in txt): f.append("%s day %s must label the milestone card CURRENT FOCUS, not THIS WEEK" % (t, e["day"]))
+            if re.search(r"milestone", " ".join(em["paras"]), re.I): f.append("%s day %s uses internal milestone wording in the text: %s" % (t, e["day"], [x for x in em["paras"] if re.search("milestone", x, re.I)][0][:60]))
+            if re.search(r"start (creating|running|setting|sharing|reviewing|writing|keeping|linking|judging)\b[^.?]*\b(creating|running|setting|sharing|reviewing|writing|keeping|linking|judging)\b", low.replace(cap.get("name", "~").lower(), "")): f.append("%s day %s has an awkward generated phrase" % (t, e["day"]))
+            body = re.sub(re.escape(FU["fu2_question"]) + "|" + re.escape(FU["fu2_question_individual"]), "", txt)
+            if re.search(r"(^|[.?!]\s)(is|does) this\b|\bthis (is something|kind of)", body.lower()): f.append("%s day %s uses a vague 'this' instead of naming the subject" % (t, e["day"]))
+            ps = [norm(x) for x in re.split(r"[.?]\s|\n", " ".join(em["paras"])) if len(x.split()) > 4]
+            for i_, x_ in enumerate(ps):
+                for y_ in ps[i_ + 1:]:
+                    if jac(set(x_.split()), set(y_.split())) > 0.6: f.append("%s day %s repeats itself: '%s'" % (t, e["day"], x_[:50]))
+            if sc["family"] != "individual":
+                caps_ = re.findall(r'class="emtl">.*?<i>(.*?)</i>', em["html"], re.S)
+                if not caps_ or any(not re.search(r"last \d+ days", c_) for c_ in caps_): f.append("%s day %s has a usage tile without its measurement window: %s" % (t, e["day"], caps_))
+                if "recent activity" not in low: f.append("%s day %s lacks the usage evidence heading" % (t, e["day"]))
+            if re.search(r"guarantee|definitely|ensures?\b|always|will (save|improve|reduce|make)|across my emails", low): f.append("%s day %s promises an outcome or uses template wording" % (t, e["day"]))
+            sub = txt.split("Subject ", 1)[1].split("\n", 1)[0] if "Subject " in txt else ""
+            if len(sub.split(" & Katalon: ")[-1].split()) > 9: f.append("%s day %s subject is too long: %s" % (t, e["day"], sub))
+            if "preview placeholder" not in txt.split("Subject ", 1)[0]: f.append("%s day %s recipient header is not marked as a preview placeholder" % (t, e["day"]))
+            if sc["family"] != "individual" and t == "FU2" and re.search(r"your team (repeats|already|usually)|each release your", low): f.append("FU2 day %s assumes the customer's existing workflow" % e["day"])
+        if t == "FU1":   # action level
+            ver = any(k.startswith("enable:barrier:confirmed:") for k in ks)
+            q = FU["fu1_question_individual" if sc["family"] == "individual" else "fu1_question"].format(action=act)
             if len(em["open"]) != 1: f.append("FU1 day %s must carry exactly one action" % e["day"])
-            if not (JM["enable_admin"] in txt or JM["enable_start"] in txt): f.append("FU1 day %s lacks the enablement lines" % e["day"])
-        if t == "FU2":
-            q = JM["fu2_question_individual"] if sc["family"] == "individual" else JM["fu2_question"]
-            nxt = plan["target_milestone"] + 1
-            if q not in txt: f.append("FU2 day %s lacks the approved expectation question" % e["day"])
-            if "milestone %d" % nxt not in low or len(em["open"]) > 1: f.append("FU2 day %s does not add the next milestone value, or carries more than one action" % e["day"])
-            if "demo" in low or len([l for l in em["links"] if "youtube" in l or "youtu.be" in l]) > 1: f.append("FU2 day %s uses a demonstration resource that is not approved" % e["day"])
-        if t == "FU3":
-            if JM["fu3_question"] not in txt or em["open"] or em["done"]: f.append("FU3 day %s must only ask the approved intent question" % e["day"])
+            if (sp.get("bq", "") if ver else q) not in txt: f.append("FU1 day %s lacks its discovery question" % e["day"])
+            if low.replace(txt.split("\n")[3].lower() if False else "", "").split("\n\nhi ",1)[-1].count(act.lower()) > 1: f.append("FU1 day %s repeats the action title" % e["day"])
+            if sp.get("tip") and sp["tip"] not in txt: f.append("FU1 day %s lacks the starting tip" % e["day"])
+            if sc["family"] != "individual" and not re.search(r"Your team has \d+ of \d+ actions in place|has not completed any of the \d+ actions", txt): f.append("FU1 day %s lacks the progress line" % e["day"])
+            if sp.get("role") and sc["family"] != "individual" and sp["role"] not in txt and "(Account Admin)" not in txt: f.append("FU1 day %s lacks the responsible role" % e["day"])
+            if re.search(r"You will see", txt): f.append("FU1 day %s adds an outcome line that restates the action" % e["day"])
+            if sp.get("improve", "~") in txt or sp.get("case", "~") in txt: f.append("FU1 day %s carries customer-value content that belongs to FU2" % e["day"])
+        if t == "FU2":   # customer value level
+            q = FU["fu2_question_individual"] if sc["family"] == "individual" else FU["fu2_question"]
+            if q not in txt: f.append("FU2 day %s lacks the expectation question" % e["day"])
+            if sp.get("lead", "~") not in txt or sp.get("improve", "~") not in txt or sp.get("case", "~") not in txt: f.append("FU2 day %s lacks the outcome, how the work improves or the practical use case" % e["day"])
+            if (FU["link_label"] + " " + act) not in txt: f.append("FU2 day %s does not connect the action to the outcome" % e["day"])
+            if em["open"] or em["done"]: f.append("FU2 day %s repeats the checklist" % e["day"])
+            if sp.get("tip", "~") in txt or "You will see" in txt: f.append("FU2 day %s repeats FU1 guidance" % e["day"])
+            if any("youtube" in l or "youtu.be" in l for l in em["links"]) and not JM["demos"].get(sc["program"], {}).get(fs): f.append("FU2 day %s uses an instruction video where no demonstration is approved" % e["day"])
+        if t == "FU3":   # capability level
+            if FU["fu3_question"].format(capability=cap.get("name", "")) not in txt or FU["fu3_support"] not in txt: f.append("FU3 day %s lacks the capability adoption question or the support line" % e["day"])
+            if cap.get("gives", "~") not in txt: f.append("FU3 day %s does not say what the capability gives" % e["day"])
+            if act.lower() in low and act.lower() not in cap.get("name", "").lower(): f.append("FU3 day %s asks about the isolated action '%s' instead of the capability" % (t, act))
+            if em["open"] or em["done"] or any("youtube" in l for l in em["links"]): f.append("FU3 day %s carries instructions or a checklist" % e["day"])
+            if re.search(r"last chance|final (email|reminder)|no longer (be )?(available|supported)|stop(ping)? (support|helping)|last note", low): f.append("FU3 day %s implies support is ending" % e["day"])
         prev = e
     if sc["family"] == "individual": f += individual(sc)
     return results(f, "%d follow-up emails inherit, acknowledge and add new value%s" % (n, "; personalised individual sequence: initial, FU1, FU2, no FU3" if sc["family"] == "individual" else ""))
@@ -139,11 +179,11 @@ def individual(sc):
         if JM["individual_missing"] not in t: f.append("initial email does not state the individual evidence gap")
     if i1:
         t = i1["email"]["text"]
-        if len(i1["email"]["open"]) != 1 or JM["enable_start"] not in t or JM["individual_account_note"] not in t: f.append("FU1 must carry one personal action with enablement")
+        if len(i1["email"]["open"]) != 1 or JM["individual_account_note"] not in t: f.append("FU1 must carry one personal action and the account note")
         if "Account Admin)" in t: f.append("FU1 asks the individual to do account setup")
     if i2:
         t = i2["email"]["text"]
-        if JM["fu2_question_individual"] not in t or JM["fu2_intent_individual"] not in t: f.append("FU2 must ask the expectation and the personal intent questions")
+        if JM["fu"]["fu2_question_individual"] not in t or JM["fu"]["fu2_intent_individual"].format(capability=i2["plan"]["content_keys"] and JM["capabilities"]["true_manual"][JM["steps"]["true_manual"][(i2["plan"]["open_steps_communicated"] or ["q"])[0]]["cap"]]["name"]) not in t: f.append("FU2 must ask the expectation and the personal intent questions")
         if re.search(r"your team|your organi", " ".join(i2["email"]["paras"][-4:-1]), re.I): f.append("FU2 asks the individual to speak for the team")
     return f
 
@@ -179,6 +219,29 @@ def control(sc):
         if {e.get("decision") for e in ev[1:]} != {"Hold", "Pause", "Suppress", "Close"}: f.append("not every control decision is demonstrated")
     return results(f, "%d email%s, at most %d consecutive follow-ups, total %d" % (len(mails), "" if len(mails) == 1 else "s", mx, sc["final_counters"]["total_proactive"]))
 
+def levels():
+    """Action, customer outcome and adoption capability are separate model fields and must say different things (Linh, 4 Dec 2026)."""
+    f = []; w = lambda x: set(re.findall(r"[a-z]+", x.lower()))
+    for pk, steps in JM["steps"].items():
+        for k, sp in steps.items():
+            for fld in ("s1", "s2", "lead"):
+                if not sp.get(fld): f.append("%s %s: missing %s" % (pk, k, fld))
+            if jac(w(sp.get("lead", "")), w(sp["improve"])) > 0.5: f.append("%s %s: the lead repeats how the work improves" % (pk, k))
+            cp = JM["capabilities"][pk].get(sp.get("cap"))
+            if not cp: f.append("%s %s: no capability" % (pk, k)); continue
+            a_, h_, i_, c_, g_, n_ = sp["action"], sp["head"], sp["improve"], sp["case"], cp["gives"], cp["name"]
+            if jac(w(a_), w(h_)) > 0.4: f.append("%s %s: the outcome restates the action" % (pk, k))
+            if jac(w(a_), w(n_)) > 0.5 or a_.lower() == n_.lower(): f.append("%s %s: the capability restates the action" % (pk, k))
+            if jac(w(i_), w(c_)) > 0.5: f.append("%s %s: the example repeats how the work improves" % (pk, k))
+            if len(c_.split()) < 8 or re.search(r"^(open|create|turn on|start|run|add|upload|install|schedule|connect|invite|record)\b", c_.lower()): f.append("%s %s: the example is not a customer outcome" % (pk, k))
+    for pk, cs in JM["capabilities"].items():
+        for ck, cv in cs.items():
+            if not cv.get("s3") or not cv.get("open"): f.append("%s %s: missing subject or opening" % (pk, ck))
+        used = {sp["cap"] for sp in JM["steps"][pk].values()}
+        if used - set(cs): f.append("%s: unknown capability %s" % (pk, sorted(used - set(cs))))
+        if len(used) < 3: f.append("%s: capabilities are not differentiated across steps" % pk)
+    return f
+
 def privacy():
     raw = open(P).read(); f = []
     bad = set(re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", raw)) - {"onboarding@katalon.com", "thanh.nguyen@katalon.com"}
@@ -193,6 +256,7 @@ for sc in D["scenarios"]:
     for k, v in r.items():
         for x in v["fails"]: fails.append("%s %s: %s" % (sc["id"], k, x))
 for x in privacy(): fails.append("privacy: " + x)
+for x in levels(): fails.append("content levels: " + x)
 D["validation"] = val; json.dump(D, open(P, "w"), indent=1, ensure_ascii=False)
 cnt = {"Pass": 0, "Fail": 0, "Not Validated": 0, "Not Applicable": 0}
 for r in val.values():

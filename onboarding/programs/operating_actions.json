@@ -1,0 +1,117 @@
+{
+ "_meta": {
+  "title": "Operating Action Catalog (versioned)",
+  "rule": "Never hardcode the weekly list in code. Scripts read this file. A catalog change alone never sends an email, resets a journey or counts as customer progress.",
+  "authoritative_source": "gold_obj.fct_trueplatform_user_active_action.action_name column comment (DESCRIBE 3 Dec 2026); counted_action_check.json",
+  "business_weekly_list_source": "NOT LOCATED in repo, warehouse or Products Maturity sheet (that sheet is feature maturity, not an action list). Load a business list into incoming_list.json to version it.",
+  "weekly_flow": "all-scan-features step 8a compares the column comment of fct_trueplatform_user_active_action with this file and writes definition_changes; a change here bumps version and history only.",
+  "independence": "Versioned separately from adopting/feature_catalog.json. A new feature never counts toward Operating until warehouse evidence adds an action here."
+ },
+ "version": "1.0.0",
+ "effective_date": "2026-12-03",
+ "validation_status": "validated_against_warehouse",
+ "actions": [
+  {
+   "action_id": "OA-01",
+   "action_name": "interact_katalon_ai",
+   "activity": "Use Katalon AI",
+   "product": "True Platform",
+   "sku": "True Automation, True Manual",
+   "telemetry_event": "interact_katalon_ai",
+   "eligibility": "AI enabled for organization",
+   "status": "active",
+   "added_in": "1.0.0",
+   "source": "action_name column comment"
+  },
+  {
+   "action_id": "OA-02",
+   "action_name": "create_test_case",
+   "activity": "Create/edit test cases",
+   "product": "True Platform",
+   "sku": "True Automation, True Manual",
+   "telemetry_event": "create_test_case",
+   "eligibility": "licensed user with project role",
+   "status": "active",
+   "added_in": "1.0.0",
+   "source": "action_name column comment"
+  },
+  {
+   "action_id": "OA-03",
+   "action_name": "edit_test_case",
+   "activity": "Create/edit test cases",
+   "product": "True Platform",
+   "sku": "True Automation, True Manual",
+   "telemetry_event": "edit_test_case",
+   "eligibility": "licensed user with project role",
+   "status": "active",
+   "added_in": "1.0.0",
+   "source": "action_name column comment"
+  },
+  {
+   "action_id": "OA-04",
+   "action_name": "create_test_suite",
+   "activity": "Create/edit test suites",
+   "product": "True Platform",
+   "sku": "True Automation, True Manual",
+   "telemetry_event": "create_test_suite",
+   "eligibility": "licensed user with project role",
+   "status": "active",
+   "added_in": "1.0.0",
+   "source": "action_name column comment"
+  },
+  {
+   "action_id": "OA-05",
+   "action_name": "execute_test_case",
+   "activity": "Execute test cases",
+   "product": "True Platform",
+   "sku": "True Automation, True Manual",
+   "telemetry_event": "execute_test_case",
+   "eligibility": "run started from True Platform; Studio uploads do not count",
+   "status": "active",
+   "added_in": "1.0.0",
+   "source": "action_name column comment; counted_action_check"
+  },
+  {
+   "action_id": "OA-06",
+   "action_name": "view_report",
+   "activity": "View reports and analytics",
+   "product": "True Platform",
+   "sku": "True Automation, True Manual",
+   "telemetry_event": "view_report",
+   "eligibility": "licensed user",
+   "status": "active",
+   "added_in": "1.0.0",
+   "source": "action_name column comment"
+  },
+  {
+   "action_id": "OA-07",
+   "action_name": "view_dashboard",
+   "activity": "View dashboards",
+   "product": "True Platform",
+   "sku": "True Automation, True Manual",
+   "telemetry_event": "view_dashboard",
+   "eligibility": "licensed user",
+   "status": "active",
+   "added_in": "1.0.0",
+   "source": "action_name column comment"
+  }
+ ],
+ "history": [
+  {
+   "version": "1.0.0",
+   "date": "2026-12-03",
+   "change": "initial from warehouse column comment",
+   "added": [
+    "OA-01",
+    "OA-02",
+    "OA-03",
+    "OA-04",
+    "OA-05",
+    "OA-06",
+    "OA-07"
+   ],
+   "removed": [],
+   "changed": []
+  }
+ ]
+}
